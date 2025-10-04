@@ -229,7 +229,7 @@ def jalankan_scrape_berita(base_url, output_filename, kategori_manual):
         simpan_ke_json(data_lengkap, output_filename)
         print(f"File '{output_filename}' telah diperbarui dengan {len(artikel_baru)} artikel baru.")
 
-def jalankan_scrape_profil():
+def jalankan_scrape_profil(output_filename):
     """Fungsi khusus untuk scraping semua halaman Profil PPID."""
     print("\nMemulai scraping untuk semua halaman Profil PPID...")
     urls_profil = [
@@ -249,7 +249,7 @@ def jalankan_scrape_profil():
     
     print("\n--- Scraping Profil PPID Selesai ---")
     print(f"Total halaman berhasil dikumpulkan: {len(semua_data_profil)}")
-    simpan_ke_json(semua_data_profil, 'hasil_scraping_profil_ppid.json')
+    simpan_ke_json(semua_data_profil, output_filename)
 
 def jalankan_scrape_halaman_statis(url, output_filename, kategori_manual):
     """Fungsi generik untuk scraping satu halaman statis."""
@@ -268,6 +268,10 @@ def simpan_ke_json(data, filename):
     """Menyimpan data (list of dict) ke dalam file JSON."""
     print(f"\nMenyimpan data ke dalam file: {filename}")
     try:
+        output_dir = os.path.dirname(filename)
+        if output_dir and not os.path.exists(output_dir):
+            os.makedirs(output_dir)
+
         with open(filename, mode='w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
         print("Data berhasil disimpan!")
@@ -302,35 +306,37 @@ def tampilkan_menu():
 
 def main():
     """Fungsi utama untuk menjalankan program."""
+    OUTPUT_DIR = "output_json"
+
     while True:
         pilihan = tampilkan_menu()
         
         if pilihan == '1':
-            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/serta-merta/", 'hasil_scraping_berita_serta_merta.json', "Serta Merta")
+            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/serta-merta/", os.path.join(OUTPUT_DIR, 'hasil_scraping_berita_serta_merta.json'), "Serta Merta")
         elif pilihan == '2':
-            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/serta-merta/covid-19/", 'hasil_scraping_berita_covid19.json', "Covid-19")
+            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/serta-merta/covid-19/", os.path.join(OUTPUT_DIR, 'hasil_scraping_berita_covid19.json'), "Covid-19")
         elif pilihan == '3':
-            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/uncategorized/", 'hasil_scraping_berita_uncategorized.json', "Uncategorized")
+            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/uncategorized/", os.path.join(OUTPUT_DIR, 'hasil_scraping_berita_uncategorized.json'), "Uncategorized")
         elif pilihan == '4':
-            jalankan_scrape_profil()
+            jalankan_scrape_profil(os.path.join(OUTPUT_DIR, 'hasil_scraping_profil_ppid.json'))
         elif pilihan == '5':
-            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/informasi-dikecualikan/", 'hasil_scraping_informasi_dikecualikan.json', "Informasi Dikecualikan")
+            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/informasi-dikecualikan/", os.path.join(OUTPUT_DIR, 'hasil_scraping_informasi_dikecualikan.json'), "Informasi Dikecualikan")
         elif pilihan == '6':
-            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/hak-pemohon-informasi/", 'hasil_scraping_hak_pemohon_informasi.json', "Hak Pemohon Informasi")
+            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/hak-pemohon-informasi/", os.path.join(OUTPUT_DIR, 'hasil_scraping_hak_pemohon_informasi.json'), "Hak Pemohon Informasi")
         elif pilihan == '7':
-            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/form-permohonan/", 'hasil_scraping_form_permohonan_informasi.json', "Form Permohonan Informasi")
+            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/form-permohonan/", os.path.join(OUTPUT_DIR, 'hasil_scraping_form_permohonan_informasi.json'), "Form Permohonan Informasi")
         elif pilihan == '8':
-            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/form-keberatan/", 'hasil_scraping_form_keberatan.json', "Form Keberatan")
+            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/form-keberatan/", os.path.join(OUTPUT_DIR, 'hasil_scraping_form_keberatan.json'), "Form Keberatan")
         elif pilihan == '9':
             print("\n--- MEMULAI SEMUA TUGAS SCRAPING SECARA BERURUTAN ---")
-            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/serta-merta/", 'hasil_scraping_berita_serta_merta.json', "Serta Merta")
-            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/serta-merta/covid-19/", 'hasil_scraping_berita_covid19.json', "Covid-19")
-            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/uncategorized/", 'hasil_scraping_berita_uncategorized.json', "Uncategorized")
-            jalankan_scrape_profil()
-            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/informasi-dikecualikan/", 'hasil_scraping_informasi_dikecualikan.json', "Informasi Dikecualikan")
-            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/hak-pemohon-informasi/", 'hasil_scraping_hak_pemohon_informasi.json', "Hak Pemohon Informasi")
-            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/form-permohonan/", 'hasil_scraping_form_permohonan_informasi.json', "Form Permohonan Informasi")
-            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/form-keberatan/", 'hasil_scraping_form_keberatan.json', "Form Keberatan")
+            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/serta-merta/", os.path.join(OUTPUT_DIR, 'hasil_scraping_berita_serta_merta.json'), "Serta Merta")
+            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/serta-merta/covid-19/", os.path.join(OUTPUT_DIR, 'hasil_scraping_berita_covid19.json'), "Covid-19")
+            jalankan_scrape_berita("https://ppid.bojonegorokab.go.id/category/uncategorized/", os.path.join(OUTPUT_DIR, 'hasil_scraping_berita_uncategorized.json'), "Uncategorized")
+            jalankan_scrape_profil(os.path.join(OUTPUT_DIR, 'hasil_scraping_profil_ppid.json'))
+            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/informasi-dikecualikan/", os.path.join(OUTPUT_DIR, 'hasil_scraping_informasi_dikecualikan.json'), "Informasi Dikecualikan")
+            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/hak-pemohon-informasi/", os.path.join(OUTPUT_DIR, 'hasil_scraping_hak_pemohon_informasi.json'), "Hak Pemohon Informasi")
+            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/form-permohonan/", os.path.join(OUTPUT_DIR, 'hasil_scraping_form_permohonan_informasi.json'), "Form Permohonan Informasi")
+            jalankan_scrape_halaman_statis("https://ppid.bojonegorokab.go.id/form-keberatan/", os.path.join(OUTPUT_DIR, 'hasil_scraping_form_keberatan.json'), "Form Keberatan")
             print("\n--- SEMUA TUGAS SCRAPING TELAH SELESAI ---")
         elif pilihan == '0':
             print("Terima kasih telah menggunakan scraper. Keluar dari program.")
