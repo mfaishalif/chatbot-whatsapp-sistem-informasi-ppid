@@ -1,35 +1,68 @@
-### **Deskripsi**
+# Skrip Scraping PPID Bojonegoro
 
-*Pull request* ini memperkenalkan sistem *scraping* baru yang terpusat, `scrape-aio.py`, sebagai fitur utama untuk pengumpulan data dari situs web PPID Bojonegoro.
+Direktori ini berisi skrip `scrape-aio.py`, sebuah alat terpusat untuk mengumpulkan data (scraping) dari situs web PPID Kabupaten Bojonegoro.
 
-Dibangun dengan fokus pada performa dan kemudahan penggunaan, skrip ini menyediakan solusi tunggal yang efisien untuk mengunduh berbagai jenis konten, mulai dari berita hingga halaman statis. Tujuannya adalah untuk menyediakan alat yang andal dan mudah dikelola sebagai satu-satunya sumber acuan (*single source of truth*) untuk semua kebutuhan *scraping* di masa mendatang.
+Skrip ini dirancang untuk menjadi solusi tunggal yang efisien, mudah digunakan, dan gampang dipelihara untuk semua kebutuhan pengumpulan data dari situs tersebut.
 
-### **Fitur Utama**
+## Fitur Utama
 
-  * **Skrip Tunggal (All-in-One):** Semua kebutuhan *scraping*, mulai dari berita hingga halaman statis, kini ditangani oleh satu skrip utama: `scrape-aio.py`. Pendekatan ini menjamin konsistensi kode dan memudahkan penambahan fitur atau target *scraping* baru di masa mendatang.
-  * **Scraping Inkremental yang Cerdas:** *Scraper* berita (`jalankan_scrape_berita`) sekarang dapat memperbarui data yang ada secara cerdas.
-      * Skrip akan memuat file JSON yang sudah ada di awal eksekusi.
-      * Skrip hanya akan mengambil data artikel baru yang belum ada di dalam file.
-      * Untuk efisiensi, proses *scraping* akan berhenti menelusuri halaman (*pagination*) jika menemukan halaman yang berisi artikel yang sudah pernah diambil, dengan asumsi bahwa semua artikel setelahnya juga merupakan data lama.
-  * **Menu CLI Interaktif:** Skrip ini dilengkapi dengan menu *command-line* yang mudah digunakan, memungkinkan pengguna untuk memilih kategori atau halaman spesifik yang ingin di-*scrape*, atau menjalankan semua tugas secara berurutan.
-  * ***Robustness:*** Skrip ini menyertakan penanganan eror (error handling) yang komprehensif untuk permintaan jaringan (misalnya RequestException) dan masalah saat parsing HTML, sehingga dapat mencegah crash dan memberikan pesan output yang informatif di konsol.
-  * **Modularitas Kode:** Logika kode dipecah menjadi fungsi-fungsi yang jelas dengan satu tanggung jawab spesifik (contoh: `dapatkan_jumlah_halaman`, `ekstraksi_info_berita_lengkap`), sehingga membuat kode lebih mudah dibaca, di-*debug*, dan dikembangkan.
-  * **Struktur Direktori yang Rapi:** Sebuah direktori utama baru `scraping/` telah dibuat untuk menampung semua file terkait.
+  * **Skrip Tunggal (All-in-One):** Semua kebutuhan *scraping*, mulai dari berita hingga halaman statis, kini ditangani oleh satu skrip utama: `scrape-aio.py`. Pendekatan ini menjamin konsistensi kode dan memudahkan penambahan fitur baru.
+  * **Scraping Inkremental yang Cerdas:** Skrip secara otomatis mendeteksi data yang sudah ada dan hanya akan mengambil artikel atau konten baru, sehingga menghemat waktu dan sumber daya.
+  * **Menu CLI Interaktif:** Dilengkapi dengan menu *command-line* yang mudah digunakan untuk memilih kategori data yang ingin di-*scrape*.
+  * ***Robustness:*** Memiliki penanganan eror yang baik untuk mengatasi masalah koneksi atau perubahan struktur HTML, sehingga tidak mudah gagal saat dijalankan.
+  * **Modularitas Kode:** Dibuat dengan fungsi-fungsi yang terpisah dan jelas, membuatnya mudah dibaca, diperbaiki, dan dikembangkan lebih lanjut.
 
-### **Cara Menggunakan Scraper Baru**
+## Struktur Direktori
 
-1.  Pindah ke direktori baru:
+```
+.
+├── old scraper/              # Arsip skrip-skrip lama (tidak digunakan lagi)
+├── output_json/              # (Dibuat otomatis) Folder untuk menyimpan hasil scraping
+└── scrape-aio.py             # Skrip utama yang digunakan untuk scraping
+```
+
+## Instalasi
+
+1.  (Opsional tapi direkomendasikan) Buat dan aktifkan *virtual environment* Python.
+
     ```bash
-    cd scraping/
+    python -m venv .venv
+    source .venv/bin/activate  # Untuk Linux/macOS
+    # .\.venv\Scripts\activate   # Untuk Windows
     ```
-2.  Pastikan *library* yang dibutuhkan sudah terinstal:
+
+2.  Instal dependensi yang dibutuhkan:
+
     ```bash
     pip install requests beautifulsoup4
     ```
-3.  Jalankan skrip utama:
+
+## Cara Penggunaan
+
+1.  Pastikan Anda berada di dalam direktori `scraping`.
+
+2.  Jalankan skrip utama melalui terminal:
+
     ```bash
     python scrape-aio.py
     ```
-4.  Ikuti petunjuk menu yang tampil di layar untuk memilih tugas *scraping*. Hasilnya akan disimpan di dalam direktori `output_json/` yang akan dibuat secara otomatis.
 
-Implementasi baru ini menyediakan fondasi pengumpulan data yang lebih efisien, mudah dipelihara, dan ramah pengguna.
+3.  Setelah dijalankan, akan muncul menu interaktif. Pilih opsi yang diinginkan dengan mengetikkan nomornya dan menekan **Enter**.
+
+    ```
+    === MENU SCRAPER PPID BOJONEGORO ===
+    [1] Scrape Berita Serta Merta
+    [2] Scrape Berita Covid-19
+    [3] Scrape Berita Uncategorized
+    [4] Scrape Profil PPID
+    [5] Scrape Informasi Dikecualikan
+    ...
+    [9] JALANKAN SEMUA
+    [0] Keluar
+    =====================================
+    Pilih menu:
+    ```
+
+## Output
+
+Hasil proses *scraping* akan disimpan sebagai file `.json` di dalam direktori `output_json/`. Setiap file akan diberi nama sesuai dengan kategori data yang diambil, contohnya `hasil_scraping_berita_serta_merta.json`, `hasil_scraping_profil_ppid.json`, dan seterusnya.
