@@ -3,18 +3,18 @@ export function getSidebarData(pathname: string) {
   return {
     navMain: [
       {
-        title: "Manajemen Permohonan Informasi",
+        title: "Kelola Permohonan Informasi",
         url: "#",
-        icon: "FolderOpen",
+        icon: "Clipboard",
         items: [
           { title: "Antrian Permohonan", url: "/AntrianPermohonan", isActive: pathname === "/AntrianPermohonan" },
           { title: "History Permohonan", url: "#", isActive: pathname === "#" },
         ],
       },
       {
-        title: "Manajemen Informasi Publik",
+        title: "Kelola Informasi Publik",
         url: "#",
-        icon: "FileText",
+        icon: "Globe",
         items: [
           { title: "Kelola Informasi", url: "/KelolaInformasi", isActive: pathname === "/KelolaInformasi" },
           { title: "Tambahkan Informasi", url: "#", isActive: pathname === "#" },

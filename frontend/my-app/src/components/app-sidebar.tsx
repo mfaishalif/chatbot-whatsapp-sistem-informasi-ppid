@@ -1,4 +1,4 @@
-import { ChevronRight, Home, FileText, FolderOpen } from "lucide-react"
+import { ChevronRight, Home, Clipboard, Code2, Globe } from "lucide-react"
 import { useLocation } from "react-router-dom"
 import { getSidebarData } from "@/lib/sidebarData"
 import React from "react"
@@ -21,8 +21,8 @@ import {
 } from "@/components/ui/collapsible"
 
 const icons: Record<string, React.ElementType> = {
-  FileText,
-  FolderOpen,
+  Globe,
+  Clipboard,
 }
 
 export function AppSidebar() {
@@ -49,7 +49,7 @@ export function AppSidebar() {
       </div>
 
       {/* Sidebar Contents */}
-      <SidebarContent>
+      <SidebarContent className= "max-h-90 overflow-y-auto">
         <SidebarGroup>
           <SidebarGroupLabel className="self-stretch px-2 py-1.5 rounded-sm inline-flex justify-start items-center gap-2 text-black text-lg">
             Dashboard
@@ -106,21 +106,25 @@ export function AppSidebar() {
                   </SidebarMenuItem>
                 </Collapsible>
               ))}
+
+              {/* Kelola Scraping (non-collapsible) */}
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <a href="#">
+                    <Code2 />
+                    <span>Kelola Scraping</span>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <div className="w-full h-8 px-4 py-2 bg-neutral-50 rounded-md inline-flex justify-between items-center gap-2 mt-auto">
-        <a href="#" className="text-sm text-neutral-900 font-bold">
-          Log out
-        </a>
-        <button className="p-1 hover:bg-neutral-200 rounded">
-          {/* Example icon (X). Swap with lucide-react LogOut if needed */}
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+      
+      {/* New styled logout button with adjusted spacing */}
+      <button className="w-full mt-4 mb-4 px-4 py-2 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 transition-colors">
+        Log out
+      </button>
     </Sidebar>
   )
 }
