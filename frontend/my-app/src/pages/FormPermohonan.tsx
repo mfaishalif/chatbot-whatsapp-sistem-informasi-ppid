@@ -192,11 +192,11 @@ export default function FormPermohonan() {
                     onChange={e => field.onChange(e.target.files)}
                   />
                 </FormControl>
-                <FormMessage 
-                className="text-start text-neutral-500" 
+                <FormMessage />
+                <span className="text-start text-neutral-500" 
                 style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}
                 >Format: PDF, JPG, PNG. Maksimal 2MB.
-                </FormMessage>
+                </span>
               </FormItem>
             )}
           />

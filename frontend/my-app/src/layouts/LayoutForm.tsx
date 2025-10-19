@@ -91,44 +91,46 @@ export default function LayoutForm() {
   }
 
   return (
-    // outer padding provides a minimum gap on small screens;
-    // inner max-w centers the content and caps width at 1072px
     <div className="min-h-screen bg-white p-6">
       <div className="w-full max-w-[1072px] mx-auto">
-        {/* Header Container */}
-        <div className="bg-blue-700 h-[256px] p-16 mb-6">
-          {/* Geist text style applied inline (fallback to system sans) */}
+        {/* Header */}
+        <div className="bg-blue-700 h-auto lg:h-[256px] p-8 lg:p-16 mb-6">
           <div
             className="text-white gap-8 flex flex-col"
-            style={{ fontFamily: "Geist, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" }}
+            style={{
+              fontFamily:
+                "Geist, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+            }}
           >
             <h1
-              className="mb-2"
-              style={{ fontSize: "48px", fontWeight: 600, lineHeight: "100%", letterSpacing: "-1%" }}
+              className="mb-2 text-3xl sm:text-4xl lg:text-[48px] font-semibold leading-tight lg:leading-[100%]"
+              style={{ letterSpacing: "-1%" }}
             >
               {meta.title}
             </h1>
 
             <p
-              className="text-blue-50"
-              style={{ fontSize: "16px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0%" }}
+              className="text-blue-50 text-sm sm:text-base lg:text-[16px] font-normal leading-relaxed lg:leading-[150%]"
+              style={{ letterSpacing: "0%" }}
             >
               {meta.description}
             </p>
           </div>
         </div>
 
-        {/* Content Container with Form and Info Box */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Form Container - Takes 2/3 of space on large screens */}
-          <div className="lg:col-span-2">
+        {/* Responsive Layout Container */}
+        <div className="flex flex-col lg:grid lg:grid-cols-3 gap-6">
+          {/* InfoBox — comes second on mobile, third on desktop */}
+          <div className="order-2 lg:order-2 lg:col-span-1">
+            <InfoBox formPath={formPath} />
+          </div>
+
+          {/* Form Container — comes third on mobile, second on desktop */}
+          <div className="order-3 lg:order-1 lg:col-span-2">
             <div className="border rounded-lg p-6 bg-white shadow-sm">
               <Outlet />
             </div>
           </div>
-
-          {/* Replaced inline info box with detached selector */}
-          <InfoBox formPath={formPath} />
         </div>
       </div>
     </div>
