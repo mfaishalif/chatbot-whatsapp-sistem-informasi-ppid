@@ -23,9 +23,9 @@ function App() {
         <Button onClick={() => setCount((count) => count + 1)}>
           count is {count}
         </Button>
-        <Link to="/KelolaInformasi">
+        <Link to="/Login">
           <Button style={{ marginLeft: "1rem" }}>
-            Go to Kelola Informasi Page
+            Go to Login Page
           </Button>
         </Link>
         <p>

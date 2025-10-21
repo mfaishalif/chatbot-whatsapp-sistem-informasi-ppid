@@ -8,6 +8,7 @@ import KelolaInformasi from "./pages/KelolaInformasi"
 import FormPermohonan from "./pages/FormPermohonan"
 import "./index.css"
 import AntrianPermohonan from "./pages/AntrianPermohonan"
+import LoginPage from "./pages/loginPage"
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -17,6 +18,13 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <Route path="/*" element={
           <div className="centered-navbar">
             <Navbar />
+          </div>
+        } />
+
+        {/* Login route */}
+        <Route path="/login" element={
+          <div className="min-h-screen min-w-screen flex items-center justify-center bg-neutral-100">
+            <LoginPage />
           </div>
         } />
 
