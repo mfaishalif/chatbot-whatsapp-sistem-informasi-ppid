@@ -1,5 +1,4 @@
 import { Outlet, useLocation } from "react-router-dom"
-import { Outlet, useLocation } from "react-router-dom"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import { Separator } from "@/components/ui/separator"
@@ -26,10 +25,6 @@ function getBreadcrumb(pathname: string) {
 }
 
 export default function Sidebar() {
-  const location = useLocation()
-  const { pathname } = location
-  const breadcrumb = getBreadcrumb(pathname)
-
   const location = useLocation()
   const { pathname } = location
   const breadcrumb = getBreadcrumb(pathname)
