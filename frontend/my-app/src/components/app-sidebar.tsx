@@ -1,4 +1,7 @@
-import { ChevronRight, FileText, FolderOpen, Home } from "lucide-react"
+import { ChevronRight, Home, Clipboard, Code2, Globe } from "lucide-react"
+import { useLocation } from "react-router-dom"
+import { getSidebarData } from "@/lib/sidebarData"
+import React from "react"
 
 import {
   Sidebar,
@@ -17,31 +20,15 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 
-// Collapsible items
-const data = {
-  navMain: [
-    {
-      title: "Manajemen Permohonan Informasi",
-      url: "#",
-      icon: FolderOpen,
-      items: [
-        { title: "Antrian Permohonan", url: "#" },
-        { title: "History Permohonan", url: "#" },
-      ],
-    },
-    {
-      title: "Manajemen Informasi Publik",
-      url: "#",
-      icon: FileText,
-      items: [
-        { title: "Kelola Informasi", url: "#", isActive: true },
-        { title: "Tambahkan Informasi", url: "#" },
-      ],
-    },
-  ],
+const icons: Record<string, React.ElementType> = {
+  Globe,
+  Clipboard,
 }
 
 export function AppSidebar() {
+  const location = useLocation()
+  const { pathname } = location
+  const data = getSidebarData(pathname)
   return (
     <Sidebar className="flex px-4 flex-col items-start shrink-0 border-r bg-neutral-50">
       {/* User Mini Profile Components */}
@@ -62,9 +49,9 @@ export function AppSidebar() {
       </div>
 
       {/* Sidebar Contents */}
-      <SidebarContent className="pl-1">
+      <SidebarContent className= "max-h-90 overflow-y-auto">
         <SidebarGroup>
-          <SidebarGroupLabel className="self-stretch px-3 py-1.5 rounded-sm inline-flex justify-start items-center gap-2 text-black text-lg">
+          <SidebarGroupLabel className="self-stretch px-2 py-1.5 rounded-sm inline-flex justify-start items-center gap-2 text-black text-lg">
             Dashboard
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -92,11 +79,11 @@ export function AppSidebar() {
                       <SidebarMenuButton
                         className="flex items-start gap-2 text-left whitespace-normal w-full h-auto"
                       >
-                        <group.icon className="w-4 h-4 flex-shrink-0 self-center" />
+                        {icons[group.icon] && React.createElement(icons[group.icon], { className: "w-4 h-4 flex-shrink-0 self-center" })}
                         <span className="flex-1 whitespace-normal break-words leading-snug">
                           {group.title}
                         </span>
-                        <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                        <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90 self-center" />
                       </SidebarMenuButton>
                     </CollapsibleTrigger>
 
@@ -119,21 +106,25 @@ export function AppSidebar() {
                   </SidebarMenuItem>
                 </Collapsible>
               ))}
+
+              {/* Kelola Scraping (non-collapsible) */}
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <a href="/KelolaScraping">
+                    <Code2 />
+                    <span>Kelola Scraping</span>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <div className="w-full h-8 px-4 py-2 bg-neutral-50 rounded-md inline-flex justify-between items-center gap-2 mt-auto">
-        <a href="#" className="text-sm text-neutral-900 font-bold">
-          Log out
-        </a>
-        <button className="p-1 hover:bg-neutral-200 rounded">
-          {/* Example icon (X). Swap with lucide-react LogOut if needed */}
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+      
+      {/* New styled logout button with adjusted spacing */}
+      <button className="w-full mt-4 mb-4 px-4 py-2 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 transition-colors">
+        Log out
+      </button>
     </Sidebar>
   )
 }
