@@ -35,6 +35,19 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         </Route>
 
         {/* All routes in pages directory uses sidebar layout */}
+        {/* Login route */}
+        <Route path="/login" element={
+          <div className="min-h-screen min-w-screen flex items-center justify-center bg-neutral-100">
+            <LoginPage />
+          </div>
+        } />
+
+        {/* Form routes grouped under /form/* */}
+        <Route path="/form" element={<Form />}>
+          <Route path="f$template" element={<FormPermohonan />} />
+        </Route>
+
+        {/* All routes in pages directory uses sidebar layout */}
         <Route element={<Sidebar />}>
           <Route path="/KelolaInformasi" element={<KelolaInformasi />} />
           <Route path="/AntrianPermohonan" element={<AntrianPermohonan />} />

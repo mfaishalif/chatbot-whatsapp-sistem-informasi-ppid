@@ -1,4 +1,4 @@
-import { ChevronRight, Home, Clipboard, Code2, Globe } from "lucide-react"
+import { ChevronRight, Home, Clipboard,  Globe } from "lucide-react"
 import { useLocation } from "react-router-dom"
 import { getSidebarData } from "@/lib/sidebarData"
 import React from "react"
@@ -106,16 +106,6 @@ export function AppSidebar() {
                   </SidebarMenuItem>
                 </Collapsible>
               ))}
-
-              {/* Kelola Scraping (non-collapsible) */}
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <a href="/KelolaScraping">
-                    <Code2 />
-                    <span>Kelola Scraping</span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
