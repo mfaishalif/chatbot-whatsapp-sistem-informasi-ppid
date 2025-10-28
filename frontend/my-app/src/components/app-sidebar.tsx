@@ -2,6 +2,7 @@ import { ChevronRight, Home, Clipboard, Code2, Globe } from "lucide-react"
 import { useLocation } from "react-router-dom"
 import { getSidebarData } from "@/lib/sidebarData"
 import React from "react"
+import { useNavigate } from "react-router-dom"
 
 import {
   Sidebar,
@@ -28,6 +29,7 @@ const icons: Record<string, React.ElementType> = {
 export function AppSidebar() {
   const location = useLocation()
   const { pathname } = location
+  const navigate = useNavigate()
   const data = getSidebarData(pathname)
   return (
     <Sidebar className="flex px-4 flex-col items-start shrink-0 border-r bg-neutral-50">
@@ -122,7 +124,10 @@ export function AppSidebar() {
       </SidebarContent>
       
       {/* New styled logout button with adjusted spacing */}
-      <button className="w-full mt-4 mb-4 px-4 py-2 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 transition-colors">
+      <button
+        onClick={() => navigate("/login")}
+        className="w-full mt-4 mb-4 px-4 py-2 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 transition-colors"
+      >
         Log out
       </button>
     </Sidebar>

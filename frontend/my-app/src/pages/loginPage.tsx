@@ -1,7 +1,7 @@
 import { Separator } from "@radix-ui/react-separator"
 import logoPPID from "../assets/logo-PPID-bojonegoro.png"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+// using native inputs here so we can attach refs and key handlers
 import {
   Form,
   FormControl,
@@ -14,7 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { Eye } from "lucide-react"
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 
 const loginSchema = z.object({
@@ -60,6 +60,31 @@ export default function LoginPage() {
     navigate("/KelolaInformasi")
   }
 
+  const usernameRef = useRef<HTMLInputElement | null>(null)
+  const passwordRef = useRef<HTMLInputElement | null>(null)
+
+  const handleEnterOnUsername = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Enter") return
+    e.preventDefault()
+    const pwd = form.getValues("password")
+    if (!pwd) {
+      passwordRef.current?.focus()
+    } else {
+      form.handleSubmit(onSubmit)()
+    }
+  }
+
+  const handleEnterOnPassword = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Enter") return
+    e.preventDefault()
+    const user = form.getValues("username")
+    if (!user) {
+      usernameRef.current?.focus()
+    } else {
+      form.handleSubmit(onSubmit)()
+    }
+  }
+
   return (
     <div className="min-w-[800px] min-h-[449px] flex flex-row rounded-lg bg-white shadow-md">
       <div className="min-w-[399px] min-h-[440px] p-6 gap-[53px] flex flex-col">
@@ -92,10 +117,16 @@ export default function LoginPage() {
                 <FormItem>
                   <FormLabel className="font-medium">Username</FormLabel>
                   <FormControl>
-                    <Input 
-                      {...field} 
+                    <input
+                      {...field}
+                      ref={(e) => {
+                        field.ref(e)
+                        usernameRef.current = e
+                      }}
                       autoComplete="off"
                       placeholder="Enter your username"
+                      onKeyDown={handleEnterOnUsername}
+                      className="file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive"
                     />
                   </FormControl>
                   <FormMessage />
@@ -113,6 +144,11 @@ export default function LoginPage() {
                     <div className="relative">
                       <input
                         {...field}
+                        ref={(e) => {
+                          field.ref(e)
+                          passwordRef.current = e
+                        }}
+                        onKeyDown={handleEnterOnPassword}
                         type={showPassword ? "text" : "password"}
                         autoComplete="off"
                         placeholder="Enter your password"
