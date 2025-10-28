@@ -49,16 +49,7 @@ export default function Sidebar() {
                     <BreadcrumbSeparator className="hidden md:block" />
                   </>
                 )}
-                {breadcrumb.parent && (
-                  <>
-                    <BreadcrumbItem className="hidden md:block">
-                      <BreadcrumbLink href="#">{breadcrumb.parent}</BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator className="hidden md:block" />
-                  </>
-                )}
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{breadcrumb.current}</BreadcrumbPage>
                   <BreadcrumbPage>{breadcrumb.current}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
