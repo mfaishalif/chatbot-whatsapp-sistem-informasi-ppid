@@ -1,0 +1,272 @@
+/**
+ * File: frontend/my-app/src/pages/DetailInformasi.tsx
+ * Deskripsi: Halaman untuk melihat dan mengedit detail informasi publik.
+ */
+import { useState, useEffect } from 'react';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { toast } from 'sonner';
+import { Save, ArrowLeft, Trash2, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+
+const API_BASE_URL = "/api";
+
+
+const initialFormData = {
+  namaInformasi: '',
+  kategori: '',
+  konten: '',
+  penulis: '',
+  tanggalTerbit: '',
+  tags: '',
+};
+
+export default function DetailInformasi() {
+  const { informasiId: paramId } = useParams<{ informasiId: string }>();
+  const [searchParams] = useSearchParams();
+  const queryId = searchParams.get('id');
+  const informasiId = paramId || queryId;
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState(initialFormData);
+  const [isEdited, setIsEdited] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!informasiId) {
+      toast.error("ID Informasi tidak valid.");
+      setIsLoading(false);
+      navigate('/informasi/daftar');
+      return;
+    }
+
+    setIsLoading(true);
+    fetch(`${API_BASE_URL}/informasi/${informasiId}`)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        setFormData({
+          namaInformasi: data.title || '',
+          kategori: data.category || '',
+          konten: data.content || '',
+          penulis: data.author || '',
+          tanggalTerbit: data.published_date ? new Date(data.published_date).toISOString().split('T')[0] : '',
+          tags: data.tags ? data.tags.join(', ') : '',
+        });
+        setIsLoading(false);
+      })
+      .catch(error => {
+        toast.error(`Gagal memuat data: ${error.message}`);
+        setIsLoading(false);
+        navigate('/informasi/daftar');
+      });
+
+  }, [informasiId, navigate]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    setIsEdited(true);
+  };
+
+
+  const handleBack = () => {
+    navigate('/informasi/daftar');
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isFormValid) {
+      toast.error('Silakan isi semua kolom yang wajib diisi.');
+      return;
+    }
+    setIsSaving(true);
+    try {
+      const payload = {
+        ...formData,
+        tanggalTerbit: formData.tanggalTerbit || null,
+        penulis: formData.penulis || null,
+        sumber: null, // Asumsikan sumber tidak diupdate di form ini, atau tambahkan field
+      };
+
+      const response = await fetch(`${API_BASE_URL}/informasi/${informasiId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.detail || 'Gagal menyimpan perubahan.');
+      }
+      toast.success('Informasi berhasil diperbarui!');
+      setIsEdited(false);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Terjadi kesalahan.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    setIsDeleting(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/informasi/${informasiId}`, {
+        method: 'DELETE',
+      });
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.detail || 'Gagal menghapus informasi.');
+      }
+      toast.success('Informasi berhasil dihapus.');
+      navigate('/DaftarInformasi');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Terjadi kesalahan.');
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const isFormValid =
+    formData.namaInformasi.trim() !== '' &&
+    formData.kategori.trim() !== '' &&
+    formData.konten.trim() !== '';
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-6 p-4">
+      <Button
+        onClick={handleBack}
+        variant="outline"
+        className="w-fit h-fit items-start px-4 py-2 gap-2 bg-neutral-100 text-neutral-900 border-none hover:bg-neutral-200"
+      >
+        <ArrowLeft className="h-6 w-6" />
+        <span className="font-inter font-medium text-sm">Kembali ke Daftar Informasi</span>
+      </Button>
+
+      <header
+        className="font-inter font-medium text-xl text-start"
+        style={{ fontSize: '20px', lineHeight: '150%', letterSpacing: '1.5%', color: 'rgb(0, 0, 0)' }}
+      >
+        Detail Informasi Publik
+      </header>
+
+      <form onSubmit={handleSave} className="flex flex-col gap-6">
+        <div className="flex gap-7 w-full">
+          <div className="flex flex-col gap-2 flex-1 min-w-[468px]">
+            <Label className="flex items-center gap-1">
+              <span className="font-inter font-medium text-sm">Nama Informasi</span>
+              <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              type="text" name="namaInformasi" value={formData.namaInformasi} onChange={handleInputChange}
+              placeholder="Masukkan nama informasi"
+              className="font-inter font-medium text-sm"
+            />
+          </div>
+          <div className="flex flex-col gap-2 w-[200px]">
+            <Label className="flex items-center gap-1">
+              <span className="font-inter font-medium text-sm">Kategori</span>
+              <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              type="text"
+              name="kategori"
+              value={formData.kategori}
+              onChange={handleInputChange}
+              placeholder="Masukkan kategori"
+              className="font-inter font-medium text-sm"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Label className="flex items-center gap-1">
+            <span className="font-inter font-medium text-sm">Konten</span>
+            <span className="text-red-500">*</span>
+          </Label>
+          <Textarea name="konten" value={formData.konten} onChange={handleInputChange} placeholder="Masukkan konten informasi"
+            className="font-inter font-medium resize-none text-sm" rows={5}
+          />
+        </div>
+
+        <div className="flex gap-7 w-full">
+          <div className="flex flex-col gap-2 flex-1">
+            <Label className="font-inter font-medium text-sm">Penulis</Label>
+            <Input type="text" name="penulis" value={formData.penulis} onChange={handleInputChange} placeholder="Masukkan nama penulis" className="font-inter font-medium text-sm" />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label className="font-inter font-medium text-sm">Tanggal Terbit</Label>
+            <Input type="date" name="tanggalTerbit" value={formData.tanggalTerbit} onChange={handleInputChange} className="font-inter font-medium text-sm" />
+          </div>
+        </div>
+
+
+        <div className="flex flex-col gap-2">
+          <Label className="font-inter font-medium text-sm">Tags</Label>
+          <Input type="text" name="tags" value={formData.tags} onChange={handleInputChange} placeholder="pisahkan, dengan, koma" className="font-inter font-medium text-sm" />
+        </div>
+      </form>
+
+      <div className="flex gap-2">
+        <Button onClick={handleSave} disabled={!isFormValid || !isEdited || isSaving}
+          className="flex-1 h-10 font-inter font-medium flex items-center justify-center gap-2 bg-green-500 text-white hover:bg-green-600 disabled:bg-neutral-400"
+        >
+          {isSaving ? <Loader2 className="h-6 w-6 animate-spin" /> : <Save size={24} />}
+          <span>Simpan Perubahan</span>
+        </Button>
+
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button variant="destructive" disabled={isDeleting}
+              className="flex-1 h-10 font-inter font-medium flex items-center justify-center gap-2"
+            >
+              {isDeleting ? <Loader2 className="h-6 w-6 animate-spin" /> : <Trash2 size={24} />}
+              <span>Hapus</span>
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Apakah Anda yakin?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Tindakan ini tidak dapat dibatalkan. Ini akan menghapus informasi secara permanen dari server.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Batal</AlertDialogCancel>
+              <AlertDialogAction onClick={handleDelete} className="bg-red-500 hover:bg-red-600">Lanjutkan</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </div>
+    </div>
+  );
+}
