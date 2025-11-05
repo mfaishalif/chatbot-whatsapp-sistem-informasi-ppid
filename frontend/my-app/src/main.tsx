@@ -4,12 +4,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Navbar from "./layouts/LayoutNavbar" // old layout with navbar
 import Sidebar from "./layouts/LayoutSidebar" // new layout with sidebar
 import Form from "./layouts/LayoutForm"
-import KelolaInformasi from "./pages/KelolaInformasi"
+import DaftarInformasi from "./pages/DaftarInformasi"
 import FormPermohonan from "./pages/FormPermohonan"
 import "./index.css"
 import AntrianPermohonan from "./pages/AntrianPermohonan"
 import LoginPage from "./pages/loginPage"
 import KelolaScraping from "./pages/KelolaScraping"
+import RiwayatPermohonan from "./pages/RiwayatPermohonan"
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -37,8 +38,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 
         {/* All routes in pages directory uses sidebar layout */}
         <Route element={<Sidebar />}>
-          <Route path="/KelolaInformasi" element={<KelolaInformasi />} />
+          <Route path="/DaftarInformasi" element={<DaftarInformasi />} />
           <Route path="/AntrianPermohonan" element={<AntrianPermohonan />} />
+          <Route path="/RiwayatPermohonan" element={<RiwayatPermohonan />} />
           <Route path="/KelolaScraping" element={<KelolaScraping />} />
         </Route>
       </Routes>

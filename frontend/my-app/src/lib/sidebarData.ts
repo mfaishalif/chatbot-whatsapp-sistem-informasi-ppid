@@ -8,15 +8,15 @@ export function getSidebarData(pathname: string) {
         icon: "Clipboard",
         items: [
           { title: "Antrian Permohonan", url: "/AntrianPermohonan", isActive: pathname === "/AntrianPermohonan" },
-          { title: "History Permohonan", url: "#", isActive: pathname === "#" },
+          { title: "Riwayat Permohonan", url: "/RiwayatPermohonan", isActive: pathname === "#" },
         ],
       },
       {
-        title: "Kelola Informasi Publik",
+        title: "Kelola KnowledgeBase",
         url: "#",
         icon: "Globe",
         items: [
-          { title: "Kelola Informasi", url: "/KelolaInformasi", isActive: pathname === "/KelolaInformasi" },
+          { title: "Daftar Informasi", url: "/DaftarInformasi", isActive: pathname === "/DaftarInformasi" },
           { title: "Tambahkan Informasi", url: "#", isActive: pathname === "#" },
         ],
       },

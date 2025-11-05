@@ -57,7 +57,7 @@ export default function LoginPage() {
     // Success (prototype - no actual login)
     console.log("Login successful (prototype - no data saved)", data)
     alert("Login successful (prototype - no data saved)")
-    navigate("/KelolaInformasi")
+    navigate("/DaftarInformasi")
   }
 
   const usernameRef = useRef<HTMLInputElement | null>(null)

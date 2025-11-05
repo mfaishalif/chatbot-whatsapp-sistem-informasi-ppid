@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom"
 import { getSidebarData } from "@/lib/sidebarData"
 import React from "react"
 import { useNavigate } from "react-router-dom"
+import LogoBojonegoro from "@/assets/Logo-Bojonegoro.png"
 
 import {
   Sidebar,
@@ -37,7 +38,7 @@ export function AppSidebar() {
       <div className="w-59.5 h-20 min-h-9 px-3 py-2 bg-neutral-50 rounded-md inline-flex justify-start items-center gap-3">
         <div data-size="Large" data-type="Avatar" className="w-10 h-10 relative">
           <div data-picture="On" data-roundness-type="Round" data-size="Regular" className="w-8 h-8 left-[4px] top-[4px] absolute overflow-hidden">
-          <img className="w-8 h-8 left-0 top-0 absolute rounded-full" src="https://placehold.co/32x32" />
+          <img className="w-8 h-8 left-0 top-0 absolute rounded-full" src={LogoBojonegoro} />
           </div>
         </div>
         <div className="flex-1 inline-flex flex-col items-start justify-center">
@@ -51,7 +52,7 @@ export function AppSidebar() {
       </div>
 
       {/* Sidebar Contents */}
-      <SidebarContent className= "max-h-90 overflow-y-auto">
+      <SidebarContent className= "max-h-fit overflow-y-auto">
         <SidebarGroup>
           <SidebarGroupLabel className="self-stretch px-2 py-1.5 rounded-sm inline-flex justify-start items-center gap-2 text-black text-lg">
             Dashboard
@@ -91,13 +92,12 @@ export function AppSidebar() {
 
                     {/* Submenu items, also styled the same */}
                     <CollapsibleContent>
-                      <SidebarMenu className="pl-6">
+                      <SidebarMenu className="pl-6 text-neutral-700">
                         {group.items.map((subItem) => (
                           <SidebarMenuItem key={subItem.title}>
                             <SidebarMenuButton
                               asChild
-                              isActive={subItem.isActive}
-                              className={subItem.isActive ? "bg-[#2a2a2a] text-white font-normal" : "font-normal"}
+                              className={subItem.isActive ? "bg-neutral-200 font-normal" : "font-normal"}
                             >
                               <a href={subItem.url}>{subItem.title}</a>
                             </SidebarMenuButton>
