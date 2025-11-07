@@ -60,7 +60,7 @@ def step_impl(context):
         EC.presence_of_element_located(LOCATORS["text_dashboard"])
     )
 
-@then('Admin diarahkan ke halaman "Beranda"')
+@then('Admin diarahkan ke halaman "Dashboard"')
 def step_impl(context):
     # Verifikasi bahwa kita sudah tidak lagi di halaman login
     # Kita tunggu URL-nya berubah dari URL login
