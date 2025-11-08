@@ -141,9 +141,16 @@ export default function AntrianPermohonan() {
               className="text-start px-6 py-2 font-normal"
             >
               <button
-                onClick={() => navigate(`/antrian/${row.id}`)}
+                onClick={() => {
+                  // TODO: Backend implementation - navigate to detail page with specific permohonan ID
+                  // Replace hardcoded route with dynamic route based on row.id
+                  // Example: navigate(`/detail/detail$template?id=${row.id}`)
+                  // The DetailPermohonan page should fetch permohonan data using row.id
+                  // and display status from permohonan.status attribute
+                  navigate("/detail/detail$template")
+                }}
                 className="flex items-center justify-start gap-2 hover:opacity-70 transition-opacity"
-                aria-label={`Edit antrian ${row.id}`}
+                aria-label={`View detail ${row.id}`}
               >
                 <Pencil className="h-4 w-4 text-neutral-900" />
                 <span>Edit</span>

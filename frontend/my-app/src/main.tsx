@@ -6,6 +6,7 @@ import Sidebar from "./layouts/LayoutSidebar" // new layout with sidebar
 import Form from "./layouts/LayoutForm"
 import DaftarInformasi from "./pages/DaftarInformasi"
 import FormPermohonan from "./pages/FormPermohonan"
+import DetailPermohonan from "./pages/DetailPermohonan"
 import "./index.css"
 import AntrianPermohonan from "./pages/AntrianPermohonan"
 import LoginPage from "./pages/loginPage"
@@ -36,7 +37,16 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="f$template" element={<FormPermohonan />} />
         </Route>
 
-        {/* All routes in pages directory uses sidebar layout */}
+        {/* Detail routes - same structure as form routes but under /detail/* */}
+        <Route element={<Sidebar />}>
+          <Route path="/detail" element={<Form />}>
+            <Route path="detail$template" element={<DetailPermohonan />} />
+            <Route path="detail$disetujui" element={<DetailPermohonan />} />
+            <Route path="detail$ditolak" element={<DetailPermohonan />} />
+          </Route>
+        </Route>
+        
+        {/* Other sidebar routes */}
         <Route element={<Sidebar />}>
           <Route path="/DaftarInformasi" element={<DaftarInformasi />} />
           <Route path="/AntrianPermohonan" element={<AntrianPermohonan />} />
