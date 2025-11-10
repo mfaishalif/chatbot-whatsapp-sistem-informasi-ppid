@@ -32,7 +32,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 
         {/* Form routes grouped under /form/* */}
         <Route path="/form" element={<Form />}>
-          <Route path="f$template" element={<FormPermohonan />} />
+          <Route path="permohonan-informasi" element={<FormPermohonan />} />
         </Route>
 
         {/* All routes in pages directory uses sidebar layout */}

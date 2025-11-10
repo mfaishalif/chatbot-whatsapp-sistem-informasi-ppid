@@ -7,7 +7,7 @@ type FormMeta = {
 }
 
 const formMetadata: Record<string, FormMeta> = {
-  "fpip": {
+  "permohonan-informasi": {
     title: "Permohonan Informasi Publik",
     description: "Ajukan permohonan informasi publik secara online dengan mudah dan transparan sesuai dengan UU No. 14 Tahun 2008"
   },
@@ -18,7 +18,7 @@ const formMetadata: Record<string, FormMeta> = {
 const InfoBox = ({ formPath }: { formPath: string }) => {
   const baseContainer = "border rounded-lg p-6";
   // Special panel for the "formpermohonan" route
-  if (formPath.startsWith("f$")) {
+  if (formPath === "permohonan-informasi") {
     const steps = [
       { text: "Mengisi data pemohon lengkap (nama, alamat, kontak)", icon: Info },
       { text: "Menjelaskan rincian informasi yang diminta dengan jelas", icon: FileText },
@@ -30,11 +30,9 @@ const InfoBox = ({ formPath }: { formPath: string }) => {
     return (
       <div className="lg:col-span-1">
         <div 
-        className={`${baseContainer} bg-blue-50 border-slate-200 gap-[25px]`}
-        style={{ fontFamily: "inter"}}
-        >
-          <h2 className="text-start font-bold text-xl text-blue-700 mb-4">Informasi Penting</h2>
-          <div className="text-start font-bold text-sm text-[#3B82F6]">
+        className={`${baseContainer} bg-blue-50 border-slate-200 gap-[25px]`}>
+          <h2 className="text-start font-geist font-semibold text-lg text-blue-700 mb-4">Informasi Penting</h2>
+          <div className="text-start font-geist font-medium text-sm text-[#3B82F6]">
             <ul className="space-y-2">
               {steps.map(({ text, icon: Icon }, i) => (
                 <li
@@ -58,8 +56,8 @@ const InfoBox = ({ formPath }: { formPath: string }) => {
   return (
     <div className="lg:col-span-1">
       <div className={`${baseContainer} bg-blue-50 border-blue-200`}>
-        <h2 className="font-semibold text-lg text-blue-900 mb-4">Informasi Penting</h2>
-        <div className="space-y-4 text-sm text-blue-800">
+        <h2 className="font-geist font-semibold text-lg text-blue-900 mb-4">Informasi Penting</h2>
+        <div className="space-y-4 font-geist text-sm text-blue-800">
           <p>
             Sebelum mengisi formulir, pastikan Anda telah menyiapkan:
           </p>
@@ -72,7 +70,7 @@ const InfoBox = ({ formPath }: { formPath: string }) => {
           <p className="pt-2">
             Untuk informasi lebih lanjut, silakan hubungi:
           </p>
-          <p className="font-medium">
+          <p className="font-geist font-medium">
             Email: ppid@example.com<br />
             Telp: (021) 1234-5678
           </p>
@@ -85,7 +83,7 @@ const InfoBox = ({ formPath }: { formPath: string }) => {
 export default function LayoutForm() {
   const location = useLocation()
   const formPath = location.pathname.split("/").pop() || ""
-  const meta = formMetadata[formPath.startsWith("f$") ? "fpip" : ""] || {
+  const meta = formMetadata[formPath] || {
     title: "Form Not Found",
     description: "The requested form does not exist"
   }

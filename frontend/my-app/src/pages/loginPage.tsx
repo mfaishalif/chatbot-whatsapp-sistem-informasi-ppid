@@ -37,27 +37,30 @@ export default function LoginPage() {
     },
   })
 
-  const onSubmit = (data: LoginFormValues) => {
+  const onSubmit = async (data: LoginFormValues) => {
     setGeneralError(null)
 
-    // Check if fields are empty (zod will handle this, but show general error)
-    if (!data.username || !data.password) {
-      setGeneralError("Please fill in all fields")
-      form.setValue("password", "")
-      return
-    }
+    try {
+      const response = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
-    // Check credentials (prototype only, no actual backend)
-    if (data.username !== "admin" || data.password !== "password") {
-      setGeneralError("Invalid username or password")
-      form.setValue("password", "")
-      return
+      if (response.ok) {
+        console.log("Login successful");
+        navigate("/KelolaInformasi");
+      } else {
+        const errorData = await response.json();
+        setGeneralError(errorData.detail || "An unknown error occurred");
+        form.setValue("password", "");
+      }
+    } catch (error) {
+      setGeneralError("Failed to connect to the server. Please try again later.");
+      console.error("Login error:", error);
     }
-
-    // Success (prototype - no actual login)
-    console.log("Login successful (prototype - no data saved)", data)
-    alert("Login successful (prototype - no data saved)")
-    navigate("/KelolaInformasi")
   }
 
   const usernameRef = useRef<HTMLInputElement | null>(null)

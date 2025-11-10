@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -7,8 +7,10 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select"
-import { Check, Terminal } from "lucide-react"
+import { Check, Terminal, Loader2, Trash2 } from "lucide-react"
 import { Checkbox } from "@/components/ui/checkbox"
+
+const API_BASE_URL = "http://localhost:8000/api"
 
 const INTERVALS = [
   { value: "daily", label: "Setiap Hari" },
@@ -18,75 +20,132 @@ const INTERVALS = [
 ]
 
 const CATEGORIES = [
-  "Berkala",
-  "Setiap Saat",
   "Berita Serta Merta",
   "Covid-19",
+  "Berita Uncategorized",
   "Profil",
-  "Regulasi",
-  "Layanan",
-  "Daftar Informasi Publik",
+  "Informasi Dikecualikan",
+  "Hak Pemohon Informasi",
+  "Form Permohonan Informasi",
+  "Form Keberatan",
 ]
 
 export default function KelolaScraping() {
   const [interval, setInterval] = useState<string | undefined>(undefined)
-  const [saved, setSaved] = useState(false)
-  const [savedValue, setSavedValue] = useState<string | undefined>(undefined)
+  const [isSaving, setIsSaving] = useState(false)
+  const [isScraping, setIsScraping] = useState(false)
+  const [nextRunTime, setNextRunTime] = useState<string | null>(null)
 
-  const [selectedCategories, setSelectedCategories] = useState<
-    Set<string>
-  >(new Set())
-
-  // accessed categories after pressing Run (session-only)
-  // store accessed categories as an array so React state updates are straightforward
+  const [selectedCategories, setSelectedCategories] = useState<Set<string>>(new Set())
   const [accessedCategories, setAccessedCategories] = useState<string[]>([])
 
   const anyCategorySelected = selectedCategories.size > 0
 
- 
+  // Fetch schedule status on component mount
+  useEffect(() => {
+    const fetchSchedule = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/scraping/schedule`)
+        if (response.ok) {
+          const data = await response.json()
+          if (data.next_run) {
+            setNextRunTime(new Date(data.next_run).toLocaleString("id-ID"))
+          }
+        }
+      } catch (error) {
+        console.error("Failed to fetch schedule:", error)
+      }
+    }
+    fetchSchedule()
+  }, [])
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!interval) return
-    setSaved(true)
-    setSavedValue(interval)
+    setIsSaving(true)
+    try {
+      const response = await fetch(`${API_BASE_URL}/scraping/schedule`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ interval }),
+      })
+      const data = await response.json()
+      if (response.ok) {
+        alert(`Jadwal berhasil diatur untuk setiap ${interval}.`)
+        setNextRunTime(new Date(data.next_run).toLocaleString("id-ID"))
+      } else {
+        throw new Error(data.detail || "Failed to save schedule")
+      }
+    } catch (error) {
+      console.error(error)
+      alert(error.message)
+    } finally {
+      setIsSaving(false)
+    }
   }
 
-  const handleIntervalChange = (value?: string) => {
-    setInterval(value)
-    // if user changes after save, re-enable save
-    if (saved && value !== savedValue) setSaved(false)
+  const handleDeleteSchedule = async () => {
+    if (!window.confirm("Apakah Anda yakin ingin membatalkan jadwal scraping otomatis?")) return
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/scraping/schedule`, {
+        method: "DELETE",
+      })
+      const data = await response.json()
+      if (response.ok) {
+        alert(data.message)
+        setNextRunTime(null)
+        setInterval(undefined) // Reset select
+      } else {
+        throw new Error(data.detail || "Failed to delete schedule")
+      }
+    } catch (error) {
+      console.error(error)
+      alert(error.message)
+    }
   }
 
-  const handleRun = () => {
+  const handleRun = async () => {
     if (!anyCategorySelected) return
-    // capture current selections into an array and store as plain array state
-    const current = Array.from(selectedCategories)
-    // merge previous accessed categories with current selections so checks accumulate
-    setAccessedCategories((prev) => Array.from(new Set([...prev, ...current])))
-    // reset the checkbox selections after running (session-only)
-    setSelectedCategories(new Set())
+    setIsScraping(true)
+    const currentCategories = Array.from(selectedCategories)
+    try {
+      const response = await fetch(`${API_BASE_URL}/scraping/run`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ categories: currentCategories }),
+      })
+      if (response.status === 202) {
+        alert("Proses scraping berhasil dimulai di background!")
+        setAccessedCategories((prev) => Array.from(new Set([...prev, ...currentCategories])))
+      } else {
+        const errorData = await response.json()
+        alert(`Gagal memulai scraping: ${errorData.detail || response.statusText}`)
+      }
+    } catch (error) {
+      console.error("Error calling scraping API:", error)
+      alert("Terjadi kesalahan saat menghubungi server.")
+    } finally {
+      setIsScraping(false)
+      setSelectedCategories(new Set())
+    }
   }
 
   return (
     <div className="flex flex-col p-[25px] text-start">
       <div className="flex flex-col gap-[24px] items-start text-start">
-        {/* First div: header */}
         <div>
-          <h1
-            className="font-inter font-medium text-[32px] leading-[150%] tracking-[1.5%] text-neutral-900"
-          >
+          <h1 className="font-inter font-medium text-[32px] leading-[150%] tracking-[1.5%] text-neutral-900">
             Otomatisasi Perbaruan KnowledgeBase
           </h1>
         </div>
 
-        {/* Second div */}
         <div className="flex flex-col gap-[10px] w-full">
           <div>
             <div className="font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900">
               Perbaruan Terjadwal Selanjutnya
             </div>
             <span className="block font-geist font-medium text-[14px] leading-[150%] tracking-[1.5%] text-black">
-              5 Oktober 2025
+              {nextRunTime || "Tidak ada jadwal aktif"}
             </span>
           </div>
 
@@ -94,56 +153,37 @@ export default function KelolaScraping() {
             <div className="font-inter font-semibold text-[14px] leading-[20px]">
               Keseringan Perbaruan Otomatis
             </div>
-
-            <div className="flex items-start gap-3">
-              <Select
-                value={interval}
-                onValueChange={(v) => handleIntervalChange(v || undefined)}
-              >
-                <SelectTrigger
-                  aria-label="Pilih Interval Waktu"
-                  className="w-[350px] h-[36px]"
-                >
+            <div className="flex items-center gap-3">
+              <Select value={interval} onValueChange={setInterval}>
+                <SelectTrigger aria-label="Pilih Interval Waktu" className="w-[350px] h-[36px]">
                   <SelectValue placeholder="Pilih Interval Waktu" />
                 </SelectTrigger>
                 <SelectContent>
                   {INTERVALS.map((it) => (
-                    <SelectItem key={it.value} value={it.value}>
-                      {it.label}
-                    </SelectItem>
+                    <SelectItem key={it.value} value={it.value}>{it.label}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
-
-              <div className="flex items-center gap-3">
-                <Button
-                  disabled={!interval || saved}
-                  onClick={handleSave}
-                  className="h-[36px]"
-                >
-                  Simpan Pilihan
+              <Button disabled={!interval || isSaving} onClick={handleSave} className="h-[36px]">
+                {isSaving ? <Loader2 className="animate-spin"/> : "Simpan Pilihan"}
+              </Button>
+              {nextRunTime && (
+                <Button variant="outline" size="icon" onClick={handleDeleteSchedule} className="h-[36px] w-[36px]">
+                  <Trash2 className="text-red-600"/>
                 </Button>
-
-                {/* green checkmark 8px away when saved */}
-                {saved && (
-                  <Check className="text-green-600" style={{ marginLeft: 8 }} />
-                )}
-              </div>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Third div: Perbarui Manual + Kategori */}
         <div className="flex flex-col gap-[10px] w-full">
           <div className="font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900">
             Perbarui Manual
           </div>
-
           <div className="flex flex-col gap-2">
             <div className="font-geist font-medium text-[14px] leading-[150%] tracking-[0.5%] text-neutral-900">
-              Kategori
+              Pilih Kategori untuk di-Scrape
             </div>
-
             <div className="grid grid-cols-1 gap-2">
               {CATEGORIES.map((c) => {
                 const checked = selectedCategories.has(c)
@@ -153,7 +193,6 @@ export default function KelolaScraping() {
                     <Checkbox
                       checked={checked}
                       onCheckedChange={(v) => {
-                        // Radix can pass boolean or "indeterminate"
                         const isChecked = v === true
                         setSelectedCategories((prev) => {
                           const next = new Set(prev)
@@ -167,10 +206,7 @@ export default function KelolaScraping() {
                     <span className="font-geist font-regular text-[14px] leading-[150%] tracking-[0.5%] text-neutral-900">
                       {c}
                     </span>
-                    {/* hidden checkmark 12px beside text when accessed */}
-                    {accessed && (
-                      <Check className="text-green-600 size-4" style={{ marginLeft: 6 }} />
-                    )}
+                    {accessed && <Check className="text-green-600 size-4" style={{ marginLeft: 6 }} />}
                   </label>
                 )
               })}
@@ -178,16 +214,19 @@ export default function KelolaScraping() {
           </div>
         </div>
 
-        {/* Fourth div: Run Button */}
         <div>
           <Button
             onClick={handleRun}
-            disabled={!anyCategorySelected}
+            disabled={!anyCategorySelected || isScraping}
             className="bg-black text-white w-[125px] h-[39px] flex items-center justify-start gap-3 pl-3"
           >
-            <Terminal className="size-6 text-white" />
+            {isScraping ? (
+              <Loader2 className="size-6 text-white animate-spin" />
+            ) : (
+              <Terminal className="size-6 text-white" />
+            )}
             <span className="font-geist font-medium text-[14px] leading-[150%] tracking-[0.5%] text-white">
-              Jalankan
+              {isScraping ? "..." : "Jalankan"}
             </span>
           </Button>
         </div>

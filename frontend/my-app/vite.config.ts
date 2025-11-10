@@ -13,7 +13,12 @@ export default defineConfig({
   },
   server:{
     host: true,
-    allowedHosts: ['.trycloudflare.com', 'frontend.jarkomnikomayo.xyz'],
-    port: 5173
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+      },
+    },
   }
 })
