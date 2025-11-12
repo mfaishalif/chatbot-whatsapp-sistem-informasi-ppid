@@ -51,7 +51,7 @@ export default function LoginPage() {
 
       if (response.ok) {
         console.log("Login successful");
-        navigate("/KelolaInformasi");
+        navigate("/DaftarInformasi");
       } else {
         const errorData = await response.json();
         setGeneralError(errorData.detail || "An unknown error occurred");

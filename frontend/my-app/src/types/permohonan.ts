@@ -1,0 +1,17 @@
+export type Permohonan = {
+  id_permohonan: number;
+  nama_lengkap: string;
+  nik: string;
+  alamat: string;
+  pekerjaan: string;
+  no_telpon: string;
+  email: string;
+  rincian_informasi: string;
+  tujuan_penggunaan: string;
+  cara_memperoleh: string;
+  cara_mendapatkan_salinan: string;
+  status_permohonan: string;
+  created_at: string;
+  updated_at: string;
+  durasi: string;
+};

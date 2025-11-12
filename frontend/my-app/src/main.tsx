@@ -4,12 +4,14 @@ import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Navbar from "./layouts/LayoutNavbar" // old layout with navbar
 import Sidebar from "./layouts/LayoutSidebar" // new layout with sidebar
 import Form from "./layouts/LayoutForm"
-import KelolaInformasi from "./pages/KelolaInformasi"
+import DaftarInformasi from "./pages/DaftarInformasi"
 import FormPermohonan from "./pages/FormPermohonan"
+import DetailPermohonan from "./pages/DetailPermohonan"
 import "./index.css"
 import AntrianPermohonan from "./pages/AntrianPermohonan"
 import LoginPage from "./pages/loginPage"
 import KelolaScraping from "./pages/KelolaScraping"
+import RiwayatPermohonan from "./pages/RiwayatPermohonan"
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -35,10 +37,20 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="permohonan-informasi" element={<FormPermohonan />} />
         </Route>
 
-        {/* All routes in pages directory uses sidebar layout */}
+        {/* Detail routes - same structure as form routes but under /detail/* */}
         <Route element={<Sidebar />}>
-          <Route path="/KelolaInformasi" element={<KelolaInformasi />} />
+          <Route path="/detail" element={<Form />}>
+            <Route path="detail$template" element={<DetailPermohonan />} />
+            <Route path="detail$disetujui" element={<DetailPermohonan />} />
+            <Route path="detail$ditolak" element={<DetailPermohonan />} />
+          </Route>
+        </Route>
+        
+        {/* Other sidebar routes */}
+        <Route element={<Sidebar />}>
+          <Route path="/DaftarInformasi" element={<DaftarInformasi />} />
           <Route path="/AntrianPermohonan" element={<AntrianPermohonan />} />
+          <Route path="/RiwayatPermohonan" element={<RiwayatPermohonan />} />
           <Route path="/KelolaScraping" element={<KelolaScraping />} />
         </Route>
       </Routes>

@@ -1,137 +1,241 @@
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
-  SelectTrigger,
-  SelectValue,
   SelectContent,
   SelectItem,
-} from "@/components/ui/select"
-import { Check, Terminal, Loader2, Trash2 } from "lucide-react"
-import { Checkbox } from "@/components/ui/checkbox"
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { MoreHorizontal, Loader2, Trash2, Terminal } from "lucide-react";
 
-const API_BASE_URL = "http://localhost:8000/api"
+const API_BASE_URL = "http://localhost:8000/api";
 
 const INTERVALS = [
   { value: "daily", label: "Setiap Hari" },
   { value: "weekly", label: "Setiap Minggu" },
   { value: "monthly", label: "Setiap Bulan" },
   { value: "semester", label: "Setiap Semester" },
-]
+];
 
-const CATEGORIES = [
-  "Berita Serta Merta",
-  "Covid-19",
-  "Berita Uncategorized",
-  "Profil",
-  "Informasi Dikecualikan",
-  "Hak Pemohon Informasi",
-  "Form Permohonan Informasi",
-  "Form Keberatan",
-]
+type ScrapingTarget = {
+  id: number;
+  url: string;
+  type: "statis" | "dinamis";
+};
 
 export default function KelolaScraping() {
-  const [interval, setInterval] = useState<string | undefined>(undefined)
-  const [isSaving, setIsSaving] = useState(false)
-  const [isScraping, setIsScraping] = useState(false)
-  const [nextRunTime, setNextRunTime] = useState<string | null>(null)
+  // State for scraping targets
+  const [targets, setTargets] = useState<ScrapingTarget[]>([]);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isAlertDialogOpen, setIsAlertDialogOpen] = useState(false);
+  const [currentTarget, setCurrentTarget] = useState<ScrapingTarget | null>(null);
+  const [targetToDelete, setTargetToDelete] = useState<ScrapingTarget | null>(null);
 
-  const [selectedCategories, setSelectedCategories] = useState<Set<string>>(new Set())
-  const [accessedCategories, setAccessedCategories] = useState<string[]>([])
+  // State for scheduled scraping
+  const [interval, setInterval] = useState<string | undefined>(undefined);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isScraping, setIsScraping] = useState(false);
+  const [nextRunTime, setNextRunTime] = useState<string | null>(null);
 
-  const anyCategorySelected = selectedCategories.size > 0
-
-  // Fetch schedule status on component mount
   useEffect(() => {
-    const fetchSchedule = async () => {
-      try {
-        const response = await fetch(`${API_BASE_URL}/scraping/schedule`)
-        if (response.ok) {
-          const data = await response.json()
-          if (data.next_run) {
-            setNextRunTime(new Date(data.next_run).toLocaleString("id-ID"))
-          }
-        }
-      } catch (error) {
-        console.error("Failed to fetch schedule:", error)
-      }
-    }
-    fetchSchedule()
-  }, [])
+    fetchTargets();
+    fetchSchedule();
+  }, []);
 
-  const handleSave = async () => {
-    if (!interval) return
-    setIsSaving(true)
+  // --- Functions for Scheduled Scraping ---
+
+  const fetchSchedule = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/scraping/schedule`);
+      if (response.ok) {
+        const data = await response.json();
+        if (data.next_run) {
+          setNextRunTime(new Date(data.next_run).toLocaleString("id-ID"));
+        }
+      }
+    } catch (error) {
+      console.error("Failed to fetch schedule:", error);
+    }
+  };
+
+  const handleSaveSchedule = async () => {
+    if (!interval) return;
+    setIsSaving(true);
     try {
       const response = await fetch(`${API_BASE_URL}/scraping/schedule`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ interval }),
-      })
-      const data = await response.json()
+      });
+      const data = await response.json();
       if (response.ok) {
-        alert(`Jadwal berhasil diatur untuk setiap ${interval}.`)
-        setNextRunTime(new Date(data.next_run).toLocaleString("id-ID"))
+        alert(`Jadwal berhasil diatur untuk setiap ${interval}.`);
+        setNextRunTime(new Date(data.next_run).toLocaleString("id-ID"));
       } else {
-        throw new Error(data.detail || "Failed to save schedule")
+        throw new Error(data.detail || "Failed to save schedule");
       }
     } catch (error) {
-      console.error(error)
-      alert(error.message)
+      console.error(error);
+      alert(error instanceof Error ? error.message : "An unknown error occurred");
     } finally {
-      setIsSaving(false)
+      setIsSaving(false);
     }
-  }
+  };
 
   const handleDeleteSchedule = async () => {
-    if (!window.confirm("Apakah Anda yakin ingin membatalkan jadwal scraping otomatis?")) return
+    if (!window.confirm("Apakah Anda yakin ingin membatalkan jadwal scraping otomatis?")) return;
 
     try {
       const response = await fetch(`${API_BASE_URL}/scraping/schedule`, {
         method: "DELETE",
-      })
-      const data = await response.json()
+      });
+      const data = await response.json();
       if (response.ok) {
-        alert(data.message)
-        setNextRunTime(null)
-        setInterval(undefined) // Reset select
+        alert(data.message);
+        setNextRunTime(null);
+        setInterval(undefined); // Reset select
       } else {
-        throw new Error(data.detail || "Failed to delete schedule")
+        throw new Error(data.detail || "Failed to delete schedule");
       }
     } catch (error) {
-      console.error(error)
-      alert(error.message)
+      console.error(error);
+      alert(error instanceof Error ? error.message : "An unknown error occurred");
     }
-  }
+  };
 
-  const handleRun = async () => {
-    if (!anyCategorySelected) return
-    setIsScraping(true)
-    const currentCategories = Array.from(selectedCategories)
+  const handleRunManualScraping = async () => {
+    setIsScraping(true);
     try {
       const response = await fetch(`${API_BASE_URL}/scraping/run`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ categories: currentCategories }),
-      })
+      });
       if (response.status === 202) {
-        alert("Proses scraping berhasil dimulai di background!")
-        setAccessedCategories((prev) => Array.from(new Set([...prev, ...currentCategories])))
+        alert("Proses scraping berhasil dimulai di background!");
       } else {
-        const errorData = await response.json()
-        alert(`Gagal memulai scraping: ${errorData.detail || response.statusText}`)
+        const errorData = await response.json();
+        alert(`Gagal memulai scraping: ${errorData.detail || response.statusText}`);
       }
     } catch (error) {
-      console.error("Error calling scraping API:", error)
-      alert("Terjadi kesalahan saat menghubungi server.")
+      console.error("Error calling scraping API:", error);
+      alert("Terjadi kesalahan saat menghubungi server.");
     } finally {
-      setIsScraping(false)
-      setSelectedCategories(new Set())
+      setIsScraping(false);
     }
-  }
+  };
+
+  // --- Functions for Scraping Targets ---
+
+  const fetchTargets = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/scraping/targets`);
+      const data = await response.json();
+      setTargets(data);
+    } catch (error) {
+      console.error("Failed to fetch targets:", error);
+    }
+  };
+
+  const handleAddClick = () => {
+    setCurrentTarget(null);
+    setIsDialogOpen(true);
+  };
+
+  const handleEditClick = (target: ScrapingTarget) => {
+    setCurrentTarget(target);
+    setIsDialogOpen(true);
+  };
+
+  const handleDeleteClick = (target: ScrapingTarget) => {
+    setTargetToDelete(target);
+    setIsAlertDialogOpen(true);
+  };
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false);
+    setCurrentTarget(null);
+  };
+
+  const handleSaveTarget = async (url: string, type: "statis" | "dinamis") => {
+    const method = currentTarget ? "PUT" : "POST";
+    const endpoint = currentTarget
+      ? `${API_BASE_URL}/scraping/targets/${currentTarget.id}`
+      : `${API_BASE_URL}/scraping/targets`;
+
+    try {
+      const response = await fetch(endpoint, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, type }),
+      });
+      if (response.ok) {
+        fetchTargets();
+        handleDialogClose();
+      } else {
+        console.error("Failed to save target");
+      }
+    } catch (error) {
+      console.error("Failed to save target:", error);
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (!targetToDelete) return;
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/scraping/targets/${targetToDelete.id}`,
+        {
+          method: "DELETE",
+        }
+      );
+      if (response.ok) {
+        fetchTargets();
+        setIsAlertDialogOpen(false);
+        setTargetToDelete(null);
+      } else {
+        console.error("Failed to delete target");
+      }
+    } catch (error) {
+      console.error("Failed to delete target:", error);
+    }
+  };
 
   return (
-    <div className="flex flex-col p-[25px] text-start">
+    <div className="p-6 space-y-8">
+      {/* Scheduled Scraping Section */}
       <div className="flex flex-col gap-[24px] items-start text-start">
         <div>
           <h1 className="font-inter font-medium text-[32px] leading-[150%] tracking-[1.5%] text-neutral-900">
@@ -164,7 +268,7 @@ export default function KelolaScraping() {
                   ))}
                 </SelectContent>
               </Select>
-              <Button disabled={!interval || isSaving} onClick={handleSave} className="h-[36px]">
+              <Button disabled={!interval || isSaving} onClick={handleSaveSchedule} className="h-[36px]">
                 {isSaving ? <Loader2 className="animate-spin"/> : "Simpan Pilihan"}
               </Button>
               {nextRunTime && (
@@ -175,62 +279,168 @@ export default function KelolaScraping() {
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="flex flex-col gap-[10px] w-full">
-          <div className="font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900">
-            Perbarui Manual
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="font-geist font-medium text-[14px] leading-[150%] tracking-[0.5%] text-neutral-900">
-              Pilih Kategori untuk di-Scrape
-            </div>
-            <div className="grid grid-cols-1 gap-2">
-              {CATEGORIES.map((c) => {
-                const checked = selectedCategories.has(c)
-                const accessed = accessedCategories.includes(c)
-                return (
-                  <label key={c} className="flex items-center gap-3">
-                    <Checkbox
-                      checked={checked}
-                      onCheckedChange={(v) => {
-                        const isChecked = v === true
-                        setSelectedCategories((prev) => {
-                          const next = new Set(prev)
-                          if (isChecked) next.add(c)
-                          else next.delete(c)
-                          return next
-                        })
-                      }}
-                      className="size-4"
-                    />
-                    <span className="font-geist font-regular text-[14px] leading-[150%] tracking-[0.5%] text-neutral-900">
-                      {c}
-                    </span>
-                    {accessed && <Check className="text-green-600 size-4" style={{ marginLeft: 6 }} />}
-                  </label>
-                )
-              })}
-            </div>
+      {/* Scraping Targets Section */}
+      <div>
+        <div className="flex justify-between items-center mb-4">
+          <h1 className="font-inter font-medium text-[32px] leading-[150%] tracking-[1.5%] text-neutral-900">Kelola Target Scraping</h1>
+          <div className="flex items-center gap-4">
+            <Button onClick={handleRunManualScraping} disabled={isScraping}>
+              {isScraping ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <Terminal className="mr-2 h-4 w-4" />
+              )}
+              Jalankan Scraping Manual
+            </Button>
+            <Button onClick={handleAddClick}>+ Tambah URL</Button>
           </div>
         </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-[60%] text-left">URL</TableHead>
+              <TableHead className="w-[20%] text-center">Jenis Halaman</TableHead>
+              <TableHead className="w-[20%] text-center">Aksi</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {targets.map((target) => (
+              <TableRow key={target.id}>
+                <TableCell className="w-[60%] text-left">{target.url}</TableCell>
+                <TableCell className="w-[20%] text-center">
+                  <Badge variant={target.type === "statis" ? "default" : "secondary"}>
+                    {target.type}
+                  </Badge>
+                </TableCell>
+                <TableCell className="w-[20%] text-center">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="h-8 w-8 p-0">
+                        <span className="sr-only">Open menu</span>
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onClick={() => handleEditClick(target)}>
+                        Ubah
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => handleDeleteClick(target)}
+                        className="text-red-600"
+                      >
+                        Hapus
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
 
-        <div>
-          <Button
-            onClick={handleRun}
-            disabled={!anyCategorySelected || isScraping}
-            className="bg-black text-white w-[125px] h-[39px] flex items-center justify-start gap-3 pl-3"
-          >
-            {isScraping ? (
-              <Loader2 className="size-6 text-white animate-spin" />
-            ) : (
-              <Terminal className="size-6 text-white" />
-            )}
-            <span className="font-geist font-medium text-[14px] leading-[150%] tracking-[0.5%] text-white">
-              {isScraping ? "..." : "Jalankan"}
-            </span>
-          </Button>
+      {/* Dialogs */}
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {currentTarget ? "Ubah URL" : "Tambah URL Baru"}
+            </DialogTitle>
+          </DialogHeader>
+          <URLForm
+            currentTarget={currentTarget}
+            onSave={handleSaveTarget}
+            onCancel={handleDialogClose}
+          />
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog open={isAlertDialogOpen} onOpenChange={setIsAlertDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Konfirmasi Hapus</AlertDialogTitle>
+            <AlertDialogDescription>
+              Apakah Anda yakin ingin menghapus URL ini?
+              <br />
+              <span className="font-semibold">{targetToDelete?.url}</span>
+              <br />
+              Tindakan ini tidak dapat diurungkan.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <Button variant="outline" onClick={() => setIsAlertDialogOpen(false)}>Batal</Button>
+            <Button variant="destructive" onClick={confirmDelete}>Ya, Hapus</Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+}
+
+function URLForm({
+  currentTarget,
+  onSave,
+  onCancel,
+}: {
+  currentTarget: ScrapingTarget | null;
+  onSave: (url: string, type: "statis" | "dinamis") => void;
+  onCancel: () => void;
+}) {
+  const [url, setUrl] = useState("");
+  const [type, setType] = useState<"statis" | "dinamis">("statis");
+
+  useEffect(() => {
+    if (currentTarget) {
+      setUrl(currentTarget.url);
+      setType(currentTarget.type);
+    } else {
+      setUrl("");
+      setType("statis");
+    }
+  }, [currentTarget]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSave(url, type);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div className="grid gap-4 py-4">
+        <div className="grid grid-cols-4 items-center gap-4">
+          <Label htmlFor="url" className="text-right">
+            URL
+          </Label>
+          <Input
+            id="url"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            className="col-span-3"
+          />
+        </div>
+        <div className="grid grid-cols-4 items-center gap-4">
+          <Label htmlFor="type" className="text-right">
+            Jenis Halaman
+          </Label>
+          <Select value={type} onValueChange={(value) => setType(value as "statis" | "dinamis")}>
+            <SelectTrigger className="col-span-3">
+              <SelectValue placeholder="Pilih jenis halaman..." />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="statis">Statis</SelectItem>
+              <SelectItem value="dinamis">Dinamis</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
-    </div>
-  )
+      <DialogFooter>
+        <Button type="button" variant="ghost" onClick={onCancel}>
+          Batal
+        </Button>
+        <Button type="submit">Simpan Perubahan</Button>
+      </DialogFooter>
+    </form>
+  );
 }

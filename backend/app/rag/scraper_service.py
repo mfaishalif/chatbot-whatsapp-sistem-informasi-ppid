@@ -3,11 +3,12 @@ from bs4 import BeautifulSoup
 import time
 import os
 from datetime import datetime
-from typing import List, Dict, Any, Callable
-
+from typing import List, Dict, Any
 from sqlmodel import Session
 from app.models.knowledge_base import KnowledgeBase
 from app.crud.knowledge_base import create_or_update_item
+from app.crud.scraping_target import get_all_scraping_targets
+from app.models.scraping import ScrapingTarget
 
 # ==============================================================================
 # FUNGSI-FUNGSI UTAMA UNTUK SCRAPING
@@ -117,7 +118,7 @@ def ekstrak_info_berita_lengkap(article_url: str) -> Dict[str, Any] | None:
         print(f"  -> Gagal scraping artikel {article_url}: {e}")
         return None
 
-def ekstrak_info_halaman_statis(url: str, default_kategori: str) -> Dict[str, Any] | None:
+def ekstrak_info_halaman_statis(url: str) -> Dict[str, Any] | None:
     """Mengekstrak konten bersih dari halaman statis (non-berita)."""
     try:
         headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
@@ -134,7 +135,7 @@ def ekstrak_info_halaman_statis(url: str, default_kategori: str) -> Dict[str, An
         if breadcrumbs: breadcrumbs.decompose()
         
         title_element = content_div.find('h1')
-        judul = title_element.get_text(strip=True) if title_element else default_kategori
+        judul = title_element.get_text(strip=True) if title_element else "Judul tidak ditemukan"
         if title_element: title_element.decompose()
         
         konten = content_div.get_text(separator='\n', strip=True)
@@ -143,7 +144,6 @@ def ekstrak_info_halaman_statis(url: str, default_kategori: str) -> Dict[str, An
             'judul': judul, 
             'konten': konten,
             'sumber_url': url, 
-            "kategori": default_kategori,
         }
     except requests.exceptions.RequestException as e:
         print(f"  -> Gagal scraping halaman {url}: {e}")
@@ -153,9 +153,9 @@ def ekstrak_info_halaman_statis(url: str, default_kategori: str) -> Dict[str, An
 # FUNGSI-FUNGUSI PEMBUNGKUS UNTUK SETIAP TUGAS
 # ==============================================================================
 
-def jalankan_scrape_berita(base_url: str, kategori_manual: str, session: Session):
-    """Fungsi generik untuk scraping berita dengan logika pembaruan cerdas."""
-    print(f"\nMemulai scraping untuk kategori '{kategori_manual}'...")
+def jalankan_scrape_dinamis(base_url: str, session: Session):
+    """Fungsi generik untuk scraping halaman dinamis dengan logika pembaruan cerdas."""
+    print(f"\nMemulai scraping untuk halaman dinamis: {base_url}...")
     
     total_halaman = dapatkan_jumlah_halaman(base_url)
     scraped_count = 0
@@ -180,7 +180,7 @@ def jalankan_scrape_berita(base_url: str, kategori_manual: str, session: Session
                     source_url=hasil_scrape.get("sumber_url", ""),
                     published_date=hasil_scrape.get("published_date"),
                     author=hasil_scrape.get("author"),
-                    category=kategori_manual,
+                    category="Berita",
                     tags=hasil_scrape.get("tags", []),
                     is_manual_input=False
                 )
@@ -188,132 +188,57 @@ def jalankan_scrape_berita(base_url: str, kategori_manual: str, session: Session
                 scraped_count += 1
             time.sleep(1)
     
-    print(f"\n--- Scraping Kategori '{kategori_manual}' Selesai. Total {scraped_count} item diproses. ---")
+    print(f"\n--- Scraping Halaman Dinamis Selesai. Total {scraped_count} item diproses. ---")
 
-def jalankan_scrape_profil(session: Session):
-    """Fungsi khusus untuk scraping semua halaman Profil PPID."""
-    print("\nMemulai scraping untuk semua halaman Profil PPID...")
-    urls_profil = [
-        "https://ppid.bojonegorokab.go.id/profil-ppid/", "https://ppid.bojonegorokab.go.id/lambang-daerah/",
-        "https://ppid.bojonegorokab.go.id/video-profil/", "https://ppid.bojonegorokab.go.id/visi-misi/",
-        "https://ppid.bojonegorokab.go.id/struktur/", "https://ppid.bojonegorokab.go.id/tugas-fungsi/",
-        "https://ppid.bojonegorokab.go.id/bagan/", "https://ppid.bojonegorokab.go.id/sk-ppid-2025/",
-        "https://ppid.bojonegorokab.go.id/aset-ppid/", "https://ppid.bojonegorokab.go.id/laporan-harta-kekayaan-pejabat/"
-    ]
-    scraped_count = 0
-    for url in urls_profil:
-        print(f"  -> Scraping: {url}")
-        hasil = ekstrak_info_halaman_statis(url, "Profil PPID")
-        if hasil:
-            kb_item = KnowledgeBase(
-                title=hasil.get("judul", ""),
-                content=hasil.get("konten", ""),
-                source_url=hasil.get("sumber_url", ""),
-                category=hasil.get("kategori", "Profil"),
-                is_manual_input=False
-            )
-            create_or_update_item(kb_item, session)
-            scraped_count += 1
-        time.sleep(1)
-    
-    print(f"\n--- Scraping Profil PPID Selesai. Total {scraped_count} item diproses. ---")
-
-def jalankan_scrape_halaman_statis(url: str, kategori_manual: str, session: Session):
+def jalankan_scrape_statis(url: str, session: Session):
     """Fungsi generik untuk scraping satu halaman statis."""
-    print(f"\nMemulai scraping untuk halaman '{kategori_manual}'...")
-    print(f"  -> Scraping: {url}")
-    hasil = ekstrak_info_halaman_statis(url, kategori_manual)
+    print(f"\nMemulai scraping untuk halaman statis: {url}...")
+    hasil = ekstrak_info_halaman_statis(url)
     if hasil:
         kb_item = KnowledgeBase(
             title=hasil.get("judul", ""),
             content=hasil.get("konten", ""),
             source_url=hasil.get("sumber_url", ""),
-            category=hasil.get("kategori", kategori_manual),
+            category="Statis",
             is_manual_input=False
         )
         create_or_update_item(kb_item, session)
-        print(f"--- Scraping Halaman '{kategori_manual}' Selesai. 1 item diproses. ---")
+        print(f"--- Scraping Halaman Statis Selesai. 1 item diproses. ---")
     else:
-        print(f"--- Scraping Halaman '{kategori_manual}' Selesai. Tidak ada item diproses. ---")
+        print(f"--- Scraping Halaman Statis Selesai. Tidak ada item diproses. ---")
 
 # ==============================================================================
 # ENTRY POINT UNTUK EKSEKUSI
 # ==============================================================================
 
-def jalankan_tugas_scraping(kategori_list: List[str], session: Session):
+def jalankan_tugas_scraping(session: Session):
     """
-    Fungsi utama untuk menjalankan tugas scraping berdasarkan daftar kategori.
+    Fungsi utama untuk menjalankan tugas scraping berdasarkan daftar target dari database.
     
     Args:
-        kategori_list: List kategori yang akan di-scrape. Gunakan 'all' untuk semua.
         session: Sesi database untuk menyimpan hasil scraping.
     """
     
-    # Pemetaan dari nama kategori ke fungsi dan argumennya
-    TUGAS_SCRAPING: Dict[str, Callable[..., None]] = {
-        "Berita Serta Merta": lambda: jalankan_scrape_berita(
-            "https://ppid.bojonegorokab.go.id/category/serta-merta/",
-            "Serta Merta",
-            session
-        ),
-        "Covid-19": lambda: jalankan_scrape_berita(
-            "https://ppid.bojonegorokab.go.id/category/serta-merta/covid-19/",
-            "Covid-19",
-            session
-        ),
-        "Berita Uncategorized": lambda: jalankan_scrape_berita(
-            "https://ppid.bojonegorokab.go.id/category/uncategorized/",
-            "Uncategorized",
-            session
-        ),
-        "Profil": lambda: jalankan_scrape_profil(
-            session
-        ),
-        "Informasi Dikecualikan": lambda: jalankan_scrape_halaman_statis(
-            "https://ppid.bojonegorokab.go.id/informasi-dikecualikan/",
-            "Informasi Dikecualikan",
-            session
-        ),
-        "Hak Pemohon Informasi": lambda: jalankan_scrape_halaman_statis(
-            "https://ppid.bojonegorokab.go.id/hak-pemohon-informasi/",
-            "Hak Pemohon Informasi",
-            session
-        ),
-        "Form Permohonan Informasi": lambda: jalankan_scrape_halaman_statis(
-            "https://ppid.bojonegorokab.go.id/form-permohonan/",
-            "Form Permohonan Informasi",
-            session
-        ),
-        "Form Keberatan": lambda: jalankan_scrape_halaman_statis(
-            "https://ppid.bojonegorokab.go.id/form-keberatan/",
-            "Form Keberatan",
-            session
-        ),
-    }
+    targets = get_all_scraping_targets(session)
+    if not targets:
+        print("Tidak ada target scraping ditemukan di database.")
+        return
 
-    if "all" in kategori_list:
-        print("\n--- MEMULAI SEMUA TUGAS SCRAPING SECARA BERURUTAN ---")
-        for nama_tugas, fungsi_tugas in TUGAS_SCRAPING.items():
-            print(f"\n>>> Menjalankan tugas: {nama_tugas}")
-            fungsi_tugas()
-        print("\n--- SEMUA TUGAS SCRAPING TELAH SELESAI ---")
-    else:
-        for kategori in kategori_list:
-            if kategori in TUGAS_SCRAPING:
-                print(f"\n>>> Menjalankan tugas untuk kategori: {kategori}")
-                TUGAS_SCRAPING[kategori]()
-            else:
-                print(f"Peringatan: Kategori '{kategori}' tidak dikenal dan akan dilewati.")
+    print(f"\n--- MEMULAI SEMUA TUGAS SCRAPING DARI {len(targets)} TARGET ---")
+    for target in targets:
+        print(f"\n>>> Menjalankan tugas untuk target: {target.url} (tipe: {target.type})")
+        if target.type == "dinamis":
+            jalankan_scrape_dinamis(target.url, session)
+        elif target.type == "statis":
+            jalankan_scrape_statis(target.url, session)
+        else:
+            print(f"Peringatan: Tipe target '{target.type}' tidak dikenal dan akan dilewati.")
+    print("\n--- SEMUA TUGAS SCRAPING TELAH SELESAI ---")
 
 if __name__ == '__main__':
     # Contoh cara menjalankan dari command line
-    # python scraper_service.py "Covid-19" "Profil"
-    import sys
+    # python scraper_service.py
     from app.db.database import get_db
     
-    # Ambil argumen dari command line, jika tidak ada, jalankan semua
-    kategori_untuk_dijalankan = sys.argv[1:] if len(sys.argv) > 1 else ["all"]
-    
-    print(f"Akan menjalankan scraping untuk: {kategori_untuk_dijalankan}")
-    with Session(engine) as session:
-        jalankan_tugas_scraping(kategori_list=kategori_untuk_dijalankan, session=session)
+    with next(get_db()) as session:
+        jalankan_tugas_scraping(session=session)
