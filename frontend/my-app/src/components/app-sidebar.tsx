@@ -54,7 +54,7 @@ export function AppSidebar() {
       {/* Sidebar Contents */}
       <SidebarContent className= "max-h-fit overflow-y-auto">
         <SidebarGroup>
-          <SidebarGroupLabel className="self-stretch px-2 py-1.5 rounded-sm inline-flex justify-start items-center gap-2 text-black text-lg">
+          <SidebarGroupLabel className="self-stretch px-2 py-1.5 rounded-sm inline-flex justify-start items-center gap-2 text-black text-lg font-semibold font-sans">
             Dashboard
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -111,7 +111,7 @@ export function AppSidebar() {
 
               {/* Kelola Scraping (non-collapsible) */}
               <SidebarMenuItem>
-                <SidebarMenuButton asChild>
+                <SidebarMenuButton asChild className={pathname === "/KelolaScraping" ? "bg-neutral-200 font-normal" : "font-normal"}>
                   <a href="/KelolaScraping">
                     <Code2 />
                     <span>Kelola Scraping</span>
@@ -126,7 +126,7 @@ export function AppSidebar() {
       {/* New styled logout button with adjusted spacing */}
       <button
         onClick={() => navigate("/login")}
-        className="w-full mt-4 mb-4 px-4 py-2 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 transition-colors"
+        className="w-full h-8 py-1 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 transition-colors text-sm"
       >
         Log out
       </button>

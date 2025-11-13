@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { ArrowDown, ArrowUp, ArrowUpDown, Pencil } from "lucide-react"
+import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, Globe, ClipboardList, CalendarPlus } from "lucide-react"
 
 type SortState = "asc" | "desc" | "none"
 
@@ -16,35 +16,15 @@ export default function KelolaInformasi() {
   const [sortConfig, setSortConfig] = useState<{ key: string; direction: SortState }>({ key: "", direction: "none" })
 
   // Dummy data
-  const [data, setData] = useState(
+  const [data] = useState(
     Array.from({ length: 24 }, (_, i) => ({
       id: i + 1,
       col1: `Row ${i + 1} - Col 1`,
       col2: `Row ${i + 1} - Col 2`,
-      col3: `Row ${i + 1} - Col 3`,
+      col3: (i + 1) % 4 === 0 ? `https://example.com/source-${i + 1}` : `Row ${i + 1} - Col 3`,
       col4: `Row ${i + 1} - Col 4`,
-      selected: false,
     }))
   )
-
-  // Derived states
-  const allSelected = data.every((row) => row.selected)
-  const someSelected = data.some((row) => row.selected)
-
-  // Handle header checkbox toggle
-  const toggleAll = () => {
-    const newValue = !allSelected
-    setData(data.map((row) => ({ ...row, selected: newValue })))
-  }
-
-  // Handle row checkbox toggle
-  const toggleRow = (id: number) => {
-    setData(
-      data.map((row) =>
-        row.id === id ? { ...row, selected: !row.selected } : row
-      )
-    )
-  }
 
   const cycleSort = (key: string) => {
     if (sortConfig.key !== key) {
@@ -67,47 +47,82 @@ export default function KelolaInformasi() {
     return <ArrowUpDown className="h-4 w-4 opacity-50" />
   }
 
+  // Check if string is a valid URL
+  const isValidUrl = (string: string) => {
+    try {
+      new URL(string)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  // Format date to dd/mm/yyyy
+  const formatDate = (dateString: string) => {
+    // If it looks like a date string (YYYY-MM-DD), convert it
+    if (dateString.match(/^\d{4}-\d{2}-\d{2}$/)) {
+      const [year, month, day] = dateString.split("-")
+      return `${day}/${month}/${year}`
+    }
+    // Otherwise, create a fake date from the string for demo purposes
+    const date = new Date()
+    const day = String(date.getDate()).padStart(2, "0")
+    const month = String(date.getMonth() + 1).padStart(2, "0")
+    const year = date.getFullYear()
+    return `${day}/${month}/${year}`
+  }
+
   return (
     <Table className="w-full">
-      <TableCaption>A list of client's information.</TableCaption>
+      <TableCaption>
+        {data.length === 0 ? (
+          <div>
+            Belum ada informasi. <a href="/TambahkanInformasi" className="text-blue-500 underline hover:text-blue-800">Tambahkan informasi baru</a>
+          </div>
+        ) : (
+          "Daftar informasi publik"
+        )}
+      </TableCaption>
       <TableHeader>
         <TableRow>
-          {/* Header checkbox */}
-          <TableHead className="w-7 px-2 py-2.5">
-            <input
-              type="checkbox"
-              className="h-4 w-4 rounded border-neutral-200 text-neutral-900 focus:ring-1 focus:ring-neutral-400"
-              checked={allSelected}
-              ref={(el) => {
-                if (el) el.indeterminate = !allSelected && someSelected
-              }}
-              onChange={toggleAll}
-            />
+          {/* No column */}
+          <TableHead className="w-12 px-2 py-2.5 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
+            No
           </TableHead>
 
-          {/* Sortable col 1 */}
-          <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-medium leading-tight tracking-tight">
+          {/* Nama Informasi */}
+          <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
             <div className="flex items-center gap-2">
-              <span>Table heading</span>
+              <span>Nama Informasi</span>
               <button onClick={() => cycleSort("col1")}>{renderSortIcon("col1")}</button>
             </div>
           </TableHead>
 
-          {/* Sortable col 2 */}
-          <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-medium leading-tight tracking-tight">
+          {/* Kategori Informasi */}
+          <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
             <div className="flex items-center gap-2">
-              <span>Table heading</span>
+              <span>Kategori Informasi</span>
               <button onClick={() => cycleSort("col2")}>{renderSortIcon("col2")}</button>
             </div>
           </TableHead>
 
-          {/* Right-aligned plain headers */}
-          <TableHead className="w-48 px-2 py-2 text-left text-neutral-900 text-sm font-medium leading-tight tracking-tight">
-            Table heading
+          {/* Sumber */}
+          <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
+            <div className="flex items-center justify-end gap-2">
+              <span>Sumber</span>
+              <button onClick={() => cycleSort("col3")}>{renderSortIcon("col3")}</button>
+            </div>
           </TableHead>
-          <TableHead className="w-48 px-2 py-2 text-left text-neutral-900 text-sm font-medium leading-tight tracking-tight">
-            Table heading
+
+          {/* Tanggal */}
+          <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
+            <div className="flex items-center justify-end gap-2">
+              <span>Tanggal</span>
+              <button onClick={() => cycleSort("col4")}>{renderSortIcon("col4")}</button>
+            </div>
           </TableHead>
+
+          {/* Edit column */}
           <TableHead className="w-32 px-2 py-2"></TableHead>
 
           {/* Empty column */}
@@ -116,23 +131,43 @@ export default function KelolaInformasi() {
       </TableHeader>
 
       <TableBody>
-        {data.map((row) => (
+        {data.map((row, index) => (
           <TableRow key={row.id}>
-            <TableCell>
-              <input
-                type="checkbox"
-                checked={row.selected}
-                onChange={() => toggleRow(row.id)}
-                className="h-4 w-4 rounded border-neutral-200 text-neutral-900 focus:ring-1 focus:ring-neutral-400"
-              />
+            <TableCell className="text-center font-medium">{index + 1}</TableCell>
+            <TableCell className="text-start">{row.col1}</TableCell>
+            <TableCell className="text-start">{row.col2}</TableCell>
+            <TableCell className="text-start">
+              <div className="flex items-center justify-start gap-2">
+                {isValidUrl(row.col3) ? (
+                  <>
+                    <Globe className="h-6 w-6" />
+                    <a
+                      href={row.col3}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-blue-600"
+                    >
+                      {row.col3}
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <ClipboardList className="h-6 w-6" />
+                    <span>input manual</span>
+                  </>
+                )}
+              </div>
             </TableCell>
-            <TableCell className="text-left">{row.col1}</TableCell>
-            <TableCell className="text-left">{row.col2}</TableCell>
-            <TableCell className="text-left">{row.col3}</TableCell>
-            <TableCell className="text-left">{row.col4}</TableCell>
+            <TableCell className="text-end">
+              <div className="flex items-center justify-end gap-2">
+                <CalendarPlus className="h-6 w-6" />
+                <span>{formatDate(row.col4)}</span>
+              </div>
+            </TableCell>
             <TableCell className="text-right">
               <a
-                href="#"
+                href="/DetailInformasi"
+                // Replace with actual detail page link, e.g., `/DetailInformasi/${row.id}`
                 className="inline-flex items-center gap-1 font-bold hover:underline"
               >
                 <Pencil className="h-4 w-4" />
