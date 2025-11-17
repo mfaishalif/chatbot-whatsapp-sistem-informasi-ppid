@@ -1,0 +1,27 @@
+@startuml
+title Activity Diagram: Lihat Beranda (Dashboard)
+
+|Admin PPID|
+start
+:Akses Menu Beranda / Dashboard;
+
+|Sistem PPID|
+fork
+    :Fetch Total Permohonan;
+fork again
+    :Fetch Status Permohonan (Pending, Process, Done);
+fork again
+    :Fetch Status Sistem (WhatsApp, Scraper, RAG);
+fork again
+    :Fetch Statistik Aktivitas Harian;
+end fork
+
+:Aggregasi Data Statistik;
+:Render Halaman Dashboard;
+
+|Admin PPID|
+:Lihat Ringkasan Aktivitas;
+:Lihat Grafik & Status Sistem;
+stop
+
+@enduml

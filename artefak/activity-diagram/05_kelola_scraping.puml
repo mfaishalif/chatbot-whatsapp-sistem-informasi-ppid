@@ -1,0 +1,38 @@
+@startuml
+title Activity Diagram: Kelola Scraping
+
+|Admin PPID|
+start
+:Pilih Menu 'Kelola Scraping';
+
+|Sistem PPID|
+:Fetch Jadwal Scraping;
+:Fetch Status Scraper Service;
+:Tampilkan Halaman Pengaturan;
+
+|Admin PPID|
+if (Aksi?) then (Ubah Jadwal)
+    :Pilih Interval Baru (Dropdown);
+    :Klik 'Simpan Pilihan';
+    |Sistem PPID|
+    :Update Scheduler Config;
+    :Restart Scheduler Job;
+    :Notifikasi Sukses;
+else (Jalankan Manual)
+    :Pilih Target Website / 'Semua';
+    :Klik 'Jalankan Terpilih';
+    |Sistem PPID|
+    :Trigger Scraper Engine (Async);
+    :Kirim Perintah ke Scraper Service;
+    
+    |Scraper Service|
+    :Mulai Crawling;
+    :Extract & Process Data;
+    :Update Knowledge Base;
+    
+    |Sistem PPID|
+    :Update Status UI 'Running';
+endif
+
+stop
+@enduml

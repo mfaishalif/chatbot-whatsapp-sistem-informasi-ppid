@@ -1,0 +1,81 @@
+@startuml
+skinparam style strictuml
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 20
+skinparam maxmessagesize 60
+
+actor "Admin PPID" as Admin
+actor "Public User" as User
+
+box "Frontend (Boundary)" #FAFAFA
+    boundary "LoginPage" as LoginUI
+    boundary "DashboardPage" as DashUI
+    boundary "RequestDiff" as ReqUI
+end box
+
+box "Backend API (Control)" #F0FFF0
+    control "AuthController" as AuthCtrl
+    control "DashboardController" as DashCtrl
+    control "PermohonanController" as ReqCtrl
+end box
+
+box "Database (Entity)" #E6E6FA
+    entity "User" as UserModel
+    entity "Permohonan" as ReqModel
+end box
+
+box "WhatsApp Service" #E0F7FA
+    control "ChatbotEngine" as BotCtrl
+    entity "RAGPipeline" as RAG
+end box
+
+== 1. Admin Login Scenario ==
+Admin -> LoginUI: Buka Halaman Login
+LoginUI -> Admin: Tampilkan Form
+Admin -> LoginUI: Input Username & Password
+LoginUI -> AuthCtrl: POST /api/login
+AuthCtrl -> UserModel: Find By Username
+UserModel -> AuthCtrl: Return User Data
+AuthCtrl -> AuthCtrl: Verify Password
+alt Password Valid
+    AuthCtrl -> LoginUI: 200 OK (Token)
+    LoginUI -> DashUI: Redirect Dashboard
+    DashUI -> DashCtrl: GET /api/dashboard/stats
+    DashCtrl -> ReqModel: Count Permohonan
+    ReqModel -> DashCtrl: Return Stats
+    DashCtrl -> DashUI: Return Data JSON
+    DashUI -> Admin: Tampilkan Dashboard
+else Password Invalid
+    AuthCtrl -> LoginUI: 401 Unauthorized
+    LoginUI -> Admin: Show Error "Login Gagal"
+end
+
+== 2. Public Registration (WhatsApp) ==
+User -> BotCtrl: Chat "Daftar Permohonan"
+BotCtrl -> User: Reply "Masukkan Nama"
+User -> BotCtrl: Input "John Doe"
+BotCtrl -> BotCtrl: Validate Input
+BotCtrl -> User: Reply "Upload KTP"
+User -> BotCtrl: Upload Image
+BotCtrl -> BotCtrl: Save File to Storage
+BotCtrl -> User: Reply "Konfirmasi Data?"
+User -> BotCtrl: "Ya"
+BotCtrl -> ReqModel: Save Permohonan (Pending)
+ReqModel -> BotCtrl: Return ID
+BotCtrl -> User: Send Tiket Antrian
+
+== 3. Admin View Request ==
+Admin -> DashUI: Klik Menu "Antrian"
+DashUI -> ReqCtrl: GET /api/permohonan?status=pending
+ReqCtrl -> ReqModel: Fetch All Pending
+ReqModel -> ReqCtrl: Return List
+ReqCtrl -> ReqUI: Return JSON List
+ReqUI -> Admin: Tampilkan Tabel Antrian
+Admin -> ReqUI: Klik Detail Item
+ReqUI -> ReqCtrl: GET /api/permohonan/{id}
+ReqCtrl -> ReqModel: Find By ID
+ReqModel -> ReqCtrl: Return Detail
+ReqCtrl -> ReqUI: Return Detail JSON
+ReqUI -> Admin: Show Detail View (Read Only)
+
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+title Activity Diagram: Kelola Informasi (Knowledge Base)
+
+|Admin PPID|
+start
+:Pilih Menu 'Daftar Informasi';
+
+|Sistem PPID|
+:Fetch Data Informasi Publik;
+:Tampilkan Tabel Informasi;
+
+|Admin PPID|
+if (Aksi?) then (Tambah Baru)
+    :Klik Tombol 'Tambah Informasi';
+    :Isi Form (Judul, Kategori, Konten, dll);
+    :Klik 'Simpan';
+    
+    |Sistem PPID|
+    :Validasi Input;
+    if (Valid?) then (Ya)
+        :Simpan ke Database;
+        :Trigger Update Index RAG (Embedding);
+        :Tampilkan Notifikasi Sukses;
+        |Admin PPID|
+        :Kembali ke Tabel Informasi;
+    else (Tidak)
+        |Sistem PPID|
+        :Tampilkan Error Validasi;
+    endif
+
+else (Lihat/Edit)
+    :Klik Tombol 'Edit' pada Baris Data;
+    
+    |Sistem PPID|
+    :Fetch Detail Informasi;
+    :Tampilkan Form Edit;
+    
+    |Admin PPID|
+    :Ubah Data (Konten, Judul, dll);
+    :Klik 'Simpan Perubahan';
+    
+    |Sistem PPID|
+    :Update Database;
+    :Re-index RAG Embedding;
+    :Tampilkan Notifikasi Sukses;
+endif
+
+stop
+@enduml

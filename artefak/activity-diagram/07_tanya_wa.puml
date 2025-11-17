@@ -1,0 +1,45 @@
+@startuml
+title Activity Diagram: Tanyakan Informasi Publik (WhatsApp)
+
+|Pemohon Informasi|
+start
+:Buka Chat WhatsApp PPID;
+:Kirim Pesan Pertanyaan (misal: "Apa syarat KTP?");
+
+|Sistem Chatbot (WA)|
+:Terima Webhook Pesan;
+:Analisis Intent (NLU);
+note right
+Intent terdeteksi: 'tanya_info'
+end note
+
+:Contextual Query Rewriting;
+note right
+Menggunakan LLM untuk menulis ulang query
+biar lengkap konteksnya
+end note
+
+:Hybrid Search (RAG Pipeline);
+fork
+    :Search Vector (Semantic);
+fork again
+    :Search Keyword (Full-Text);
+end fork
+
+:Gabungkan Hasil Pencarian;
+:Generate Jawaban via LLM (Llama3) dengan Konteks;
+
+if (Jawaban Relevan Ditemukan?) then (Ya)
+    :Format Jawaban Natural Language;
+    :Tambahkan Link Sumber/Dokumen;
+else (Tidak)
+    :Generate Jawaban Default / Maaf;
+    :Saran Hubungi Petugas;
+endif
+
+:Kirim Balasan ke WhatsApp User;
+
+|Pemohon Informasi|
+:Terima Jawaban;
+stop
+@enduml

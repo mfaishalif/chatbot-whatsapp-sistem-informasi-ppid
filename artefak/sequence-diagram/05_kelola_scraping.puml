@@ -1,0 +1,40 @@
+@startuml
+autonumber
+skinparam style strictuml
+
+actor "Admin PPID" as Admin
+box "Frontend (React)" #FAFAFA
+    boundary "ScrapingPage" as UI
+end box
+box "Backend (FastAPI)" #F0FFF0
+    control "ScrapingController" as Ctrl
+    entity "Config Model" as Config
+end box
+box "Scraper Service" #E0F7FA
+    control "Scheduler" as Scheduler
+    control "ScraperEngine" as Engine
+end box
+
+== Update Schedule ==
+Admin -> UI ++: Change Interval
+UI -> Ctrl ++: POST /api/scraping/schedule
+Ctrl -> Config ++: update_config()
+return success
+Ctrl -> Scheduler ++: reschedule_job()
+return success
+return 200 OK
+UI --> Admin --: Show Success
+
+== Manual Trigger ==
+Admin -> UI ++: Click "Run Scraper"
+UI -> Ctrl ++: POST /api/scraping/run
+Ctrl -> Engine ++: trigger_scrape(target_url)
+return job_started
+return 202 Accepted
+UI --> Admin --: Show "Running..."
+
+loop Async Process
+    Engine -> Engine: Crawl & Process
+    Engine -> Config: Update Last Run Status
+end
+@enduml

@@ -1,0 +1,67 @@
+@startuml
+title Activity Diagram: Ajukan Permohonan Informasi (WhatsApp Interactive)
+
+|Pemohon Informasi|
+start
+:Kirim Pesan (misal: "Saya mau daftar permohonan");
+
+|Sistem Chatbot (WA)|
+:Analisis Intent -> 'registrasi_umum';
+:Tampilkan Pesan Intro & Persetujuan;
+
+|Pemohon Informasi|
+:Balas "Lanjut";
+
+|Sistem Chatbot (WA)|
+:Mulai State Machine Registrasi;
+:Tanya Nama Lengkap;
+
+|Pemohon Informasi|
+:Input Nama;
+
+|Sistem Chatbot (WA)|
+:Validasi Nama;
+:Tanya NIK;
+
+|Pemohon Informasi|
+:Input NIK;
+
+|Sistem Chatbot (WA)|
+:Validasi NIK (16 digit);
+:Tanya Alamat, Pekerjaan, Email, HP (Loop);
+note right
+Dialog interaktif bertahap
+validasi per step
+end note
+
+:Tanya Rincian Informasi & Tujuan;
+:Tanya Cara Memperoleh & Salinan;
+
+:Minta Upload KTP;
+
+|Pemohon Informasi|
+:Kirim Gambar KTP;
+
+|Sistem Chatbot (WA)|
+:Validasi Tipe File Image;
+:Simpan Sementara;
+
+:Tampilkan Ringkasan & Konfirmasi;
+
+|Pemohon Informasi|
+if (Data Benar?) then (Ya)
+    |Sistem Chatbot (WA)|
+    :Simpan Data Final ke Database;
+    :Generate Nomor Tiket;
+    :Kirim Nomor Tiket ke User;
+    
+    |Pemohon Informasi|
+    :Terima Tiket;
+else (Tidak / Edit)
+    |Sistem Chatbot (WA)|
+    :Tanya Bagian Mana yang Salah;
+    :Ulangi Input Spesifik;
+endif
+
+stop
+@enduml

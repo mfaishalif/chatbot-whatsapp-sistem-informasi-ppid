@@ -1,0 +1,214 @@
+    @startuml
+    skinparam classAttributeIconSize 0
+    skinparam style strictuml
+
+    package "Backend Models (SQLModel)" {
+        class User {
+            +id: int
+            +username: str
+            +hashed_password: str
+        }
+
+        class PermohonanInformasi {
+            +id_permohonan: int
+            +nama_lengkap: str
+            +nik: str
+            +no_telpon: str
+            +email: str
+            +alamat: str
+            +pekerjaan: str
+            +rincian_informasi: str
+            +tujuan_penggunaan: str
+            +cara_memperoleh: str
+            +cara_mendapatkan_salinan: str
+            +status_permohonan: str
+            +created_at: datetime
+            +updated_at: datetime
+        }
+        
+        class BerkasDokumen {
+            +id_berkas: int
+            +id_permohonan: int
+            +jenis_berkas: str
+            +nama_file_asli: str
+            +path_file: str
+            +tipe_mime: str
+            +ukuran_file: int
+            +uploaded_at: datetime
+        }
+
+        class ContentItem {
+            +id: int
+            +source_url: str
+            +scraper_type: str
+            +category: str
+            +is_manual_input: bool
+            +scraped_at: datetime
+            +updated_at: datetime
+            +get_rag_text(version: str): str
+        }
+
+        class TextContent {
+            +id: int
+            +content_item_id: int
+            +title: str
+            +content: str
+            +author: str
+            +published_date: datetime
+            +tags: str
+            +formatted_rag_text: str
+            +embedding: vector
+            +rag_text(): str
+        }
+
+        class ImageContent {
+            +id: int
+            +content_item_id: int
+            +image_url: str
+            +title: str
+            +ai_description: str
+            +ocr_text: str
+            +image_type: str
+            +formatted_rag_text: str
+            +embedding: vector
+            +rag_text(): str
+        }
+
+        class DocumentContent {
+            +id: int
+            +content_item_id: int
+            +document_url: str
+            +title: str
+            +document_type: str
+            +description: str
+            +file_size_bytes: int
+            +formatted_rag_text: str
+            +embedding: vector
+            +rag_text(): str
+        }
+
+        class ScrapingTarget {
+            +id: int
+            +url: str
+            +type: str
+        }
+
+        class ScrapingLog {
+            +id: int
+            +target_url: str
+            +scraper_type: str
+            +status: str
+            +items_scraped: int
+            +error_message: str
+            +started_at: datetime
+            +completed_at: datetime
+            +execution_time_seconds: float
+        }
+
+        class SemanticCache {
+            +id: int
+            +query_text: str
+            +response_text: str
+            +embedding: vector
+            +created_at: datetime
+        }
+        
+        PermohonanInformasi "1" *-- "*" BerkasDokumen : owns >
+        ContentItem "1" *-- "0..1" TextContent : contains >
+        ContentItem "1" *-- "*" ImageContent : contains >
+        ContentItem "1" *-- "*" DocumentContent : contains >
+    }
+
+    package "Chatbot Logic (LangGraph)" {
+        class ChatState {
+            +messages: List[dict]
+            +user_id: str
+            +intent: str
+            +is_active_session: bool
+            +last_activity: float
+            +rag_results: List[Dict]
+        }
+        
+        class RegistrationData {
+            +nama: str
+            +nik: str
+            +alamat: str
+            +pekerjaan: str
+            +email: str
+            +no_hp: str
+            +rincian_informasi: str
+            +tujuan_penggunaan: str
+            +cara_memperoleh: str
+            +cara_mendapat: str
+            +ktp_file: str
+            +tor_file: str
+            +step: int
+            +is_editing: bool
+        }
+        
+        ChatState "1" *-- "0..1" RegistrationData : tracks >
+    }
+
+    package "Backend Controllers (FastAPI)" {
+        class AuthController {
+            +login(data: OAuth2PasswordRequestForm)
+            +get_current_user(token: str)
+        }
+
+        class PermohonanController {
+            +create_permohonan(data: PermohonanCreate)
+            +read_permohonan(skip: int, limit: int)
+            +read_permohonan_by_id(id: int)
+            +update_status(id: int, status: str)
+        }
+
+        class DashboardController {
+            +get_stats()
+            +get_activity_chart()
+        }
+
+        class ScrapingController {
+            +get_targets()
+            +add_target(url: str)
+            +run_scraper_manual(url: str)
+        }
+        
+        class ChatbotController {
+            +webhook(data: WhatsAppMessage)
+            +process_chat(message: str)
+        }
+        
+        PermohonanController ..> PermohonanInformasi : uses
+        DashboardController ..> PermohonanInformasi : counts
+        ChatbotController ..> ContentItem : searches
+        ScrapingController ..> ScrapingTarget : manages
+        ScrapingController ..> ScrapingLog : reads
+    }
+
+    package "Services" {
+        class RAGPipeline {
+            +search(query: str)
+            +generate_answer(query: str, context: list)
+            +rewrite_query(query: str, history: str)
+            +index_document(content: str)
+        }
+        
+        class WhatsAppService {
+            +send_message(to: str, text: str)
+            +handle_webhook(payload: dict)
+        }
+        
+        class ScraperService {
+            +run_scraper(target: str)
+            +schedule_job(interval: str)
+        }
+        
+        ChatbotController --> RAGPipeline : calls
+        ChatbotController --> WhatsAppService : calls
+        RAGPipeline ..> TextContent : reads
+        RAGPipeline ..> ImageContent : reads
+        RAGPipeline ..> DocumentContent : reads
+        RAGPipeline ..> SemanticCache : checks
+    }
+
+    @enduml

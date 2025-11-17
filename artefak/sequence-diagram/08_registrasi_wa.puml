@@ -1,0 +1,52 @@
+@startuml
+autonumber
+skinparam style strictuml
+
+actor "Pemohon" as User
+box "WhatsApp Service" #E0F7FA
+    control "WebhookHandler" as Webhook
+    control "LangGraph (Reg Node)" as Node
+    entity "ChatState" as State
+    entity "Validator" as Valid
+    database "DB Permohonan" as DB
+end box
+
+== Initialization ==
+User -> Webhook ++: "Daftar Permohonan"
+Webhook -> Node ++: Route Intent ('registrasi')
+Node -> State ++: Init State
+return state
+Node --> Webhook --: Reply "Halo, silakan masukkan Nama Lengkap"
+Webhook --> User --: Send WA
+
+== Iterative Data Collection ==
+loop Until All Data Collected
+    User -> Webhook ++: Input Data (e.g. "John Doe")
+    Webhook -> Node ++: Resume Workflow
+    Node -> Valid ++: Validate Input(step, data)
+    
+    alt Invalid
+        Valid --> Node: Error Msg
+        Node --> Webhook: "Data tidak valid, ulangi."
+    else Valid
+        Valid --> Node: OK
+        Node -> State: Update State(data)
+        Node -> State: Determine Next Step
+        Node --> Webhook: Reply Next Question
+    end
+    Webhook --> User --: Send WA
+end
+
+== File Upload & Finalization ==
+User -> Webhook ++: Setor Foto KTP
+Webhook -> Node ++: Handle Image
+Node -> Node: Decode Base64 & Save Temp
+Node --> Webhook: Ask Confirmation
+
+User -> Webhook: "Ya, Benar"
+Webhook -> Node: Finalize
+Node -> DB ++: Save Permohonan(Full Data)
+return ticket_number
+Node --> Webhook: Reply "Sukses! Tiket: #123"
+Webhook --> User: Send Ticket
+@enduml

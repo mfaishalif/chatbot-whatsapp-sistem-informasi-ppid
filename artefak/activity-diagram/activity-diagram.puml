@@ -1,0 +1,132 @@
+@startuml
+skinparam conditionStyle inside
+skinparam ArrowHeadColor #333333
+skinparam ActivityBackgroundColor #FEFEFE
+skinparam ActivityBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #FEFEFE
+skinparam shadowing false
+
+|#E6F3FF|Pemohon Informasi|
+|#ccf|Sistem Chatbot (WhatsApp)|
+|#F0FFF0|Sistem PPID (Web/BE)|
+|#FFE6E6|Admin PPID|
+|#eeeeee|Website Eksternal|
+
+start
+
+fork
+    partition "A. Registrasi Permohonan (Web)" {
+        |Pemohon Informasi|
+        :Buka Form Permohonan Web;
+        :Isi NIK, Nama, Email, HP;
+        :Upload KTP & Dokumen Pendukung;
+        :Pilih Cara Memperoleh & Salinan;
+        :Kirim Form;
+        |Sistem PPID (Web/BE)|
+        if (Validasi Data?) then (Valid)
+            :Simpan Permohonan;
+            :Generate Tiket Antrian;
+            |Pemohon Informasi|
+            :Terima Nomor Tiket;
+        else (Invalid)
+            |Sistem PPID (Web/BE)|
+            :Tampilkan Error;
+            |Pemohon Informasi|
+            :Perbaiki Data;
+            stop
+        endif
+    }
+fork again
+    partition "B. Interaksi WhatsApp (Tanya & Daftar)" {
+        |Pemohon Informasi|
+        :Kirim Pesan ke WhatsApp;
+        |Sistem Chatbot (WhatsApp)|
+        :Analisis Intent (NLU);
+        
+        if (Intent?) is (Tanya Informasi) then
+            :Contextual Query Rewriting;
+            :Hybrid Search (RAG) ke Knowledge Base;
+            if (Info Ditemukan?) then (Ya)
+                :Generate Jawaban + Sumber;
+            else (Tidak)
+                :Generate Jawaban Default;
+            endif
+            :Kirim Balasan;
+            |Pemohon Informasi|
+            :Baca Jawaban;
+        else (Registrasi Permohonan)
+            :Start Flow Registrasi;
+            :Tanya Data Diri (Bertahap);
+            repeat
+                :Validasi Input User;
+            repeat while (Valid?) is (Tidak) not (Ya)
+            :Minta Upload KTP;
+            |Pemohon Informasi|
+            :Upload Gambar KTP;
+            |Sistem Chatbot (WhatsApp)|
+            :Simpan File KTP;
+            :Konfirmasi Data Akhir;
+            if (User Konfirmasi?) then (Ya)
+                :Simpan ke DB Permohonan;
+                :Kirim Nomor Tiket;
+            else (Batal/Edit)
+                :Batalkan/Ulangi;
+                stop
+            endif
+        endif
+    }
+fork again
+    partition "C. Manajemen Admin" {
+        |Admin PPID|
+        :Login ke Dashboard;
+        |Sistem PPID (Web/BE)|
+        :Validasi Kredensial;
+        if (Sukses?) then (Masuk)
+            |Admin PPID|
+            split
+                :Lihat Dashboard (Statistik);
+            split again
+                :Kelola Antrian Permohonan;
+                :Verifikasi KTP & Data;
+                :Update Status (Manual Offline);
+            split again
+                :Kelola Daftar Informasi;
+                if (Aksi?) then (Tambah/Edit)
+                    :Input Informasi Baru;
+                    |Sistem PPID (Web/BE)|
+                    :Simpan & Update Index RAG;
+                else (Hapus)
+                    :Hapus Data;
+                endif
+            split again
+                :Kelola Scraping;
+                :Atur Jadwal / Run Manual;
+                |Sistem PPID (Web/BE)|
+                :Trigger Scraper Engine;
+            end split
+        else (Gagal)
+            :Tampilkan Pesan Error;
+            stop
+        endif
+    }
+fork again
+    partition "D. Otomatisasi Scraping" {
+        |Sistem PPID (Web/BE)|
+        repeat
+            :Cek Jadwal Scraping;
+            if (Waktunya Run?) then (Ya)
+                |Website Eksternal|
+                :Crawl Halaman Web;
+                |Sistem PPID (Web/BE)|
+                :Ekstrak Konten Teks/File;
+                :Proses Embedding (AI);
+                :Simpan ke Knowledge Base;
+            else (Belum)
+                :Tunggu Interval;
+            endif
+        repeat while (Service Running)
+    }
+end fork
+
+stop
+@enduml

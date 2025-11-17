@@ -1,0 +1,30 @@
+Feature: Beranda Admin
+  Sebagai Admin PPID
+  Saya ingin melihat ringkasan aktivitas saat login
+  Agar saya mendapat gambaran cepat terkait status layanan dan dapat melakukan tindakan cepat
+
+  Background:
+    Given Admin telah login ke dashboard
+    And Terdapat 5 permohonan baru berstatus "Menunggu Konfirmasi"
+    And Terdapat 2 permohonan yang akan melewati batas waktu (kurang dari 2 hari)
+    And Terdapat 150 total item di Knowledge Base
+
+  Scenario: Melihat kartu ringkasan di Beranda
+    When Admin membuka halaman "Beranda"
+    Then Admin melihat kartu "Permohonan Baru" dengan angka "5"
+    And Admin melihat kartu "Akan Melewati Batas Waktu" dengan angka "2"
+    And Admin melihat kartu "Total Knowledge Base" dengan angka "150"
+
+  Scenario: Melihat grafik tren permohonan
+    When Admin berada di "Beranda"
+    Then Admin melihat grafik garis yang menunjukkan tren permohonan per hari dalam 30 hari terakhir
+
+  Scenario: Menggunakan quick action dari Beranda
+    Given Admin melihat "Tabel Permohonan Terbaru" dengan 5 baris
+    When Admin menekan tombol "Lihat Detail" pada baris pertama
+    Then Admin diarahkan ke halaman "Detail Permohonan (Antrian)"
+
+  Scenario: Data ringkasan gagal dimuat
+    Given Backend metrics API error
+    When Admin membuka "Beranda"
+    Then Admin melihat pesan "Gagal memuat data. Silakan coba lagi." dan placeholder untuk kartu

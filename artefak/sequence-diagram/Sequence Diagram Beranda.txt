@@ -1,0 +1,29 @@
+@startuml
+title Sequence: Load Beranda & Quick Actions
+
+actor Admin
+participant Frontend as "Dashboard UI"
+participant Backend as "API Server"
+participant DB as "Database"
+participant Analytics as "Metrics Service"
+
+Admin -> Frontend: buka /dashboard
+Frontend -> Backend: GET /api/dashboard/summary
+Backend -> DB: query counts (permohonan baru, deadline, total_kb)
+Backend -> DB: query recent_permohonan(limit=5)
+Backend -> DB: query recent_kb(limit=5)
+DB --> Backend: hasil
+Backend -> Analytics: record event "dashboard.view"
+Analytics --> Backend: ok
+Backend --> Frontend: JSON {cards, trend_series, recent_permohonan, recent_kb}
+Frontend --> Admin: render kartu, chart, tabel
+
+Admin -> Frontend: klik "Lihat Detail" pada permohonan #456
+Frontend -> Backend: GET /api/permohonan/456
+Backend -> DB: fetch permohonan 456
+DB --> Backend: data permohonan
+Backend --> Frontend: JSON detail
+Frontend --> Admin: buka halaman Detail Permohonan
+
+note over Frontend,Backend: jika beberapa query lambat -> Frontend tampilkan partial + fallback
+@enduml

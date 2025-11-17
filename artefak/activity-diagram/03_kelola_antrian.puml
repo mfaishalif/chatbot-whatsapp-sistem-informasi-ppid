@@ -1,0 +1,32 @@
+@startuml
+title Activity Diagram: Kelola Antrian Permohonan
+
+|Admin PPID|
+start
+:Pilih Menu 'Antrian Permohonan';
+
+|Sistem PPID|
+:Fetch Permohonan by Status='Pending';
+:Tampilkan Tabel Antrian;
+
+|Admin PPID|
+:Lihat Daftar Antrian Masuk;
+:Pilih Salah Satu Permohonan (Klik Detail/Edit);
+
+|Sistem PPID|
+:Fetch Detail Permohonan by ID;
+:Tampilkan Halaman Detail Permohonan (Read-Only);
+
+|Admin PPID|
+:Lihat Detail Data Pemohon;
+:Verifikasi Dokumen (KTP, TOR);
+note right
+Pada sistem saat ini, halaman detail bersifat View-Only.
+Tindak lanjut (Approve/Reject) dilakukan secara manual/offline
+atau via fitur update status yang akan datang.
+end note
+
+:Kembali ke Daftar / Selesai;
+stop
+
+@enduml

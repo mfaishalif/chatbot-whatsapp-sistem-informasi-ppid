@@ -1,0 +1,33 @@
+@startuml
+autonumber
+skinparam style strictuml
+
+actor "Pemohon" as User
+box "Frontend (React)" #FAFAFA
+    boundary "FormPermohonan" as UI
+end box
+box "Backend (FastAPI)" #F0FFF0
+    control "PermohonanController" as Ctrl
+    entity "Storage Service" as Storage
+    entity "Permohonan Model" as Model
+end box
+
+User -> UI ++: Fill Form & Attach Files
+UI -> UI: Validate Input (Client Side)
+UI -> Ctrl ++: POST /api/permohonan (Multipart)
+
+par Save Files
+    Ctrl -> Storage ++: save_file(ktp)
+    return ktp_path
+    opt Has Support Doc
+        Ctrl -> Storage ++: save_file(doc)
+        return doc_path
+    end
+else Save Data
+    Ctrl -> Model ++: create_permohonan(data, paths)
+    return id, ticket_number
+end
+
+return {ticket_number}
+UI --> User --: Show Ticket Number
+@enduml

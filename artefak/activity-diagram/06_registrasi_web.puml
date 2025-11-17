@@ -1,0 +1,36 @@
+@startuml
+title Activity Diagram: Registrasi Form Permohonan Informasi (Web)
+
+|Pemohon Informasi|
+start
+:Buka Halaman 'Form Permohonan';
+
+|Sistem PPID|
+:Tampilkan Form Input;
+
+|Pemohon Informasi|
+:Isi Identitas (Nama, NIK, Alamat, HP);
+:Upload KTP (File Gambar/PDF);
+:Isi Rincian Informasi & Tujuan;
+:Pilih Cara Memperoleh & Mendapat Salinan;
+:Upload Dokumen Pendukung (Opsional);
+:Klik 'Kirim Permohonan';
+
+|Sistem PPID|
+:Validasi Kelengkapan Data;
+if (Data Valid?) then (Ya)
+    :Upload File ke Storage;
+    :Simpan Data Permohonan ke DB (Status: Pending);
+    :Generate Nomor Tiket;
+    :Tampilkan Halaman Sukses & Nomor Tiket;
+    
+    |Pemohon Informasi|
+    :Catat Nomor Tiket;
+    stop
+else (Tidak)
+    :Tampilkan Pesan Error Validasi;
+    |Pemohon Informasi|
+    :Perbaiki Inputan;
+    stop
+endif
+@enduml

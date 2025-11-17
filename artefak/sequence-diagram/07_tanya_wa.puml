@@ -1,0 +1,30 @@
+@startuml
+autonumber
+skinparam style strictuml
+
+actor "Pemohon" as User
+box "WhatsApp Service" #E0F7FA
+    control "WebhookHandler" as Webhook
+    control "LangGraph (RAG Node)" as Node
+    entity "RAGPipeline" as Pipeline
+    entity "LLM (Ollama)" as LLM
+    database "Vector DB" as DB
+end box
+
+User -> Webhook ++: Send Message "Info KTP?"
+Webhook -> Node ++: Route Intent ('tanya_info')
+
+Node -> Pipeline ++: run_pipeline(query)
+Pipeline -> LLM ++: Rewrite Query(query, history)
+return rewritten_query
+
+Pipeline -> DB ++: Hybrid Search(rewritten_query)
+return context_chunks
+
+Pipeline -> LLM ++: Generate Answer(query, context)
+return final_answer
+
+Pipeline --> Node --: Answer Text + Sources
+Node --> Webhook --: Formatted Reply
+Webhook --> User --: Send WhatsApp Message
+@enduml

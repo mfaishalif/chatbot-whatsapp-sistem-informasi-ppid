@@ -1,0 +1,27 @@
+@startuml
+autonumber
+skinparam style strictuml
+
+actor "Admin PPID" as Admin
+box "Frontend (React)" #FAFAFA
+    boundary "LoginPage" as UI
+end box
+box "Backend (FastAPI)" #F0FFF0
+    control "AuthController" as Ctrl
+    entity "User Model" as User
+end box
+
+Admin -> UI ++: Input Username & Password
+UI -> Ctrl ++: POST /api/login (credentials)
+Ctrl -> User ++: get_user_by_username()
+return user_data
+Ctrl -> Ctrl: verify_password()
+
+alt Password Valid
+    Ctrl --> UI: Return Access Token
+    UI --> Admin --: Redirect to Dashboard
+else Password Invalid
+    Ctrl --> UI --: 401 Unauthorized
+    UI --> Admin: Show Error Message
+end
+@enduml
