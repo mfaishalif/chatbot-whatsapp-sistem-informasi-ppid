@@ -4,7 +4,7 @@ import { PackageX } from "lucide-react";
 
 interface EmptyStateProps {
   message?: string;
-  description?: string;
+  description?: React.ReactNode;
 }
 
 const EmptyState: React.FC<EmptyStateProps> = ({

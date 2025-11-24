@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { ClipboardList, Eye, FileText, Info, Mail, ArrowLeft, Check, X } from "lucide-react"
 import { Outlet, useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
@@ -277,15 +278,15 @@ export default function LayoutForm() {
       });
 
       if (response.ok) {
-        alert(`Permohonan has been ${status}.`);
+        toast.success(`Permohonan has been ${status}.`);
         navigate("/AntrianPermohonan");
       } else {
         const errorData = await response.json();
-        alert(`Failed to update status: ${errorData.detail || response.statusText}`);
+        toast.error(`Failed to update status: ${errorData.detail || response.statusText}`);
       }
     } catch (error) {
       console.error("Error updating status:", error);
-      alert("An error occurred while updating the status.");
+      toast.error("An error occurred while updating the status.");
     }
   };
 
@@ -296,7 +297,7 @@ export default function LayoutForm() {
   if (error) {
     return <div>Error: {error}</div>;
   }
-
+  
   return (
     <div className="min-h-screen bg-white p-6">
       <div className="w-full max-w-[1072px] mx-auto">

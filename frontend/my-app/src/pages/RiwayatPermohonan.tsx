@@ -7,9 +7,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableCaption,
 } from "@/components/ui/table";
 import { ArrowDown, ArrowUp, ArrowUpDown, Check, Clock, Eye, X } from "lucide-react";
+import EmptyState from "@/components/ui/EmptyState";
 
 type SortState = "asc" | "desc" | "none";
 
@@ -113,128 +113,120 @@ export default function RiwayatPermohonan() {
   }
 
   return (
-    <Table className="w-full table-fixed">
-      {/* base weights: 30, 184, 184, 184, 184, 124 (total = 890) */}
-      <colgroup>
-        <col style={{ width: "3.37%" }} />
-        <col style={{ width: "20.67%" }} />
-        <col style={{ width: "20.67%" }} />
-        <col style={{ width: "20.67%" }} />
-        <col style={{ width: "20.67%" }} />
-        <col style={{ width: "13.93%" }} />
-      </colgroup>
-      {sortedData.length === 0 && (
-        <TableCaption className="text-neutral-700 text-base py-8">
-          Tidak ada data riwayat permintaan
-        </TableCaption>
+    <>
+      {sortedData.length === 0 ? (
+        <EmptyState message="Tidak ada riwayat permohonan" description="Belum ada permohonan yang disetujui atau ditolak." />
+      ) : (
+        <Table className="w-full table-fixed">
+          <TableHeader>
+            <TableRow>
+              <TableHead className="text-center px-2 py-2 text-neutral-900 text-sm font-semibold">
+                No
+              </TableHead>
+
+              <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold">
+                <div className="flex items-start gap-2">
+                  <span>Nomor Tiket</span>
+                  <button onClick={() => cycleSort("notiket")} aria-label="Sort nomor">
+                    {renderSortIcon("notiket")}
+                  </button>
+                </div>
+              </TableHead>
+
+              <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold">
+                <div className="flex items-center gap-2">
+                  <span>Nama Pemohon</span>
+                  <button onClick={() => cycleSort("pemohon")} aria-label="Sort pemohon">
+                    {renderSortIcon("pemohon")}
+                  </button>
+                </div>
+              </TableHead>
+
+              <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold text-end">
+                <div className="flex items-center justify-end gap-2">
+                  <span>Status</span>
+                  <button onClick={() => cycleSort("status")} aria-label="Sort status">
+                    {renderSortIcon("status")}
+                  </button>
+                </div>
+              </TableHead>
+
+              <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold text-end">
+                <div className="flex items-center justify-end gap-2">
+                  <span>Lama Menunggu</span>
+                  <button onClick={() => cycleSort("durasi")} aria-label="Sort lama">
+                    {renderSortIcon("durasi")}
+                  </button>
+                </div>
+              </TableHead>
+
+              <TableHead className="w-6 px-2 py-2"></TableHead>
+            </TableRow>
+          </TableHeader>
+
+          <TableBody>
+            {sortedData.map((row) => (
+              <TableRow key={row.id}>
+                <TableCell
+                  className="px-2 py-2 font-semibold"
+                >
+                  {row.no}
+                </TableCell>
+                <TableCell
+                  className="text-start px-2 py-2 font-normal"
+                  style={{ fontSize: 14, lineHeight: 1.5, letterSpacing: "0.5%" }}
+                >
+                  {row.notiket}
+                </TableCell>
+                <TableCell
+                  className="text-start px-2 py-2 font-normal"
+                >
+                  {row.pemohon}
+                </TableCell>
+                <TableCell
+                  className="text-end px-2 py-2 font-normal"
+                >
+                  {row.status === "Disetujui" ? (
+                    <div className="flex items-center justify-end gap-2 text-green-500">
+                      <Check className="h-4 w-4" />
+                      <span>Disetujui</span>
+                    </div>
+                  ) : row.status === "Ditolak" ? (
+                    <div className="flex items-center justify-end gap-2 text-red-500">
+                      <X className="h-4 w-4" />
+                      <span>Ditolak</span>
+                    </div>
+                  ) : (
+                    row.status
+                  )}
+                </TableCell>
+                <TableCell
+                  className="text-end px-2 py-2 font-normal"
+                >
+                  <div className="flex items-center justify-end gap-2">
+                    <Clock className="h-4 w-4 text-neutral-900" />
+                    <span>{row.durasi}</span>
+                  </div>
+                </TableCell>
+                <TableCell
+                  className="text-start px-6 py-2 font-normal"
+                >
+                  <button
+                    onClick={() => {
+                      navigate(`/detail/detail$${row.status.toLowerCase()}?id=${row.id}`)
+                    }}
+                    className="flex items-center justify-start gap-2 hover:opacity-70 transition-opacity"
+                    aria-label={`View riwayat ${row.id}`}
+                  >
+                    <Eye className="h-4 w-4 text-neutral-900" />
+                    <span>View</span>
+                  </button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       )}
-      <TableHeader>
-        <TableRow>
-          <TableHead className="text-center px-2 py-2 text-neutral-900 text-sm font-semibold">
-            No
-          </TableHead>
-
-          <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold">
-            <div className="flex items-start gap-2">
-              <span>Nomor Tiket</span>
-              <button onClick={() => cycleSort("notiket")} aria-label="Sort nomor">
-                {renderSortIcon("notiket")}
-              </button>
-            </div>
-          </TableHead>
-
-          <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold">
-            <div className="flex items-center gap-2">
-              <span>Nama Pemohon</span>
-              <button onClick={() => cycleSort("pemohon")} aria-label="Sort pemohon">
-                {renderSortIcon("pemohon")}
-              </button>
-            </div>
-          </TableHead>
-
-          <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold text-end">
-            <div className="flex items-center justify-end gap-2">
-              <span>Status</span>
-              <button onClick={() => cycleSort("status")} aria-label="Sort status">
-                {renderSortIcon("status")}
-              </button>
-            </div>
-          </TableHead>
-
-          <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold text-end">
-            <div className="flex items-center justify-end gap-2">
-              <span>Lama Menunggu</span>
-              <button onClick={() => cycleSort("durasi")} aria-label="Sort lama">
-                {renderSortIcon("durasi")}
-              </button>
-            </div>
-          </TableHead>
-
-          <TableHead className="w-6 px-2 py-2"></TableHead>
-        </TableRow>
-      </TableHeader>
-
-      <TableBody>
-        {sortedData.map((row) => (
-          <TableRow key={row.id}>
-            <TableCell 
-              className="px-2 py-2 font-semibold"
-            >
-              {row.no}
-            </TableCell>
-            <TableCell
-              className="text-start px-2 py-2 font-normal"
-              style={{ fontSize: 14, lineHeight: 1.5, letterSpacing: "0.5%" }}
-            >
-              {row.notiket}
-            </TableCell>
-            <TableCell 
-              className="text-start px-2 py-2 font-normal"
-            >
-              {row.pemohon}
-            </TableCell>
-            <TableCell 
-              className="text-end px-2 py-2 font-normal"
-            >
-              {row.status === "Disetujui" ? (
-                <div className="flex items-center justify-end gap-2 text-green-500">
-                  <Check className="h-4 w-4" />
-                  <span>Disetujui</span>
-                </div>
-              ) : row.status === "Ditolak" ? (
-                <div className="flex items-center justify-end gap-2 text-red-500">
-                  <X className="h-4 w-4" />
-                  <span>Ditolak</span>
-                </div>
-              ) : (
-                row.status
-              )}
-            </TableCell>
-            <TableCell 
-              className="text-end px-2 py-2 font-normal"
-            >
-              <div className="flex items-center justify-end gap-2">
-                <Clock className="h-4 w-4 text-neutral-900" />
-                <span>{row.durasi}</span>
-              </div>
-            </TableCell>
-            <TableCell 
-              className="text-start px-6 py-2 font-normal"
-            >
-              <button
-                onClick={() => {
-                  navigate(`/detail/detail$${row.status.toLowerCase()}?id=${row.id}`)
-                }}
-                className="flex items-center justify-start gap-2 hover:opacity-70 transition-opacity"
-                aria-label={`View riwayat ${row.id}`}
-              >
-                <Eye className="h-4 w-4 text-neutral-900" />
-                <span>View</span>
-              </button>
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    </>
   );
 }

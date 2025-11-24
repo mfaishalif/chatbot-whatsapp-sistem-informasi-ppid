@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -23,8 +24,15 @@ const formSchema = z.object({
   pekerjaan: z.string().min(1, "Pekerjaan wajib diisi"),
   telepon: z.string().min(1, "No. telepon wajib diisi"),
   email: z.string().email("Format email tidak valid"),
-  ktp: z.any().refine((file) => file?.length === 1, "Upload KTP wajib"),
-  tor: z.any().optional(),
+  ktp: z.any()
+    .refine((file) => file?.length === 1, "Upload KTP wajib")
+    .refine((file) => file?.[0]?.size <= 2 * 1024 * 1024, "Ukuran KTP maksimal 2MB"),
+  tor: z.any()
+    .optional()
+    .refine((file) => {
+      if (!file || file.length === 0) return true;
+      return file[0].size <= 5 * 1024 * 1024;
+    }, "Ukuran ToR maksimal 5MB"),
   rincianInformasi: z.string().min(1, "Rincian informasi wajib"),
   tujuanPenggunaan: z.string().min(1, "Tujuan penggunaan wajib"),
   caraPeroleh: z.string().min(1, "Pilih cara memperoleh informasi"),
@@ -75,15 +83,15 @@ export default function FormPermohonan() {
       });
 
       if (response.ok) {
-        alert("Form submitted successfully!");
+        toast.success("Form submitted successfully!");
         form.reset();
       } else {
         const errorData = await response.json();
-        alert(`Form submission failed: ${errorData.detail || response.statusText}`);
+        toast.error(`Form submission failed: ${errorData.detail || response.statusText}`);
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("An error occurred while submitting the form.");
+      toast.error("An error occurred while submitting the form.");
     }
   }
 
@@ -100,8 +108,8 @@ export default function FormPermohonan() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <Separator />
-          <h2 
-          className="text-start font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900" 
+          <h2
+            className="text-start font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900"
           >Data Pemohon</h2>
 
           {/* Name and NIK side by side */}
@@ -127,8 +135,8 @@ export default function FormPermohonan() {
                 <FormItem>
                   <RequiredLabel>NIK</RequiredLabel>
                   <FormControl>
-                    <Input 
-                      {...field} 
+                    <Input
+                      {...field}
                       inputMode="numeric"
                       onChange={e => {
                         const value = e.target.value.replace(/\D/g, '')
@@ -149,8 +157,8 @@ export default function FormPermohonan() {
               <FormItem>
                 <RequiredLabel>Alamat</RequiredLabel>
                 <FormControl>
-                  <Textarea 
-                    {...field} 
+                  <Textarea
+                    {...field}
                     className="resize-none h-[80px]"
                     style={{ verticalAlign: 'top' }}
                   />
@@ -183,7 +191,7 @@ export default function FormPermohonan() {
                 <FormItem>
                   <RequiredLabel>No. Telepon</RequiredLabel>
                   <FormControl>
-                    <Input 
+                    <Input
                       {...field}
                       inputMode="numeric"
                       onChange={e => {
@@ -219,7 +227,7 @@ export default function FormPermohonan() {
               <FormItem>
                 <RequiredLabel>Upload KTP / Identitas</RequiredLabel>
                 <FormControl>
-                  <Input 
+                  <Input
                     type="file"
                     accept="image/*,application/pdf"
                     onChange={e => field.onChange(e.target.files)}
@@ -227,7 +235,7 @@ export default function FormPermohonan() {
                 </FormControl>
                 <FormMessage />
                 <span className="text-start text-neutral-500 font-geist font-regular text-[14px] leading-[150%] tracking-[0.5%]">
-                Format: PDF, JPG, PNG. Maksimal 2MB.
+                  Format: PDF, JPG, PNG. Maksimal 2MB.
                 </span>
               </FormItem>
             )}
@@ -240,27 +248,28 @@ export default function FormPermohonan() {
               <FormItem>
                 <FormLabel className="font-geist font-medium text-[14px] leading-[150%] tracking-[0.5%] text-neutral-900">Upload Kerangka Acuan Kerja (KAK) / Term of Reference (ToR) (Opsional)</FormLabel>
                 <FormControl>
-                  <Input 
+                  <Input
                     type="file"
                     accept="application/pdf,application/msword"
                     onChange={e => field.onChange(e.target.files)}
                   />
                 </FormControl>
-                <FormMessage 
-                className="text-start text-neutral-500 font-geist font-regular text-[14px] leading-[150%] tracking-[0.5%]"
+                <FormMessage />
+                <div
+                  className="text-start text-neutral-500 font-geist font-regular text-[14px] leading-[150%] tracking-[0.5%]"
                 >Format: PDF, DOC, DOCX, JPG, PNG. Maksimal 5MB.
-                <span className="text-blue-500 flex items-center gap-1 mt-1">
-                  <MessageCircleQuestion className="w-6 h-6 flex-shrink-0 mt-[2px]" />
-                  KAK/ToR membantu memperjelas permintaan informasi Anda
-                </span>
-                </FormMessage>
+                  <span className="text-blue-500 flex items-center gap-1 mt-1">
+                    <MessageCircleQuestion className="w-6 h-6 flex-shrink-0 mt-[2px]" />
+                    KAK/ToR membantu memperjelas permintaan informasi Anda
+                  </span>
+                </div>
               </FormItem>
             )}
           />
 
           <Separator />
-          <h2 
-          className="text-start font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900" 
+          <h2
+            className="text-start font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900"
           >Rincian Permohonan</h2>
 
           <FormField
@@ -292,8 +301,8 @@ export default function FormPermohonan() {
           />
 
           <Separator />
-          <h2 
-          className="text-start font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900" 
+          <h2
+            className="text-start font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900"
           >Cara Memperoleh Informasi</h2>
 
           <FormField
@@ -359,7 +368,7 @@ export default function FormPermohonan() {
           />
 
           <Separator />
-          <Button type="submit" className="w-full p-4 bg-blue-500 text-white font-geist font-medium text-[14px] leading-[150%] tracking-[0.5%]"><Send className="w-6 h-6"/>Kirim Permohonan</Button>
+          <Button type="submit" className="w-full p-4 bg-blue-500 text-white font-geist font-medium text-[14px] leading-[150%] tracking-[0.5%]"><Send className="w-6 h-6" />Kirim Permohonan</Button>
         </form>
       </Form>
     </main>

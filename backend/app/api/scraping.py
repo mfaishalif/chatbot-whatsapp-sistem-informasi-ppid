@@ -46,16 +46,17 @@ def delete_target(target_id: int, session: Session = Depends(get_db)):
 
 # === Manual Scraping ===
 
+def _run_manual_scraping():
+    """Wrapper function to run manual scraping with its own database session."""
+    with next(get_db()) as session:
+        jalankan_tugas_scraping(session=session)
+
 @router.post("/scraping/run", status_code=202)
 async def run_scraping(
     background_tasks: BackgroundTasks,
-    session: Session = Depends(get_db) # Inject database session
 ):
     """Triggers a scraping process in the background for all targets."""
-    background_tasks.add_task(
-        jalankan_tugas_scraping, 
-        session=session # Pass the session to the scraper service
-    )
+    background_tasks.add_task(_run_manual_scraping)
 
     return {
         "message": "Scraping process for all targets started in the background.",
@@ -71,13 +72,13 @@ class ScheduleRequest(BaseModel):
 INTERVAL_MAP: Dict[str, Dict[str, int]] = {
     "daily": {"days": 1},
     "weekly": {"weeks": 1},
-    "monthly": {"months": 1},
-    "semester": {"months": 6},
+    "monthly": {"days": 30},
+    "semester": {"days": 180},
 }
 
 JOB_ID = "scheduled_scraping_job"
 
-def _run_scheduled_scraping():
+def _run_scheduled_scraping(**kwargs):
     """Wrapper function to run scraping job with its own database session."""
     print("Running scheduled scraping job...")
     with next(get_db()) as session:
@@ -94,17 +95,19 @@ async def create_schedule(request: ScheduleRequest):
 
     try:
         scheduler.add_job(
-            _run_scheduled_scraping, # Use the wrapper function
+            _run_scheduled_scraping,
             trigger='interval',
             id=JOB_ID,
             replace_existing=True,
+            kwargs={"interval": request.interval},  # Store interval name in job metadata
             **trigger_args
         )
         job = scheduler.get_job(JOB_ID)
         return {
             "message": f"Scraping schedule updated to run every {request.interval}.",
             "job_id": job.id,
-            "next_run": job.next_run_time
+            "next_run": job.next_run_time,
+            "interval": request.interval
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to schedule job: {e}")
@@ -114,12 +117,15 @@ async def get_schedule():
     """Retrieves the details of the current scraping schedule."""
     job = scheduler.get_job(JOB_ID)
     if not job:
-        return {"message": "No scraping job is currently scheduled."}
+        return {"interval": None, "next_run": None}
+
+    # Retrieve the interval name directly from the job's kwargs
+    interval_str = job.kwargs.get('interval')
     
     return {
         "job_id": job.id,
         "next_run": job.next_run_time,
-        "interval": str(job.trigger)
+        "interval": interval_str
     }
 
 @router.delete("/scraping/schedule", status_code=200)

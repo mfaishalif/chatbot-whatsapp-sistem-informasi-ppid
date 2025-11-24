@@ -1,50 +1,77 @@
-import { useState } from "react"
+import { useState, useEffect, useMemo } from "react"
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { ArrowDown, ArrowUp, ArrowUpDown, Pencil } from "lucide-react"
+import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, Globe, ClipboardList, CalendarPlus } from "lucide-react"
+import EmptyState from "@/components/ui/EmptyState"
 
 type SortState = "asc" | "desc" | "none"
 
+type Informasi = {
+  id: number
+  title: string
+  category: string | null
+  source_url: string
+  scraped_at: string
+  is_manual_input: boolean
+}
+
 export default function KelolaInformasi() {
   const [sortConfig, setSortConfig] = useState<{ key: string; direction: SortState }>({ key: "", direction: "none" })
+  const [data, setData] = useState<Informasi[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-  // Dummy data
-  const [data, setData] = useState(
-    Array.from({ length: 24 }, (_, i) => ({
-      id: i + 1,
-      col1: `Row ${i + 1} - Col 1`,
-      col2: `Row ${i + 1} - Col 2`,
-      col3: `Row ${i + 1} - Col 3`,
-      col4: `Row ${i + 1} - Col 4`,
-      selected: false,
-    }))
-  )
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("http://localhost:8000/api/informasi")
+        if (!response.ok) {
+          throw new Error("Failed to fetch data")
+        }
+        const result = await response.json()
+        setData(result)
+      } catch (err) {
+        if (err instanceof Error) {
+          setError(err.message)
+        } else {
+          setError("An unknown error occurred")
+        }
+      } finally {
+        setLoading(false)
+      }
+    }
 
-  // Derived states
-  const allSelected = data.every((row) => row.selected)
-  const someSelected = data.some((row) => row.selected)
+    fetchData()
+  }, [])
 
-  // Handle header checkbox toggle
-  const toggleAll = () => {
-    const newValue = !allSelected
-    setData(data.map((row) => ({ ...row, selected: newValue })))
-  }
+  const sortedData = useMemo(() => {
+    const sortableItems = [...data]
+    if (sortConfig.direction !== "none") {
+      sortableItems.sort((a, b) => {
+        const aValue = a[sortConfig.key as keyof Informasi]
+        const bValue = b[sortConfig.key as keyof Informasi]
 
-  // Handle row checkbox toggle
-  const toggleRow = (id: number) => {
-    setData(
-      data.map((row) =>
-        row.id === id ? { ...row, selected: !row.selected } : row
-      )
-    )
-  }
+        if (aValue == null && bValue == null) return 0
+        if (aValue == null) return sortConfig.direction === "asc" ? 1 : -1
+        if (bValue == null) return sortConfig.direction === "asc" ? -1 : 1
+
+        if (aValue < bValue) {
+          return sortConfig.direction === "asc" ? -1 : 1
+        }
+        if (aValue > bValue) {
+          return sortConfig.direction === "asc" ? 1 : -1
+        }
+        return 0
+      })
+    }
+    return sortableItems
+  }, [data, sortConfig])
 
   const cycleSort = (key: string) => {
     if (sortConfig.key !== key) {
@@ -67,82 +94,135 @@ export default function KelolaInformasi() {
     return <ArrowUpDown className="h-4 w-4 opacity-50" />
   }
 
+  // Format date to dd/mm/yyyy
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString)
+    if (isNaN(date.getTime())) {
+      return dateString
+    }
+    const day = String(date.getDate()).padStart(2, "0")
+    const month = String(date.getMonth() + 1).padStart(2, "0")
+    const year = date.getFullYear()
+    return `${day}/${month}/${year}`
+  }
+
+  if (loading) {
+    return <div>Loading...</div>
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>
+  }
+
   return (
-    <Table className="w-full">
-      <TableCaption>A list of client's information.</TableCaption>
-      <TableHeader>
-        <TableRow>
-          {/* Header checkbox */}
-          <TableHead className="w-7 px-2 py-2.5">
-            <input
-              type="checkbox"
-              className="h-4 w-4 rounded border-neutral-200 text-neutral-900 focus:ring-1 focus:ring-neutral-400"
-              checked={allSelected}
-              ref={(el) => {
-                if (el) el.indeterminate = !allSelected && someSelected
-              }}
-              onChange={toggleAll}
-            />
-          </TableHead>
+    <>
+      {data.length === 0 ? (
+        <EmptyState
+          message="Belum ada informasi"
+          description={
+            <span>
+              Belum ada informasi. <a href="/TambahkanInformasi" className="text-blue-500 underline hover:text-blue-800">Tambahkan informasi baru</a>
+            </span>
+          }
+        />
+      ) : (
+        <Table className="w-full">
+          <TableHeader>
+            <TableRow>
+              {/* No column */}
+              <TableHead className="w-12 px-2 py-2.5 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
+                No
+              </TableHead>
 
-          {/* Sortable col 1 */}
-          <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-medium leading-tight tracking-tight">
-            <div className="flex items-center gap-2">
-              <span>Table heading</span>
-              <button onClick={() => cycleSort("col1")}>{renderSortIcon("col1")}</button>
-            </div>
-          </TableHead>
+              {/* Nama Informasi */}
+              <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
+                <div className="flex items-center gap-2">
+                  <span>Nama Informasi</span>
+                  <button onClick={() => cycleSort("title")}>{renderSortIcon("title")}</button>
+                </div>
+              </TableHead>
 
-          {/* Sortable col 2 */}
-          <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-medium leading-tight tracking-tight">
-            <div className="flex items-center gap-2">
-              <span>Table heading</span>
-              <button onClick={() => cycleSort("col2")}>{renderSortIcon("col2")}</button>
-            </div>
-          </TableHead>
+              {/* Kategori Informasi */}
+              <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
+                <div className="flex items-center gap-2">
+                  <span>Kategori Informasi</span>
+                  <button onClick={() => cycleSort("category")}>{renderSortIcon("category")}</button>
+                </div>
+              </TableHead>
 
-          {/* Right-aligned plain headers */}
-          <TableHead className="w-48 px-2 py-2 text-left text-neutral-900 text-sm font-medium leading-tight tracking-tight">
-            Table heading
-          </TableHead>
-          <TableHead className="w-48 px-2 py-2 text-left text-neutral-900 text-sm font-medium leading-tight tracking-tight">
-            Table heading
-          </TableHead>
-          <TableHead className="w-32 px-2 py-2"></TableHead>
+              {/* Sumber */}
+              <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
+                <div className="flex items-center justify-start gap-2">
+                  <span>Sumber</span>
+                  <button onClick={() => cycleSort("source_url")}>{renderSortIcon("source_url")}</button>
+                </div>
+              </TableHead>
 
-          {/* Empty column */}
-          <TableHead className="w-32 px-2 py-2"></TableHead>
-        </TableRow>
-      </TableHeader>
+              {/* Tanggal */}
+              <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
+                <div className="flex items-center justify-end gap-2">
+                  <span>Tanggal</span>
+                  <button onClick={() => cycleSort("scraped_at")}>{renderSortIcon("scraped_at")}</button>
+                </div>
+              </TableHead>
 
-      <TableBody>
-        {data.map((row) => (
-          <TableRow key={row.id}>
-            <TableCell>
-              <input
-                type="checkbox"
-                checked={row.selected}
-                onChange={() => toggleRow(row.id)}
-                className="h-4 w-4 rounded border-neutral-200 text-neutral-900 focus:ring-1 focus:ring-neutral-400"
-              />
-            </TableCell>
-            <TableCell className="text-left">{row.col1}</TableCell>
-            <TableCell className="text-left">{row.col2}</TableCell>
-            <TableCell className="text-left">{row.col3}</TableCell>
-            <TableCell className="text-left">{row.col4}</TableCell>
-            <TableCell className="text-right">
-              <a
-                href="#"
-                className="inline-flex items-center gap-1 font-bold hover:underline"
-              >
-                <Pencil className="h-4 w-4" />
-                Edit
-              </a>
-            </TableCell>
-            <TableCell></TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+              {/* Edit column */}
+              <TableHead className="w-32 px-2 py-2"></TableHead>
+
+              {/* Empty column */}
+              <TableHead className="w-32 px-2 py-2"></TableHead>
+            </TableRow>
+          </TableHeader>
+
+          <TableBody>
+            {sortedData.map((row, index) => (
+              <TableRow key={row.id}>
+                <TableCell className="text-center font-medium">{index + 1}</TableCell>
+                <TableCell className="text-start">{row.title}</TableCell>
+                <TableCell className="text-start">{row.category || "-"}</TableCell>
+                <TableCell className="text-start">
+                  <div className="flex items-center justify-start gap-2">
+                    {!row.is_manual_input ? (
+                      <>
+                        <Globe className="h-6 w-6" />
+                        <a
+                          href={row.source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline hover:text-blue-600"
+                        >
+                          {row.source_url}
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <ClipboardList className="h-6 w-6" />
+                        <span>input manual</span>
+                      </>
+                    )}
+                  </div>
+                </TableCell>
+                <TableCell className="text-end">
+                  <div className="flex items-center justify-end gap-2">
+                    <CalendarPlus className="h-6 w-6" />
+                    <span>{formatDate(row.scraped_at)}</span>
+                  </div>
+                </TableCell>
+                <TableCell className="text-right">
+                  <a
+                    href={`/DetailInformasi?id=${row.id}`}
+                    className="inline-flex items-center gap-1 font-bold hover:underline"
+                  >
+                    <Pencil className="h-4 w-4" />
+                    Edit
+                  </a>
+                </TableCell>
+                <TableCell></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </>
   )
 }

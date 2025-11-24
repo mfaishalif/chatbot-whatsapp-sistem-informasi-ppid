@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from .api import whatsapp, scraping, auth, permohonan
+from .api import whatsapp, scraping, auth, permohonan, informasi
 from .scheduler import scheduler
 from .db.database import get_db
 from .crud.user import get_user_by_username, create_user
@@ -49,6 +49,7 @@ app.include_router(whatsapp.router, prefix="/api")
 app.include_router(scraping.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(permohonan.router, prefix="/api")
+app.include_router(informasi.router, prefix="/api")
 
 @app.get("/")
 def read_root():

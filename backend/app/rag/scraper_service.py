@@ -219,21 +219,24 @@ def jalankan_tugas_scraping(session: Session):
         session: Sesi database untuk menyimpan hasil scraping.
     """
     
-    targets = get_all_scraping_targets(session)
-    if not targets:
-        print("Tidak ada target scraping ditemukan di database.")
-        return
+    try:
+        targets = get_all_scraping_targets(session)
+        if not targets:
+            print("Tidak ada target scraping ditemukan di database.")
+            return
 
-    print(f"\n--- MEMULAI SEMUA TUGAS SCRAPING DARI {len(targets)} TARGET ---")
-    for target in targets:
-        print(f"\n>>> Menjalankan tugas untuk target: {target.url} (tipe: {target.type})")
-        if target.type == "dinamis":
-            jalankan_scrape_dinamis(target.url, session)
-        elif target.type == "statis":
-            jalankan_scrape_statis(target.url, session)
-        else:
-            print(f"Peringatan: Tipe target '{target.type}' tidak dikenal dan akan dilewati.")
-    print("\n--- SEMUA TUGAS SCRAPING TELAH SELESAI ---")
+        print(f"\n--- MEMULAI SEMUA TUGAS SCRAPING DARI {len(targets)} TARGET ---")
+        for target in targets:
+            print(f"\n>>> Menjalankan tugas untuk target: {target.url} (tipe: {target.type})")
+            if target.type == "dinamis":
+                jalankan_scrape_dinamis(target.url, session)
+            elif target.type == "statis":
+                jalankan_scrape_statis(target.url, session)
+            else:
+                print(f"Peringatan: Tipe target '{target.type}' tidak dikenal dan akan dilewati.")
+        print("\n--- SEMUA TUGAS SCRAPING TELAH SELESAI ---")
+    except Exception as e:
+        print(f"Terjadi kesalahan fatal saat menjalankan tugas scraping: {e}")
 
 if __name__ == '__main__':
     # Contoh cara menjalankan dari command line

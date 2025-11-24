@@ -12,9 +12,13 @@ import AntrianPermohonan from "./pages/AntrianPermohonan"
 import LoginPage from "./pages/loginPage"
 import KelolaScraping from "./pages/KelolaScraping"
 import RiwayatPermohonan from "./pages/RiwayatPermohonan"
+import TambahkanInformasi from "./pages/TambahkanInformasi"
+import DetailInformasi from "./pages/DetailInformasi"
+import { Toaster } from "@/components/ui/sonner"
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
+    <Toaster position="top-center" />
     <BrowserRouter>
       <Routes>
         {/* All other routes use Navbar layout */}
@@ -48,7 +52,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         
         {/* Other sidebar routes */}
         <Route element={<Sidebar />}>
+          <Route path="/DetailInformasi/:informasiId" element={<DetailInformasi />} />
           <Route path="/DaftarInformasi" element={<DaftarInformasi />} />
+          <Route path="/TambahkanInformasi" element={<TambahkanInformasi />} />
           <Route path="/AntrianPermohonan" element={<AntrianPermohonan />} />
           <Route path="/RiwayatPermohonan" element={<RiwayatPermohonan />} />
           <Route path="/KelolaScraping" element={<KelolaScraping />} />

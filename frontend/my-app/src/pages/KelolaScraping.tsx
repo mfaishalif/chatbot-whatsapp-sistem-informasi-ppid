@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,6 +41,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { MoreHorizontal, Loader2, Trash2, Terminal } from "lucide-react";
+import EmptyState from "@/components/ui/EmptyState";
 
 const API_BASE_URL = "http://localhost:8000/api";
 
@@ -56,6 +58,7 @@ type ScrapingTarget = {
   type: "statis" | "dinamis";
 };
 
+
 export default function KelolaScraping() {
   // State for scraping targets
   const [targets, setTargets] = useState<ScrapingTarget[]>([]);
@@ -65,7 +68,9 @@ export default function KelolaScraping() {
   const [targetToDelete, setTargetToDelete] = useState<ScrapingTarget | null>(null);
 
   // State for scheduled scraping
-  const [interval, setInterval] = useState<string | undefined>(undefined);
+  const [interval, setInterval] = useState<string>(() => {
+    return localStorage.getItem('scrapingInterval') || '';
+  });
   const [isSaving, setIsSaving] = useState(false);
   const [isScraping, setIsScraping] = useState(false);
   const [nextRunTime, setNextRunTime] = useState<string | null>(null);
@@ -82,8 +87,19 @@ export default function KelolaScraping() {
       const response = await fetch(`${API_BASE_URL}/scraping/schedule`);
       if (response.ok) {
         const data = await response.json();
+
         if (data.next_run) {
           setNextRunTime(new Date(data.next_run).toLocaleString("id-ID"));
+        } else {
+          setNextRunTime(null);
+        }
+
+        if (data.interval) {
+          setInterval(data.interval);
+          localStorage.setItem('scrapingInterval', data.interval);
+        } else {
+          setInterval('');
+          localStorage.removeItem('scrapingInterval');
         }
       }
     } catch (error) {
@@ -102,14 +118,16 @@ export default function KelolaScraping() {
       });
       const data = await response.json();
       if (response.ok) {
-        alert(`Jadwal berhasil diatur untuk setiap ${interval}.`);
+        toast.success(`Jadwal berhasil diatur untuk setiap ${interval}.`);
         setNextRunTime(new Date(data.next_run).toLocaleString("id-ID"));
+        setInterval(data.interval);
+        localStorage.setItem('scrapingInterval', data.interval);
       } else {
         throw new Error(data.detail || "Failed to save schedule");
       }
     } catch (error) {
       console.error(error);
-      alert(error instanceof Error ? error.message : "An unknown error occurred");
+      toast.error(error instanceof Error ? error.message : "An unknown error occurred");
     } finally {
       setIsSaving(false);
     }
@@ -124,15 +142,16 @@ export default function KelolaScraping() {
       });
       const data = await response.json();
       if (response.ok) {
-        alert(data.message);
+        toast.success(data.message);
         setNextRunTime(null);
-        setInterval(undefined); // Reset select
+        setInterval('');
+        localStorage.removeItem('scrapingInterval');
       } else {
         throw new Error(data.detail || "Failed to delete schedule");
       }
     } catch (error) {
       console.error(error);
-      alert(error instanceof Error ? error.message : "An unknown error occurred");
+      toast.error(error instanceof Error ? error.message : "An unknown error occurred");
     }
   };
 
@@ -144,14 +163,14 @@ export default function KelolaScraping() {
         headers: { "Content-Type": "application/json" },
       });
       if (response.status === 202) {
-        alert("Proses scraping berhasil dimulai di background!");
+        toast.success("Proses scraping berhasil dimulai di background!");
       } else {
         const errorData = await response.json();
-        alert(`Gagal memulai scraping: ${errorData.detail || response.statusText}`);
+        toast.error(`Gagal memulai scraping: ${errorData.detail || response.statusText}`);
       }
     } catch (error) {
       console.error("Error calling scraping API:", error);
-      alert("Terjadi kesalahan saat menghubungi server.");
+      toast.error("Terjadi kesalahan saat menghubungi server.");
     } finally {
       setIsScraping(false);
     }
@@ -269,11 +288,11 @@ export default function KelolaScraping() {
                 </SelectContent>
               </Select>
               <Button disabled={!interval || isSaving} onClick={handleSaveSchedule} className="h-[36px]">
-                {isSaving ? <Loader2 className="animate-spin"/> : "Simpan Pilihan"}
+                {isSaving ? <Loader2 className="animate-spin" /> : "Simpan Pilihan"}
               </Button>
               {nextRunTime && (
                 <Button variant="outline" size="icon" onClick={handleDeleteSchedule} className="h-[36px] w-[36px]">
-                  <Trash2 className="text-red-600"/>
+                  <Trash2 className="text-red-600" />
                 </Button>
               )}
             </div>
@@ -297,48 +316,59 @@ export default function KelolaScraping() {
             <Button onClick={handleAddClick}>+ Tambah URL</Button>
           </div>
         </div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-[60%] text-left">URL</TableHead>
-              <TableHead className="w-[20%] text-center">Jenis Halaman</TableHead>
-              <TableHead className="w-[20%] text-center">Aksi</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {targets.map((target) => (
-              <TableRow key={target.id}>
-                <TableCell className="w-[60%] text-left">{target.url}</TableCell>
-                <TableCell className="w-[20%] text-center">
-                  <Badge variant={target.type === "statis" ? "default" : "secondary"}>
-                    {target.type}
-                  </Badge>
-                </TableCell>
-                <TableCell className="w-[20%] text-center">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="h-8 w-8 p-0">
-                        <span className="sr-only">Open menu</span>
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => handleEditClick(target)}>
-                        Ubah
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => handleDeleteClick(target)}
-                        className="text-red-600"
-                      >
-                        Hapus
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+        {targets.length === 0 ? (
+          <EmptyState
+            message="Belum ada target scraping"
+            description={
+              <span>
+                Belum ada URL yang ditambahkan. <span className="text-blue-500 cursor-pointer hover:underline" onClick={handleAddClick}>Tambah URL baru</span> untuk mulai scraping.
+              </span>
+            }
+          />
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[60%] text-left">URL</TableHead>
+                <TableHead className="w-[20%] text-center">Jenis Halaman</TableHead>
+                <TableHead className="w-[20%] text-center">Aksi</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {targets.map((target) => (
+                <TableRow key={target.id}>
+                  <TableCell className="w-[60%] text-left">{target.url}</TableCell>
+                  <TableCell className="w-[20%] text-center">
+                    <Badge variant={target.type === "statis" ? "default" : "secondary"}>
+                      {target.type}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="w-[20%] text-center">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                          <span className="sr-only">Open menu</span>
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleEditClick(target)}>
+                          Ubah
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={() => handleDeleteClick(target)}
+                          className="text-red-600"
+                        >
+                          Hapus
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </div>
 
       {/* Dialogs */}

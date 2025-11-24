@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
+from fastapi.responses import FileResponse
 from typing import Optional, List
 from sqlmodel import Session
 from ..db.database import get_db
@@ -73,6 +74,13 @@ def get_permohonan(
         )
     return response_list
 
+class BerkasResponse(BaseModel):
+    id_berkas: int
+    jenis_berkas: str
+    nama_file_asli: str
+    tipe_mime: str
+    ukuran_file: int
+
 class SinglePermohonanResponse(BaseModel):
     id_permohonan: Optional[int]
     nama_lengkap: str
@@ -88,7 +96,9 @@ class SinglePermohonanResponse(BaseModel):
     status_permohonan: str
     created_at: datetime
     updated_at: datetime
+    updated_at: datetime
     durasi: str
+    berkas: List[BerkasResponse] = []
 
 @router.get("/permohonan/{permohonan_id}", response_model=SinglePermohonanResponse)
 def get_single_permohonan(
@@ -107,7 +117,28 @@ def get_single_permohonan(
     
     return SinglePermohonanResponse(
         **permohonan.dict(),
-        durasi=format_duration(durasi)
+        durasi=format_duration(durasi),
+        berkas=[BerkasResponse(**b.dict()) for b in permohonan.berkas]
+    )
+
+@router.get("/berkas/{berkas_id}/download")
+def download_berkas(
+    *,
+    session: Session = Depends(get_db),
+    berkas_id: int
+):
+    berkas = session.get(BerkasDokumen, berkas_id)
+    if not berkas:
+        raise HTTPException(status_code=404, detail="Berkas not found")
+    
+    path = Path(berkas.path_file)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="File not found on server")
+        
+    return FileResponse(
+        path, 
+        filename=berkas.nama_file_asli,
+        media_type=berkas.tipe_mime
     )
 
 @router.put("/permohonan/{permohonan_id}/status", response_model=PermohonanInformasi)

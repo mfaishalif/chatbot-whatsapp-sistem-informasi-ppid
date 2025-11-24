@@ -1,6 +1,7 @@
 import { Separator } from "@/components/ui/separator"
-import { MessageCircleQuestion } from "lucide-react"
+import { MessageCircleQuestion, Download } from "lucide-react"
 import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import {
@@ -61,6 +62,9 @@ const formSchema = z.object({
 export default function DetailPermohonan() {
   const { permohonan } = useOutletContext<{ permohonan: Permohonan }>();
 
+  const ktpBerkas = permohonan?.berkas?.find(b => b.jenis_berkas === 'ktp');
+  const torBerkas = permohonan?.berkas?.find(b => b.jenis_berkas === 'tor');
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {},
@@ -82,7 +86,7 @@ export default function DetailPermohonan() {
       });
     }
   }, [permohonan, form]);
-  
+
   // Helper component for required field label
   const RequiredLabel = ({ children }: { children: React.ReactNode }) => (
     <FormLabel>
@@ -93,7 +97,7 @@ export default function DetailPermohonan() {
   return (
     <main className="max-w-3xl mx-auto p-6 detail-permohonan">
       <style>{disabledFieldStyles}</style>
-      <h1 
+      <h1
         style={{
           fontFamily: "Inter",
           fontSize: "32px",
@@ -110,8 +114,8 @@ export default function DetailPermohonan() {
       <Form {...form}>
         <form className="space-y-6">
           <Separator />
-          <h2 
-            className="text-start text-xl font-medium" 
+          <h2
+            className="text-start text-xl font-medium"
             style={{ fontFamily: "Inter", lineHeight: "150%", letterSpacing: "1.5%" }}
           >
             Data Pemohon
@@ -140,8 +144,8 @@ export default function DetailPermohonan() {
                 <FormItem>
                   <RequiredLabel>NIK</RequiredLabel>
                   <FormControl>
-                    <Input 
-                      {...field} 
+                    <Input
+                      {...field}
                       inputMode="numeric"
                       disabled
                       readOnly
@@ -161,8 +165,8 @@ export default function DetailPermohonan() {
               <FormItem>
                 <RequiredLabel>Alamat</RequiredLabel>
                 <FormControl>
-                  <Textarea 
-                    {...field} 
+                  <Textarea
+                    {...field}
                     className="resize-none h-[80px] bg-white text-neutral-900 cursor-default"
                     style={{ verticalAlign: 'top' }}
                     disabled
@@ -183,8 +187,8 @@ export default function DetailPermohonan() {
                 <FormItem>
                   <RequiredLabel>Pekerjaan</RequiredLabel>
                   <FormControl>
-                    <Input 
-                      {...field} 
+                    <Input
+                      {...field}
                       disabled
                       readOnly
                       className="bg-white text-neutral-900 cursor-default"
@@ -202,7 +206,7 @@ export default function DetailPermohonan() {
                 <FormItem>
                   <RequiredLabel>No. Telepon</RequiredLabel>
                   <FormControl>
-                    <Input 
+                    <Input
                       {...field}
                       inputMode="numeric"
                       disabled
@@ -223,9 +227,9 @@ export default function DetailPermohonan() {
               <FormItem>
                 <RequiredLabel>Email</RequiredLabel>
                 <FormControl>
-                  <Input 
-                    {...field} 
-                    type="email" 
+                  <Input
+                    {...field}
+                    type="email"
                     disabled
                     readOnly
                     className="bg-white text-neutral-900 cursor-default"
@@ -243,12 +247,25 @@ export default function DetailPermohonan() {
               <FormItem>
                 <RequiredLabel>Upload KTP / Identitas</RequiredLabel>
                 <FormControl>
-                  <div className="px-3 py-2 border border-neutral-300 rounded-md bg-white text-neutral-700 text-sm h-10 flex items-center cursor-default">
-                    {field.value || "ktp-budi-santoso.pdf"}
+                  <div className="flex gap-2">
+                    <div className="flex-1 px-3 py-2 border border-neutral-300 rounded-md bg-white text-neutral-700 text-sm h-10 flex items-center cursor-default">
+                      {ktpBerkas ? ktpBerkas.nama_file_asli : "Tidak ada file"}
+                    </div>
+                    {ktpBerkas && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-10 px-4 border-neutral-300 text-neutral-700 hover:bg-neutral-50"
+                        onClick={() => window.open(`/api/berkas/${ktpBerkas.id_berkas}/download`, '_blank')}
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Download
+                      </Button>
+                    )}
                   </div>
                 </FormControl>
                 <FormMessage />
-                <span className="text-start text-neutral-500" 
+                <span className="text-start text-neutral-500"
                   style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}
                 >
                   Format: PDF, JPG, PNG. Maksimal 2MB.
@@ -264,12 +281,25 @@ export default function DetailPermohonan() {
               <FormItem>
                 <FormLabel>Upload Kerangka Acuan Kerja (KAK) / Term of Reference (ToR) (Opsional)</FormLabel>
                 <FormControl>
-                  <div className="px-3 py-2 border border-neutral-300 rounded-md bg-white text-neutral-700 text-sm h-10 flex items-center cursor-default">
-                    {field.value || "tor-umkm-2024.pdf"}
+                  <div className="flex gap-2">
+                    <div className="flex-1 px-3 py-2 border border-neutral-300 rounded-md bg-white text-neutral-700 text-sm h-10 flex items-center cursor-default">
+                      {torBerkas ? torBerkas.nama_file_asli : "Tidak ada file"}
+                    </div>
+                    {torBerkas && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-10 px-4 border-neutral-300 text-neutral-700 hover:bg-neutral-50"
+                        onClick={() => window.open(`/api/berkas/${torBerkas.id_berkas}/download`, '_blank')}
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Download
+                      </Button>
+                    )}
                   </div>
                 </FormControl>
-                <FormMessage 
-                  className="text-start text-neutral-500" 
+                <FormMessage
+                  className="text-start text-neutral-500"
                   style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}
                 >
                   Format: PDF, DOC, DOCX, JPG, PNG. Maksimal 5MB.
@@ -283,8 +313,8 @@ export default function DetailPermohonan() {
           />
 
           <Separator />
-          <h2 
-            className="text-start text-xl font-medium" 
+          <h2
+            className="text-start text-xl font-medium"
             style={{ fontFamily: "Inter", lineHeight: "150%", letterSpacing: "1.5%" }}
           >
             Rincian Permohonan
@@ -297,9 +327,9 @@ export default function DetailPermohonan() {
               <FormItem>
                 <RequiredLabel>Rincian Informasi</RequiredLabel>
                 <FormControl>
-                  <Textarea 
-                    {...field} 
-                    rows={3} 
+                  <Textarea
+                    {...field}
+                    rows={3}
                     disabled
                     readOnly
                     className="bg-white text-neutral-900 cursor-default"
@@ -317,9 +347,9 @@ export default function DetailPermohonan() {
               <FormItem>
                 <RequiredLabel>Tujuan Penggunaan Informasi</RequiredLabel>
                 <FormControl>
-                  <Textarea 
-                    {...field} 
-                    rows={3} 
+                  <Textarea
+                    {...field}
+                    rows={3}
                     disabled
                     readOnly
                     className="bg-white text-neutral-900 cursor-default"
@@ -331,8 +361,8 @@ export default function DetailPermohonan() {
           />
 
           <Separator />
-          <h2 
-            className="text-start text-xl font-medium" 
+          <h2
+            className="text-start text-xl font-medium"
             style={{ fontFamily: "Inter", lineHeight: "150%", letterSpacing: "1.5%" }}
           >
             Cara Memperoleh Informasi

@@ -14,4 +14,13 @@ export type Permohonan = {
   created_at: string;
   updated_at: string;
   durasi: string;
+  berkas: Berkas[];
+};
+
+export type Berkas = {
+  id_berkas: number;
+  jenis_berkas: string;
+  nama_file_asli: string;
+  tipe_mime: string;
+  ukuran_file: number;
 };

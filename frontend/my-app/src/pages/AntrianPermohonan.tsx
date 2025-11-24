@@ -102,7 +102,7 @@ export default function AntrianPermohonan() {
   }
 
   return (
-    <div className="p-4">
+    <>
       {sortedData.length === 0 ? (
         <EmptyState message="Tidak ada permohonan yang masuk" description="Semua permohonan telah ditinjau atau belum ada permohonan baru." />
       ) : (
@@ -199,6 +199,6 @@ export default function AntrianPermohonan() {
           </TableBody>
         </Table>
       )}
-    </div>
+    </>
   );
 }
