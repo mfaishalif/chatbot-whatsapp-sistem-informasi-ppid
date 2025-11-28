@@ -5,23 +5,65 @@ import { Separator } from "@/components/ui/separator"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { getSidebarData } from "@/lib/sidebarData"
 
-function getBreadcrumb(pathname: string) {
+interface BreadcrumbPath {
+  parent?: string
+  current: string
+  parentUrl?: string
+  isStandalone: boolean
+}
+
+// Breadcrumb configuration mapping
+const breadcrumbConfig: Record<string, BreadcrumbPath> = {
+  "/": { parent: undefined, current: "Beranda", isStandalone: true },
+  "/Beranda": { parent: undefined, current: "Beranda", isStandalone: true },
+  "/KelolaScraping": { parent: undefined, current: "Kelola Scraping", isStandalone: true },
+  "/DetailInformasi": {
+    parent: "Kelola KnowledgeBase",
+    current: "Detail Informasi",
+    parentUrl: "/DaftarInformasi",
+    isStandalone: false,
+  },
+  "/FormPermohonan": {
+    parent: "Kelola Permohonan Informasi",
+    current: "Buat Permohonan Informasi",
+    parentUrl: "/AntrianPermohonan",
+    isStandalone: false,
+  },
+}
+
+function getBreadcrumb(pathname: string): BreadcrumbPath {
+  // Check exact match in config
+  if (breadcrumbConfig[pathname]) {
+    return breadcrumbConfig[pathname]
+  }
+
+  // Check for detail routes
+  if (pathname.startsWith("/detail/")) {
+    return {
+      parent: "Kelola Permohonan Informasi",
+      current: "Detail Permohonan",
+      parentUrl: "/RiwayatPermohonan",
+      isStandalone: false,
+    }
+  }
+
+  // Search in sidebar data for matching routes
   const sidebarData = getSidebarData(pathname)
-  if (pathname === "/" || pathname === "#") {
-    return { parent: undefined, current: "Beranda" }
-  }
-  // explicit breadcrumb for Kelola Scraping route
-  if (pathname === "/KelolaScraping") {
-    return { parent: undefined, current: "Kelola Scraping" }
-  }
   for (const group of sidebarData.navMain) {
     for (const item of group.items) {
       if (item.url === pathname) {
-        return { parent: group.title, current: item.title }
+        return {
+          parent: group.title,
+          current: item.title,
+          parentUrl: undefined,
+          isStandalone: false,
+        }
       }
     }
   }
-  return { parent: undefined, current: "Halaman" }
+
+  // Fallback - standalone
+  return { parent: undefined, current: "Halaman", isStandalone: true }
 }
 
 export default function Sidebar() {
@@ -41,17 +83,29 @@ export default function Sidebar() {
             <Separator orientation="vertical" className="h-4" />
             <Breadcrumb>
               <BreadcrumbList>
-                {breadcrumb.parent && (
+                {breadcrumb.isStandalone ? (
+                  // Standalone route - tampil hanya current page
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>{breadcrumb.current}</BreadcrumbPage>
+                  </BreadcrumbItem>
+                ) : (
+                  // Routes dengan parent - tampil format parent > child
                   <>
                     <BreadcrumbItem className="hidden md:block">
-                      <BreadcrumbLink href="#">{breadcrumb.parent}</BreadcrumbLink>
+                      {breadcrumb.parentUrl ? (
+                        <BreadcrumbLink href={breadcrumb.parentUrl} className="hover:text-foreground cursor-pointer">
+                          {breadcrumb.parent}
+                        </BreadcrumbLink>
+                      ) : (
+                        <span className="text-muted-foreground">{breadcrumb.parent}</span>
+                      )}
                     </BreadcrumbItem>
                     <BreadcrumbSeparator className="hidden md:block" />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>{breadcrumb.current}</BreadcrumbPage>
+                    </BreadcrumbItem>
                   </>
                 )}
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{breadcrumb.current}</BreadcrumbPage>
-                </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
           </div>

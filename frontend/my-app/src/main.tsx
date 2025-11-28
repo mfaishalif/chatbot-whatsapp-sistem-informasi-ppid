@@ -1,9 +1,9 @@
 import React from "react"
 import ReactDOM from "react-dom/client"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-import Navbar from "./layouts/LayoutNavbar" // old layout with navbar
-import Sidebar from "./layouts/LayoutSidebar" // new layout with sidebar
+import Sidebar from "./layouts/LayoutSidebar"
 import Form from "./layouts/LayoutForm"
+import Beranda from "./pages/Beranda"
 import DaftarInformasi from "./pages/DaftarInformasi"
 import FormPermohonan from "./pages/FormPermohonan"
 import DetailPermohonan from "./pages/DetailPermohonan"
@@ -21,14 +21,6 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <Toaster position="top-center" />
     <BrowserRouter>
       <Routes>
-        {/* All other routes use Navbar layout */}
-        <Route path="/*" element={
-          <div className="centered-navbar">
-            <Navbar />
-          </div>
-        } />
-
-        {/* All routes in pages directory uses sidebar layout */}
         {/* Login route */}
         <Route path="/login" element={
           <div className="min-h-screen min-w-screen flex items-center justify-center bg-neutral-100">
@@ -49,15 +41,17 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             <Route path="detail$ditolak" element={<DetailPermohonan />} />
           </Route>
         </Route>
-        
-        {/* Other sidebar routes */}
+
+        {/* Sidebar routes - all other routes use sidebar layout */}
         <Route element={<Sidebar />}>
+          <Route path="/Beranda" element={<Beranda />} />
           <Route path="/DetailInformasi/:informasiId" element={<DetailInformasi />} />
           <Route path="/DaftarInformasi" element={<DaftarInformasi />} />
           <Route path="/TambahkanInformasi" element={<TambahkanInformasi />} />
           <Route path="/AntrianPermohonan" element={<AntrianPermohonan />} />
           <Route path="/RiwayatPermohonan" element={<RiwayatPermohonan />} />
           <Route path="/KelolaScraping" element={<KelolaScraping />} />
+          <Route path="/FormPermohonan" element={<FormPermohonan />} />
         </Route>
       </Routes>
     </BrowserRouter>

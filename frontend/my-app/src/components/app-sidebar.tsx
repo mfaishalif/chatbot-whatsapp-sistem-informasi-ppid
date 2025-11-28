@@ -62,7 +62,7 @@ export function AppSidebar() {
               {/* Beranda (non-collapsible) */}
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <a href="#">
+                  <a href="/Beranda" className={pathname === "/Beranda" ? "bg-neutral-200 font-normal flex items-start gap-2" : "flex items-start gap-2"}>
                     <Home />
                     <span>Beranda</span>
                   </a>
