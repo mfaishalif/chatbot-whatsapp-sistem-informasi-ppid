@@ -135,7 +135,12 @@ export default function Beranda() {
                   <TableCell className="font-normal text-base leading-[150%] text-neutral-900 border border-neutral-200">{item.nama}</TableCell>
                   <TableCell className="font-normal text-base leading-[150%] text-neutral-900 border border-neutral-200">{item.status}</TableCell>
                   <TableCell className="font-normal text-base leading-[150%] text-neutral-900 border border-neutral-200">{item.waktu}</TableCell>
-                  <TableCell className="font-normal text-base leading-[150%] text-neutral-900 border border-neutral-200 underline cursor-pointer hover:text-blue-600">Lihat Detail</TableCell>
+                  <TableCell
+                    className="font-normal text-base leading-[150%] text-neutral-900 border border-neutral-200 underline cursor-pointer hover:text-blue-600"
+                    onClick={() => window.location.href = `/permohonan/detail/${item.no}`}
+                  >
+                    Lihat Detail
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>

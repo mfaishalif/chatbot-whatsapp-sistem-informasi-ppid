@@ -28,30 +28,34 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           </div>
         } />
 
-        {/* Form routes grouped under /form/* */}
+        {/* Form routes (Standalone) */}
         <Route path="/form" element={<Form />}>
-          <Route path="permohonan-informasi" element={<FormPermohonan />} />
+          <Route path="permohonan" element={<FormPermohonan />} />
         </Route>
 
-        {/* Detail routes - same structure as form routes but under /detail/* */}
+        {/* Sidebar routes */}
         <Route element={<Sidebar />}>
-          <Route path="/detail" element={<Form />}>
-            <Route path="detail$template" element={<DetailPermohonan />} />
-            <Route path="detail$disetujui" element={<DetailPermohonan />} />
-            <Route path="detail$ditolak" element={<DetailPermohonan />} />
+          <Route path="/" element={<Beranda />} />
+          <Route path="/beranda" element={<Beranda />} />
+
+          {/* Permohonan Group */}
+          <Route path="/permohonan">
+            <Route path="antrian" element={<AntrianPermohonan />} />
+            <Route path="riwayat" element={<RiwayatPermohonan />} />
+            <Route path="buat" element={<FormPermohonan />} />
+            <Route element={<Form />}>
+              <Route path="detail/:id" element={<DetailPermohonan />} />
+            </Route>
           </Route>
-        </Route>
 
-        {/* Sidebar routes - all other routes use sidebar layout */}
-        <Route element={<Sidebar />}>
-          <Route path="/Beranda" element={<Beranda />} />
-          <Route path="/DetailInformasi/:informasiId" element={<DetailInformasi />} />
-          <Route path="/DaftarInformasi" element={<DaftarInformasi />} />
-          <Route path="/TambahkanInformasi" element={<TambahkanInformasi />} />
-          <Route path="/AntrianPermohonan" element={<AntrianPermohonan />} />
-          <Route path="/RiwayatPermohonan" element={<RiwayatPermohonan />} />
-          <Route path="/KelolaScraping" element={<KelolaScraping />} />
-          <Route path="/FormPermohonan" element={<FormPermohonan />} />
+          {/* Informasi Group */}
+          <Route path="/informasi">
+            <Route path="daftar" element={<DaftarInformasi />} />
+            <Route path="tambah" element={<TambahkanInformasi />} />
+            <Route path="detail/:informasiId" element={<DetailInformasi />} />
+          </Route>
+
+          <Route path="/kelola-scraping" element={<KelolaScraping />} />
         </Route>
       </Routes>
     </BrowserRouter>

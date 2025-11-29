@@ -7,8 +7,8 @@ export function getSidebarData(pathname: string) {
         url: "#",
         icon: "Clipboard",
         items: [
-          { title: "Antrian Permohonan", url: "/AntrianPermohonan", isActive: pathname === "/AntrianPermohonan" },
-          { title: "Riwayat Permohonan", url: "/RiwayatPermohonan", isActive: pathname === "/RiwayatPermohonan" },
+          { title: "Antrian Permohonan", url: "/permohonan/antrian", isActive: pathname === "/permohonan/antrian" },
+          { title: "Riwayat Permohonan", url: "/permohonan/riwayat", isActive: pathname === "/permohonan/riwayat" },
         ],
       },
       {
@@ -16,8 +16,8 @@ export function getSidebarData(pathname: string) {
         url: "#",
         icon: "Globe",
         items: [
-          { title: "Daftar Informasi", url: "/DaftarInformasi", isActive: pathname === "/DaftarInformasi" },
-          { title: "Tambahkan Informasi", url: "/TambahkanInformasi", isActive: pathname === "/TambahkanInformasi" },
+          { title: "Daftar Informasi", url: "/informasi/daftar", isActive: pathname === "/informasi/daftar" },
+          { title: "Tambahkan Informasi", url: "/informasi/tambah", isActive: pathname === "/informasi/tambah" },
         ],
       },
     ],

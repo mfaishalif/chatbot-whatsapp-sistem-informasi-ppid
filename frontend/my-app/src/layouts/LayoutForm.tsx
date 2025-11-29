@@ -1,6 +1,6 @@
 import { toast } from "sonner";
 import { ClipboardList, Eye, FileText, Info, Mail, ArrowLeft, Check, X } from "lucide-react"
-import { Outlet, useLocation, useNavigate, useSearchParams } from "react-router-dom"
+import { Outlet, useLocation, useNavigate, useSearchParams, useParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { useState, useEffect } from "react"
 import type { Permohonan } from "@/types/permohonan"
@@ -11,7 +11,7 @@ const Header = ({ meta, isDetailView, onBack }: { meta: FormMeta; isDetailView?:
   if (isDetailView) {
     return (
       <div className="mb-6">
-        <Button 
+        <Button
           onClick={onBack}
           variant="outline"
           className="w-fit flex items-center gap-2"
@@ -69,7 +69,7 @@ const formMetadata: Record<string, FormMeta> = {
 // New: InfoBox selector component (detached). Returns the responsive container (lg:col-span-1).
 const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formPath: string; isDetailView?: boolean; onUpdateStatus?: (status: "approved" | "rejected") => void; permohonan?: Permohonan }) => {
   const baseContainer = "border rounded-lg p-6";
-  
+
   // Detail view info panel with dynamic status-based content
   if (isDetailView) {
     const statusConfig: Record<string, { displayText: string; color: string; }> = {
@@ -77,22 +77,22 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
       "approved": { displayText: "Disetujui", color: "text-green-500" },
       "rejected": { displayText: "Ditolak", color: "text-red-500" },
     };
-    
+
     const currentStatus = statusConfig[permohonan?.status_permohonan || ""] || { displayText: "Unknown", color: "text-gray-500" };
     const isWaitingStatus = permohonan?.status_permohonan === "pending";
-    
+
     return (
       <div className="lg:col-span-1">
-        <div 
+        <div
           className={`${baseContainer} bg-blue-50 border-slate-200`}
         >
-          <h2 
+          <h2
             className="text-start font-bold text-xl text-blue-700 mb-6"
             style={{ fontFamily: "inter" }}
           >
             Tindaki Permohonan Informasi
           </h2>
-          
+
           <div className="space-y-4 text-sm">
             {/* Status List Item */}
             <div className="flex items-center gap-2">
@@ -101,7 +101,7 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
                 Status: <span className={`${currentStatus.color}`}>{currentStatus.displayText}</span>
               </span>
             </div>
-            
+
             {/* Duration List Item */}
             <div className="flex items-center gap-2">
               <Info className="w-4 h-4 flex-shrink-0" style={{ color: "#3B82F6" }} />
@@ -110,7 +110,7 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
               </span>
             </div>
           </div>
-          
+
           {/* Action Buttons - only shown for Menunggu Konfirmasi status */}
           {isWaitingStatus && (
             <div className="mt-6 space-y-3">
@@ -128,7 +128,7 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
                 <Check className="w-6 h-6" />
                 Setujui Permohonan
               </button>
-              
+
               {/* Tolak Button */}
               <button
                 className="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white rounded-md px-4 py-2"
@@ -149,7 +149,7 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
       </div>
     )
   }
-  
+
   // Special panel for the "formpermohonan" route
   if (formPath === "permohonan-informasi") {
     const steps = [
@@ -162,17 +162,16 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
 
     return (
       <div className="lg:col-span-1">
-        <div 
-        className={`${baseContainer} bg-blue-50 border-slate-200 gap-[25px]`}>
+        <div
+          className={`${baseContainer} bg-blue-50 border-slate-200 gap-[25px]`}>
           <h2 className="text-start font-geist font-semibold text-lg text-blue-700 mb-4">Informasi Penting</h2>
           <div className="text-start font-geist font-medium text-sm text-[#3B82F6]">
             <ul className="space-y-2">
               {steps.map(({ text, icon: Icon }, i) => (
                 <li
                   key={i}
-                  className={`flex items-start gap-2 ${
-                    i === steps.length - 1 ? "text-[#F50000]" : "text-[#3B82F6]"
-                  }`}
+                  className={`flex items-start gap-2 ${i === steps.length - 1 ? "text-[#F50000]" : "text-[#3B82F6]"
+                    }`}
                 >
                   <Icon className="w-4 h-4 flex-shrink-0 mt-[2px]" />
                   <span>{text}</span>
@@ -217,7 +216,8 @@ export default function LayoutForm() {
   const location = useLocation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams();
-  const permohonanId = searchParams.get("id");
+  const { id: paramId } = useParams();
+  const permohonanId = searchParams.get("id") || paramId;
   const [permohonan, setPermohonan] = useState<Permohonan | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -297,7 +297,7 @@ export default function LayoutForm() {
   if (error) {
     return <div>Error: {error}</div>;
   }
-  
+
   return (
     <div className="min-h-screen bg-white p-6">
       <div className="w-full max-w-[1072px] mx-auto">

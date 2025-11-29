@@ -55,7 +55,7 @@ const INTERVALS = [
 type ScrapingTarget = {
   id: number;
   url: string;
-  type: "statis" | "dinamis";
+  type: "statis" | "dinamis" | "khusus";
 };
 
 
@@ -208,7 +208,7 @@ export default function KelolaScraping() {
     setCurrentTarget(null);
   };
 
-  const handleSaveTarget = async (url: string, type: "statis" | "dinamis") => {
+  const handleSaveTarget = async (url: string, type: "statis" | "dinamis" | "khusus") => {
     const method = currentTarget ? "PUT" : "POST";
     const endpoint = currentTarget
       ? `${API_BASE_URL}/scraping/targets/${currentTarget.id}`
@@ -339,7 +339,7 @@ export default function KelolaScraping() {
                 <TableRow key={target.id}>
                   <TableCell className="w-[60%] text-left">{target.url}</TableCell>
                   <TableCell className="w-[20%] text-center">
-                    <Badge variant={target.type === "statis" ? "default" : "secondary"}>
+                    <Badge variant={target.type === "statis" ? "default" : target.type === "khusus" ? "outline" : "secondary"}>
                       {target.type}
                     </Badge>
                   </TableCell>
@@ -415,11 +415,11 @@ function URLForm({
   onCancel,
 }: {
   currentTarget: ScrapingTarget | null;
-  onSave: (url: string, type: "statis" | "dinamis") => void;
+  onSave: (url: string, type: "statis" | "dinamis" | "khusus") => void;
   onCancel: () => void;
 }) {
   const [url, setUrl] = useState("");
-  const [type, setType] = useState<"statis" | "dinamis">("statis");
+  const [type, setType] = useState<"statis" | "dinamis" | "khusus">("statis");
 
   useEffect(() => {
     if (currentTarget) {
@@ -454,13 +454,14 @@ function URLForm({
           <Label htmlFor="type" className="text-right">
             Jenis Halaman
           </Label>
-          <Select value={type} onValueChange={(value) => setType(value as "statis" | "dinamis")}>
+          <Select value={type} onValueChange={(value) => setType(value as "statis" | "dinamis" | "khusus")}>
             <SelectTrigger className="col-span-3">
               <SelectValue placeholder="Pilih jenis halaman..." />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="statis">Statis</SelectItem>
               <SelectItem value="dinamis">Dinamis</SelectItem>
+              <SelectItem value="khusus">Khusus (Specialized)</SelectItem>
             </SelectContent>
           </Select>
         </div>

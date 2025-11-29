@@ -1,17 +1,20 @@
-import os
-from ollama import Client
+from app.rag.rag_pipeline import RAGPipeline
+from app.db.database import get_db
+from sqlmodel import Session
 
 class ChatbotService:
-    def __init__(self):
-        self.client = Client(host=os.getenv("OLLAMA_HOST", "http://localhost:11434"))
-
     def process_message(self, message: str) -> str:
-        # Placeholder for LangGraph logic
-        # For now, let's just echo the message with a prefix
-        response = self.client.chat(
-            model='llama3.2', 
-            messages=[{'role': 'user', 'content': message}]
-        )
-        return response['message']['content']
+        # Create a new session for each request
+        # In a real app, we should handle session lifecycle better (e.g. dependency injection)
+        # For now, we'll create a generator and get the session
+        session_gen = get_db()
+        session = next(session_gen)
+        
+        try:
+            pipeline = RAGPipeline(session)
+            result = pipeline.run(message)
+            return result["answer"]
+        finally:
+            session.close()
 
 cbot_service = ChatbotService()

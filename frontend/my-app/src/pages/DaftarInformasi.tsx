@@ -121,7 +121,7 @@ export default function KelolaInformasi() {
           message="Belum ada informasi"
           description={
             <span>
-              Belum ada informasi. <a href="/TambahkanInformasi" className="text-blue-500 underline hover:text-blue-800">Tambahkan informasi baru</a>
+              Belum ada informasi. <a href="/informasi/tambah" className="text-blue-500 underline hover:text-blue-800">Tambahkan informasi baru</a>
             </span>
           }
         />
@@ -210,7 +210,7 @@ export default function KelolaInformasi() {
                 </TableCell>
                 <TableCell className="text-right">
                   <a
-                    href={`/DetailInformasi?id=${row.id}`}
+                    href={`/informasi/detail/${row.id}`}
                     className="inline-flex items-center gap-1 font-bold hover:underline"
                   >
                     <Pencil className="h-4 w-4" />

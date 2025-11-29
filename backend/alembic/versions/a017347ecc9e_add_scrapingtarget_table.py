@@ -29,8 +29,8 @@ def upgrade() -> None:
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_scrapingtarget_url'), 'scrapingtarget', ['url'], unique=True)
-    op.drop_index(op.f('ix_apscheduler_jobs_next_run_time'), table_name='apscheduler_jobs')
-    op.drop_table('apscheduler_jobs')
+    # op.drop_index(op.f('ix_apscheduler_jobs_next_run_time'), table_name='apscheduler_jobs')
+    # op.drop_table('apscheduler_jobs')
     # ### end Alembic commands ###
 
 

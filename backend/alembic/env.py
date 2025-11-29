@@ -26,6 +26,7 @@ from app.models.knowledge_base import KnowledgeBase # noqa
 from app.models.user import User # noqa
 from app.models.permohonan import PermohonanInformasi, BerkasDokumen # noqa
 from app.models.scraping import ScrapingTarget # noqa
+from app.models.content_items import ContentItem, TextContent, ImageContent, DocumentContent, ScrapingLog # noqa
 
 target_metadata = SQLModel.metadata
 

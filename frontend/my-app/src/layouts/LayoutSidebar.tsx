@@ -15,18 +15,12 @@ interface BreadcrumbPath {
 // Breadcrumb configuration mapping
 const breadcrumbConfig: Record<string, BreadcrumbPath> = {
   "/": { parent: undefined, current: "Beranda", isStandalone: true },
-  "/Beranda": { parent: undefined, current: "Beranda", isStandalone: true },
-  "/KelolaScraping": { parent: undefined, current: "Kelola Scraping", isStandalone: true },
-  "/DetailInformasi": {
-    parent: "Kelola KnowledgeBase",
-    current: "Detail Informasi",
-    parentUrl: "/DaftarInformasi",
-    isStandalone: false,
-  },
-  "/FormPermohonan": {
+  "/beranda": { parent: undefined, current: "Beranda", isStandalone: true },
+  "/kelola-scraping": { parent: undefined, current: "Kelola Scraping", isStandalone: true },
+  "/permohonan/buat": {
     parent: "Kelola Permohonan Informasi",
     current: "Buat Permohonan Informasi",
-    parentUrl: "/AntrianPermohonan",
+    parentUrl: "/permohonan/antrian",
     isStandalone: false,
   },
 }
@@ -38,11 +32,20 @@ function getBreadcrumb(pathname: string): BreadcrumbPath {
   }
 
   // Check for detail routes
-  if (pathname.startsWith("/detail/")) {
+  if (pathname.startsWith("/permohonan/detail/")) {
     return {
       parent: "Kelola Permohonan Informasi",
       current: "Detail Permohonan",
-      parentUrl: "/RiwayatPermohonan",
+      parentUrl: "/permohonan/riwayat",
+      isStandalone: false,
+    }
+  }
+
+  if (pathname.startsWith("/informasi/detail/")) {
+    return {
+      parent: "Kelola KnowledgeBase",
+      current: "Detail Informasi",
+      parentUrl: "/informasi/daftar",
       isStandalone: false,
     }
   }

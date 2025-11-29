@@ -156,7 +156,7 @@ export default function AntrianPermohonan() {
           <TableBody>
             {sortedData.map((row) => (
               <TableRow key={row.id}>
-                <TableCell 
+                <TableCell
                   className="px-2 py-2 font-semibold"
                 >
                   {row.no}
@@ -167,12 +167,12 @@ export default function AntrianPermohonan() {
                 >
                   {row.notiket}
                 </TableCell>
-                <TableCell 
+                <TableCell
                   className="text-start px-2 py-2 font-normal"
                 >
                   {row.pemohon}
                 </TableCell>
-                <TableCell 
+                <TableCell
                   className="text-end px-2 py-2 font-normal"
                 >
                   <div className="flex items-center justify-end gap-2">
@@ -180,12 +180,12 @@ export default function AntrianPermohonan() {
                     <span>{row.durasi}</span>
                   </div>
                 </TableCell>
-                <TableCell 
+                <TableCell
                   className="text-start px-6 py-2 font-normal"
                 >
                   <button
                     onClick={() => {
-                      navigate(`/detail/detail$template?id=${row.id}`)
+                      navigate(`/permohonan/detail/${row.id}`)
                     }}
                     className="flex items-center justify-start gap-2 hover:opacity-70 transition-opacity"
                     aria-label={`View detail ${row.id}`}

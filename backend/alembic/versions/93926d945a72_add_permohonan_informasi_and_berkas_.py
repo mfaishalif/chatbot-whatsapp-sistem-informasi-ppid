@@ -51,8 +51,8 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['id_permohonan'], ['permohonaninformasi.id_permohonan'], ),
     sa.PrimaryKeyConstraint('id_berkas')
     )
-    op.drop_index(op.f('ix_apscheduler_jobs_next_run_time'), table_name='apscheduler_jobs')
-    op.drop_table('apscheduler_jobs')
+    # op.drop_index(op.f('ix_apscheduler_jobs_next_run_time'), table_name='apscheduler_jobs')
+    # op.drop_table('apscheduler_jobs')
     # ### end Alembic commands ###
 
 

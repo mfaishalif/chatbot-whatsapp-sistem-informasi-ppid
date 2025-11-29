@@ -51,7 +51,7 @@ export default function LoginPage() {
 
       if (response.ok) {
         console.log("Login successful");
-        navigate("/DaftarInformasi");
+        navigate("/informasi/daftar");
       } else {
         const errorData = await response.json();
         setGeneralError(errorData.detail || "An unknown error occurred");
@@ -91,12 +91,12 @@ export default function LoginPage() {
   return (
     <div className="min-w-[800px] min-h-[449px] flex flex-row rounded-lg bg-white shadow-md">
       <div className="min-w-[399px] min-h-[440px] p-6 gap-[53px] flex flex-col">
-        <h1 
-          className="text-neutral-900 font-semibold text-start" 
-          style={{lineHeight: "150%", letterSpacing: "0.5%", fontSize: "16px"}}
+        <h1
+          className="text-neutral-900 font-semibold text-start"
+          style={{ lineHeight: "150%", letterSpacing: "0.5%", fontSize: "16px" }}
         >
-          Welcome Back 
-          <span 
+          Welcome Back
+          <span
             className="text-neutral-500 font-medium size-3.5"
           >
             <br />Login to Your Admin Account
@@ -173,8 +173,8 @@ export default function LoginPage() {
               )}
             />
 
-            <Button 
-              type="submit" 
+            <Button
+              type="submit"
               className="w-full bg-neutral-900 text-white hover:bg-neutral-800 font-medium"
             >
               Login
@@ -182,9 +182,9 @@ export default function LoginPage() {
           </form>
         </Form>
       </div>
-      
+
       <Separator orientation="vertical" className="h-[449px] w-[2px] bg-neutral-200" />
-      
+
       <div className="min-w-[399px] min-h-[440px] flex flex-col justify-center items-center">
         <img src={logoPPID} alt="Logo PPID" className="mb-4" style={{ height: "100%", width: "100%", objectFit: "cover", objectPosition: "center" }} />
       </div>

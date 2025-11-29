@@ -213,7 +213,7 @@ export default function RiwayatPermohonan() {
                 >
                   <button
                     onClick={() => {
-                      navigate(`/detail/detail$${row.status.toLowerCase()}?id=${row.id}`)
+                      navigate(`/permohonan/detail/${row.id}`)
                     }}
                     className="flex items-center justify-start gap-2 hover:opacity-70 transition-opacity"
                     aria-label={`View riwayat ${row.id}`}

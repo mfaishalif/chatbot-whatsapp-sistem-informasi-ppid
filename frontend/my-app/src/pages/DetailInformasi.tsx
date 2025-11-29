@@ -35,14 +35,14 @@ import {
 const API_BASE_URL = "http://localhost:8000/api";
 
 const categories = [
-    { value: 'berkala', label: 'Berkala' },
-    { value: 'setiap-saat', label: 'Setiap Saat' },
-    { value: 'berita-serta-merta', label: 'Berita Serta Merta' },
-    { value: 'covid-19', label: 'Covid-19' },
-    { value: 'profil', label: 'Profil' },
-    { value: 'regulasi', label: 'Regulasi' },
-    { value: 'layanan', label: 'Layanan' },
-    { value: 'daftar-informasi-publik', label: 'Daftar Informasi Publik' },
+  { value: 'berkala', label: 'Berkala' },
+  { value: 'setiap-saat', label: 'Setiap Saat' },
+  { value: 'berita-serta-merta', label: 'Berita Serta Merta' },
+  { value: 'covid-19', label: 'Covid-19' },
+  { value: 'profil', label: 'Profil' },
+  { value: 'regulasi', label: 'Regulasi' },
+  { value: 'layanan', label: 'Layanan' },
+  { value: 'daftar-informasi-publik', label: 'Daftar Informasi Publik' },
 ];
 
 const initialFormData = {
@@ -78,43 +78,43 @@ export default function DetailInformasi() {
     console.log(`[Effect] Triggered. ID: ${informasiId}`);
 
     if (!informasiId) {
-        console.log("[Effect] No informasiId, redirecting");
-        toast.error("ID Informasi tidak valid.");
-        setIsLoading(false);
-        navigate('/DaftarInformasi');
-        return;
+      console.log("[Effect] No informasiId, redirecting");
+      toast.error("ID Informasi tidak valid.");
+      setIsLoading(false);
+      navigate('/informasi/daftar');
+      return;
     }
 
     setIsLoading(true);
     console.log(`[Fetch] Starting fetch for ID: ${informasiId}`);
     fetch(`${API_BASE_URL}/informasi/${informasiId}`)
-        .then(response => {
-            console.log("[Fetch] Got response:", response.status, response.statusText);
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log("[Fetch] Parsed data:", data);
-            setFormData({
-                namaInformasi: data.title || '',
-                kategori: data.category || '',
-                konten: data.content || '',
-                penulis: data.author || '',
-                tanggalTerbit: data.published_date ? new Date(data.published_date).toISOString().split('T')[0] : '',
-                sumber: data.source_url || '',
-                tags: data.tags ? data.tags.join(', ') : '',
-            });
-            setIsLoading(false);
-            console.log("[Fetch] Data loaded successfully");
-        })
-        .catch(error => {
-            console.error("[Fetch] Caught an error:", error);
-            toast.error(`Gagal memuat data: ${error.message}`);
-            setIsLoading(false);
-            navigate('/DaftarInformasi');
+      .then(response => {
+        console.log("[Fetch] Got response:", response.status, response.statusText);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        console.log("[Fetch] Parsed data:", data);
+        setFormData({
+          namaInformasi: data.title || '',
+          kategori: data.category || '',
+          konten: data.content || '',
+          penulis: data.author || '',
+          tanggalTerbit: data.published_date ? new Date(data.published_date).toISOString().split('T')[0] : '',
+          sumber: data.source_url || '',
+          tags: data.tags ? data.tags.join(', ') : '',
         });
+        setIsLoading(false);
+        console.log("[Fetch] Data loaded successfully");
+      })
+      .catch(error => {
+        console.error("[Fetch] Caught an error:", error);
+        toast.error(`Gagal memuat data: ${error.message}`);
+        setIsLoading(false);
+        navigate('/informasi/daftar');
+      });
 
   }, [informasiId, navigate]);
 

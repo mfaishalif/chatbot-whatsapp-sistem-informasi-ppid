@@ -38,7 +38,7 @@ export function AppSidebar() {
       <div className="w-59.5 h-20 min-h-9 px-3 py-2 bg-neutral-50 rounded-md inline-flex justify-start items-center gap-3">
         <div data-size="Large" data-type="Avatar" className="w-10 h-10 relative">
           <div data-picture="On" data-roundness-type="Round" data-size="Regular" className="w-8 h-8 left-[4px] top-[4px] absolute overflow-hidden">
-          <img className="w-8 h-8 left-0 top-0 absolute rounded-full" src={LogoBojonegoro} />
+            <img className="w-8 h-8 left-0 top-0 absolute rounded-full" src={LogoBojonegoro} />
           </div>
         </div>
         <div className="flex-1 inline-flex flex-col items-start justify-center">
@@ -52,7 +52,7 @@ export function AppSidebar() {
       </div>
 
       {/* Sidebar Contents */}
-      <SidebarContent className= "max-h-fit overflow-y-auto">
+      <SidebarContent className="max-h-fit overflow-y-auto">
         <SidebarGroup>
           <SidebarGroupLabel className="self-stretch px-2 py-1.5 rounded-sm inline-flex justify-start items-center gap-2 text-black text-lg font-semibold font-sans">
             Dashboard
@@ -111,8 +111,8 @@ export function AppSidebar() {
 
               {/* Kelola Scraping (non-collapsible) */}
               <SidebarMenuItem>
-                <SidebarMenuButton asChild className={pathname === "/KelolaScraping" ? "bg-neutral-200 font-normal" : "font-normal"}>
-                  <a href="/KelolaScraping">
+                <SidebarMenuButton asChild className={pathname === "/kelola-scraping" ? "bg-neutral-200 font-normal" : "font-normal"}>
+                  <a href="/kelola-scraping">
                     <Code2 />
                     <span>Kelola Scraping</span>
                   </a>
@@ -122,7 +122,7 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      
+
       {/* New styled logout button with adjusted spacing */}
       <button
         onClick={() => navigate("/login")}
