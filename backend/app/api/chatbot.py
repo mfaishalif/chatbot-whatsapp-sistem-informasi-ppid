@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form
 from pydantic import BaseModel
 from typing import Dict, Any, Optional
 from langchain_core.messages import HumanMessage
@@ -100,3 +100,46 @@ async def get_session(user_id: str):
         "registration_active": session.get("registration_data") is not None,
         "last_activity": session.get("last_activity")
     }
+
+@router.post("/upload")
+async def upload_file(
+    user_id: str = Form(...),
+    file_type: str = Form(...),
+    file: UploadFile = File(...)
+):
+    """
+    Upload a file for registration.
+    Alternative to base64 upload via chat.
+    
+    Args:
+        user_id: User identifier
+        file_type: 'ktp' or 'tor'
+        file: The file to upload
+    """
+    from app.chatbot.utils.file_handler import save_uploaded_file
+    
+    try:
+        # Read file content
+        file_content = await file.read()
+        
+        # Save file
+        success, result = save_uploaded_file(
+            file_content, 
+            user_id, 
+            file_type, 
+            file.filename
+        )
+        
+        if not success:
+            raise HTTPException(status_code=400, detail=result)
+        
+        return {
+            "message": "File uploaded successfully",
+            "file_path": result,
+            "file_type": file_type
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")

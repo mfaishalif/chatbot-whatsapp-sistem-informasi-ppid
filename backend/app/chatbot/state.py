@@ -11,7 +11,9 @@ class RegistrationData(TypedDict):
     tujuan_penggunaan: Optional[str]
     cara_memperoleh: Optional[str]
     cara_mendapat: Optional[str]
-    step: int  # Current question index (0 to 8)
+    ktp_file: Optional[str]  # File path after upload
+    tor_file: Optional[str]  # File path after upload (optional)
+    step: int  # Current question index (0 to 10)
 
 class ChatState(TypedDict):
     # Messages history
