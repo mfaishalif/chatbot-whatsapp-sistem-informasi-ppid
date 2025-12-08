@@ -1,65 +1,68 @@
-import { useState, useEffect, useMemo } from "react";
+/**
+ * File: frontend/my-app/src/pages/RiwayatPermohonan.tsx
+ * Deskripsi: Halaman untuk menampilkan riwayat permohonan informasi yang telah selesai (disetujui atau ditolak).
+ */
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { ArrowDown, ArrowUp, ArrowUpDown, Check, Clock, Eye, X } from "lucide-react";
+import { DataTable } from "@/components/ui/data-table";
+import type { ColumnDef, PaginationState } from "@tanstack/react-table";
+import { ArrowUpDown, Check, Clock, Eye, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/ui/EmptyState";
-
-type SortState = "asc" | "desc" | "none";
+import ErrorState from "@/components/ui/ErrorState";
 
 type Permohonan = {
   id: number;
   no: number;
   notiket: string;
   pemohon: string;
-  status: string;
+  status_permohonan: string;
   durasi: string;
+};
+
+type PaginatedResponse = {
+  items: Permohonan[];
+  total: number;
 };
 
 export default function RiwayatPermohonan() {
   const navigate = useNavigate();
-  const [sortConfig, setSortConfig] = useState<{
-    key: string;
-    direction: SortState;
-  }>({ key: "", direction: "none" });
-
   const [data, setData] = useState<Permohonan[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // State paginasi
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 10,
+  });
+  const [pageCount, setPageCount] = useState(0);
+
+  const [refreshKey, setRefreshKey] = useState(0);
+
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true);
+      setError(null); // Reset error saat mencoba ulang
       try {
-        const [approvedResponse, rejectedResponse] = await Promise.all([
-          fetch("http://localhost:8000/api/permohonan?status=approved"),
-          fetch("http://localhost:8000/api/permohonan?status=rejected"),
-        ]);
+        const skip = pagination.pageIndex * pagination.pageSize;
+        const limit = pagination.pageSize;
+        const response = await fetch(
+          `/api/permohonan?status=approved,rejected&skip=${skip}&limit=${limit}`
+        );
 
-        if (!approvedResponse.ok || !rejectedResponse.ok) {
-          throw new Error("Failed to fetch data");
+        if (!response.ok) {
+          throw new Error("Gagal mengambil data");
         }
 
-        const approvedData = await approvedResponse.json();
-        const rejectedData = await rejectedResponse.json();
-
-        const combinedData = [...approvedData, ...rejectedData].map((item, index) => ({
-          ...item,
-          no: index + 1,
-          status: item.status_permohonan === 'approved' ? 'Disetujui' : 'Ditolak',
-        }));
-
-        setData(combinedData);
+        const result: PaginatedResponse = await response.json();
+        setData(result.items);
+        setPageCount(Math.ceil(result.total / pagination.pageSize));
       } catch (err) {
         if (err instanceof Error) {
           setError(err.message);
         } else {
-          setError("An unknown error occurred");
+          setError("Terjadi kesalahan yang tidak diketahui");
         }
       } finally {
         setLoading(false);
@@ -67,166 +70,163 @@ export default function RiwayatPermohonan() {
     };
 
     fetchData();
-  }, []);
+  }, [pagination, refreshKey]);
 
-  const sortedData = useMemo(() => {
-    const sortableItems = [...data];
-    if (sortConfig.direction !== "none") {
-      sortableItems.sort((a, b) => {
-        if (a[sortConfig.key as keyof Permohonan] < b[sortConfig.key as keyof Permohonan]) {
-          return sortConfig.direction === "asc" ? -1 : 1;
-        }
-        if (a[sortConfig.key as keyof Permohonan] > b[sortConfig.key as keyof Permohonan]) {
-          return sortConfig.direction === "asc" ? 1 : -1;
-        }
-        return 0;
-      });
-    }
-    return sortableItems;
-  }, [data, sortConfig]);
+  const columns: ColumnDef<Permohonan>[] = [
+    {
+      accessorKey: "no",
+      header: "No",
+      size: 50,
+      cell: ({ row }) => {
+        return <div className="text-center">{row.original.no}</div>;
+      },
+    },
+    {
+      accessorKey: "notiket",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            className="p-0 hover:bg-transparent"
+          >
+            Nomor Tiket
+            <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        );
+      },
+      cell: ({ row }) => <div className="text-start">{row.getValue("notiket")}</div>,
+    },
+    {
+      accessorKey: "pemohon",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            className="p-0 hover:bg-transparent"
+          >
+            Nama Pemohon
+            <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        );
+      },
+      cell: ({ row }) => <div className="text-start">{row.getValue("pemohon")}</div>,
+    },
+    {
+      accessorKey: "status_permohonan",
+      header: ({ column }) => {
+        return (
+          <div className="flex justify-end">
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+              className="p-0 hover:bg-transparent"
+            >
+              Status
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+        );
+      },
+      cell: ({ row }) => {
+        const status = row.getValue("status_permohonan") as string;
+        return (
+          <div className="flex justify-end">
+            {status === "approved" ? (
+              <div className="flex items-center gap-2 text-green-500">
+                <Check className="h-4 w-4" />
+                <span>Disetujui</span>
+              </div>
+            ) : status === "rejected" ? (
+              <div className="flex items-center gap-2 text-red-500">
+                <X className="h-4 w-4" />
+                <span>Ditolak</span>
+              </div>
+            ) : (
+              <span>{status}</span>
+            )}
+          </div>
+        );
+      },
+    },
+    {
+      accessorKey: "durasi",
+      header: ({ column }) => {
+        return (
+          <div className="flex justify-end">
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+              className="p-0 hover:bg-transparent"
+            >
+              Lama Menunggu
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+        );
+      },
+      cell: ({ row }) => {
+        return (
+          <div className="flex items-center justify-end gap-2">
+            <Clock className="h-4 w-4 text-neutral-900" />
+            <span>{row.getValue("durasi")}</span>
+          </div>
+        );
+      },
+    },
+    {
+      id: "actions",
+      header: "",
+      size: 100,
+      cell: ({ row }) => {
+        return (
+          <button
+            onClick={() => {
+              navigate(`/permohonan/detail/${row.original.id}`);
+            }}
+            className="flex items-center justify-start gap-2 hover:opacity-70 transition-opacity  text-blue-600"
+            aria-label={`Lihat riwayat ${row.original.id}`}
+          >
+            <Eye className="h-4 w-4" />
+            <span>Lihat</span>
+          </button>
+        );
+      },
+    },
+  ];
 
-  const cycleSort = (key: string) => {
-    if (sortConfig.key !== key) {
-      setSortConfig({ key, direction: "asc" });
-    } else {
-      if (sortConfig.direction === "asc")
-        setSortConfig({ key, direction: "desc" });
-      else if (sortConfig.direction === "desc")
-        setSortConfig({ key, direction: "none" });
-      else setSortConfig({ key, direction: "asc" });
-    }
-  };
-
-  const renderSortIcon = (key: string) => {
-    const direction = sortConfig.key === key ? sortConfig.direction : "none";
-    if (direction === "asc") return <ArrowUp className="h-4 w-4" />;
-    if (direction === "desc") return <ArrowDown className="h-4 w-4" />;
-    return <ArrowUpDown className="h-4 w-4 opacity-50" />;
-  };
-
-  if (loading) {
-    return <div>Loading...</div>;
+  if (loading && data.length === 0) {
+    return <div>Memuat...</div>;
   }
 
   if (error) {
-    return <div>Error: {error}</div>;
+    return (
+      <ErrorState
+        message={error}
+        onRetry={() => setRefreshKey(prev => prev + 1)}
+      />
+    );
   }
 
   return (
-    <>
-      {sortedData.length === 0 ? (
-        <EmptyState message="Tidak ada riwayat permohonan" description="Belum ada permohonan yang disetujui atau ditolak." />
-      ) : (
-        <Table className="w-full table-fixed">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="text-center px-2 py-2 text-neutral-900 text-sm font-semibold">
-                No
-              </TableHead>
-
-              <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold">
-                <div className="flex items-start gap-2">
-                  <span>Nomor Tiket</span>
-                  <button onClick={() => cycleSort("notiket")} aria-label="Sort nomor">
-                    {renderSortIcon("notiket")}
-                  </button>
-                </div>
-              </TableHead>
-
-              <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold">
-                <div className="flex items-center gap-2">
-                  <span>Nama Pemohon</span>
-                  <button onClick={() => cycleSort("pemohon")} aria-label="Sort pemohon">
-                    {renderSortIcon("pemohon")}
-                  </button>
-                </div>
-              </TableHead>
-
-              <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold text-end">
-                <div className="flex items-center justify-end gap-2">
-                  <span>Status</span>
-                  <button onClick={() => cycleSort("status")} aria-label="Sort status">
-                    {renderSortIcon("status")}
-                  </button>
-                </div>
-              </TableHead>
-
-              <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold text-end">
-                <div className="flex items-center justify-end gap-2">
-                  <span>Lama Menunggu</span>
-                  <button onClick={() => cycleSort("durasi")} aria-label="Sort lama">
-                    {renderSortIcon("durasi")}
-                  </button>
-                </div>
-              </TableHead>
-
-              <TableHead className="w-6 px-2 py-2"></TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {sortedData.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell
-                  className="px-2 py-2 font-semibold"
-                >
-                  {row.no}
-                </TableCell>
-                <TableCell
-                  className="text-start px-2 py-2 font-normal"
-                  style={{ fontSize: 14, lineHeight: 1.5, letterSpacing: "0.5%" }}
-                >
-                  {row.notiket}
-                </TableCell>
-                <TableCell
-                  className="text-start px-2 py-2 font-normal"
-                >
-                  {row.pemohon}
-                </TableCell>
-                <TableCell
-                  className="text-end px-2 py-2 font-normal"
-                >
-                  {row.status === "Disetujui" ? (
-                    <div className="flex items-center justify-end gap-2 text-green-500">
-                      <Check className="h-4 w-4" />
-                      <span>Disetujui</span>
-                    </div>
-                  ) : row.status === "Ditolak" ? (
-                    <div className="flex items-center justify-end gap-2 text-red-500">
-                      <X className="h-4 w-4" />
-                      <span>Ditolak</span>
-                    </div>
-                  ) : (
-                    row.status
-                  )}
-                </TableCell>
-                <TableCell
-                  className="text-end px-2 py-2 font-normal"
-                >
-                  <div className="flex items-center justify-end gap-2">
-                    <Clock className="h-4 w-4 text-neutral-900" />
-                    <span>{row.durasi}</span>
-                  </div>
-                </TableCell>
-                <TableCell
-                  className="text-start px-6 py-2 font-normal"
-                >
-                  <button
-                    onClick={() => {
-                      navigate(`/permohonan/detail/${row.id}`)
-                    }}
-                    className="flex items-center justify-start gap-2 hover:opacity-70 transition-opacity"
-                    aria-label={`View riwayat ${row.id}`}
-                  >
-                    <Eye className="h-4 w-4 text-neutral-900" />
-                    <span>View</span>
-                  </button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      )}
-    </>
+    <div className="w-full">
+      <DataTable
+        columns={columns}
+        data={data}
+        manualPagination={true}
+        pageCount={pageCount}
+        pagination={pagination}
+        onPaginationChange={setPagination}
+        hideSearch={true}
+        emptyState={
+          <EmptyState
+            message="Belum ada riwayat permohonan"
+            description="Belum ada permohonan yang disetujui atau ditolak."
+          />
+        }
+        hideSelectionCount={true}
+      />
+    </div>
   );
 }

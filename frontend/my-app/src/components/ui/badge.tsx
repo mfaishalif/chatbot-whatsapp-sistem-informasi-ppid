@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/badge.tsx
+ * Deskripsi: Komponen Badge untuk menampilkan label atau status.
+ */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
@@ -25,7 +29,7 @@ const badgeVariants = cva(
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
+  VariantProps<typeof badgeVariants> { }
 
 function Badge({ className, variant, ...props }: BadgeProps) {
   return (
@@ -33,4 +37,4 @@ function Badge({ className, variant, ...props }: BadgeProps) {
   )
 }
 
-export { Badge }
+export { Badge, badgeVariants }

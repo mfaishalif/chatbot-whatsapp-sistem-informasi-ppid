@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/accordion.tsx
+ * Deskripsi: Komponen Accordion yang dapat dilipat/diekspansi.
+ */
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
 import { ChevronDownIcon } from "lucide-react"

@@ -1,8 +1,13 @@
+"""
+File: backend/app/models/permohonan.py
+Deskripsi: Model database untuk permohonan informasi dan berkas dokumen.
+"""
 from typing import List, Optional
 from sqlmodel import SQLModel, Field, Relationship
 from datetime import datetime
 
 class PermohonanInformasi(SQLModel, table=True):
+    """Tabel untuk menyimpan data permohonan informasi publik."""
     id_permohonan: Optional[int] = Field(default=None, primary_key=True)
     nama_lengkap: str
     nik: str
@@ -21,6 +26,7 @@ class PermohonanInformasi(SQLModel, table=True):
     berkas: List["BerkasDokumen"] = Relationship(back_populates="permohonan")
 
 class BerkasDokumen(SQLModel, table=True):
+    """Tabel untuk menyimpan metadata file yang diunggah (KTP, ToR, dll)."""
     id_berkas: Optional[int] = Field(default=None, primary_key=True)
     id_permohonan: int = Field(foreign_key="permohonaninformasi.id_permohonan")
     jenis_berkas: str

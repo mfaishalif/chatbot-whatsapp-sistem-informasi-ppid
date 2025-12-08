@@ -1,3 +1,8 @@
+/**
+ * File: frontend/my-app/src/pages/AntrianPermohonan-old.tsx
+ * Deskripsi: Halaman antrian permohonan versi lama (deprecated).
+ * Catatan: File ini mungkin tidak lagi digunakan dan digantikan oleh AntrianPermohonan.tsx.
+ */
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -21,7 +26,7 @@ export default function AntrianPermohonan() {
   }>({ key: "", direction: "none" });
 
   // Data (sekarang masih template)
-  // TODO: Replace dengan API call dari database yang sama:
+  // TODO: Ganti dengan panggilan API dari database yang sama:
   // const { data } = await apiClient.get('/api/permintaan');
   // Filter data dengan status "menunggu"
   // const filteredData = data.filter(item => item.status === "menunggu");
@@ -82,7 +87,7 @@ export default function AntrianPermohonan() {
           <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold">
             <div className="flex items-start gap-2">
               <span>Nomor Tiket</span>
-              <button onClick={() => cycleSort("notiket")} aria-label="Sort nomor">
+              <button onClick={() => cycleSort("notiket")} aria-label="Urutkan nomor">
                 {renderSortIcon("notiket")}
               </button>
             </div>
@@ -91,7 +96,7 @@ export default function AntrianPermohonan() {
           <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold">
             <div className="flex items-center gap-2">
               <span>Nama Pemohon</span>
-              <button onClick={() => cycleSort("pemohon")} aria-label="Sort pemohon">
+              <button onClick={() => cycleSort("pemohon")} aria-label="Urutkan pemohon">
                 {renderSortIcon("pemohon")}
               </button>
             </div>
@@ -100,7 +105,7 @@ export default function AntrianPermohonan() {
           <TableHead className="px-2 py-2 text-neutral-900 text-sm font-semibold text-end">
             <div className="flex items-center justify-end gap-2">
               <span>Lama Menunggu</span>
-              <button onClick={() => cycleSort("durasi")} aria-label="Sort lama">
+              <button onClick={() => cycleSort("durasi")} aria-label="Urutkan lama">
                 {renderSortIcon("durasi")}
               </button>
             </div>
@@ -113,7 +118,7 @@ export default function AntrianPermohonan() {
       <TableBody>
         {data.map((row) => (
           <TableRow key={row.id}>
-            <TableCell 
+            <TableCell
               className="px-2 py-2 font-semibold"
             >
               {row.no}
@@ -124,12 +129,12 @@ export default function AntrianPermohonan() {
             >
               {row.notiket}
             </TableCell>
-            <TableCell 
+            <TableCell
               className="text-start px-2 py-2 font-normal"
             >
               {row.pemohon}
             </TableCell>
-            <TableCell 
+            <TableCell
               className="text-end px-2 py-2 font-normal"
             >
               <div className="flex items-center justify-end gap-2">
@@ -137,20 +142,20 @@ export default function AntrianPermohonan() {
                 <span>{row.durasi}</span>
               </div>
             </TableCell>
-            <TableCell 
+            <TableCell
               className="text-start px-6 py-2 font-normal"
             >
               <button
                 onClick={() => {
-                  // TODO: Backend implementation - navigate to detail page with specific permohonan ID
-                  // Replace hardcoded route with dynamic route based on row.id
-                  // Example: navigate(`/detail/detail$template?id=${row.id}`)
-                  // The DetailPermohonan page should fetch permohonan data using row.id
-                  // and display status from permohonan.status attribute
+                  // TODO: Implementasi backend - navigasi ke halaman detail dengan ID permohonan spesifik
+                  // Ganti rute hardcoded dengan rute dinamis berdasarkan row.id
+                  // Contoh: navigate(`/detail/detail$template?id=${row.id}`)
+                  // Halaman DetailPermohonan harus mengambil data permohonan menggunakan row.id
+                  // dan menampilkan status dari atribut permohonan.status
                   navigate("/detail/detail$template")
                 }}
                 className="flex items-center justify-start gap-2 hover:opacity-70 transition-opacity"
-                aria-label={`View detail ${row.id}`}
+                aria-label={`Lihat detail ${row.id}`}
               >
                 <Pencil className="h-4 w-4 text-neutral-900" />
                 <span>Edit</span>

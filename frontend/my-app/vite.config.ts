@@ -11,10 +11,22 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  server:{
+  server: {
     host: true,
     port: 5173,
     proxy: {
+      '/api/scraping': {
+        target: 'http://localhost:8002',
+        changeOrigin: true,
+      },
+      '/api/whatsapp': {
+        target: 'http://localhost:8001',
+        changeOrigin: true,
+      },
+      '/api/chatbot': {
+        target: 'http://localhost:8001',
+        changeOrigin: true,
+      },
       '/api': {
         target: 'http://localhost:8000',
         changeOrigin: true,

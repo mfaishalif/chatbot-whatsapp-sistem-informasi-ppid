@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/tooltip.tsx
+ * Deskripsi: Komponen Tooltip untuk menampilkan informasi tambahan saat hover.
+ */
 import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
 

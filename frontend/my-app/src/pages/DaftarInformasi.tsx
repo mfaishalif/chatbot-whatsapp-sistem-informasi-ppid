@@ -1,16 +1,15 @@
-import { useState, useEffect, useMemo } from "react"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
-import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, Globe, ClipboardList, CalendarPlus } from "lucide-react"
+/**
+ * File: frontend/my-app/src/pages/DaftarInformasi.tsx
+ * Deskripsi: Halaman untuk menampilkan daftar informasi publik yang tersedia.
+ */
+import { useState, useEffect } from "react"
+import type { ColumnDef, PaginationState } from "@tanstack/react-table"
+import { ArrowUpDown, Pencil, Globe, ClipboardList, CalendarPlus } from "lucide-react"
 import EmptyState from "@/components/ui/EmptyState"
-
-type SortState = "asc" | "desc" | "none"
+import ErrorState from "@/components/ui/ErrorState"
+import { Link } from "react-router-dom"
+import { DataTable } from "@/components/ui/data-table"
+import { Button } from "@/components/ui/button"
 
 type Informasi = {
   id: number
@@ -21,26 +20,46 @@ type Informasi = {
   is_manual_input: boolean
 }
 
+type PaginatedResponse = {
+  items: Informasi[]
+  total: number
+}
+
 export default function KelolaInformasi() {
-  const [sortConfig, setSortConfig] = useState<{ key: string; direction: SortState }>({ key: "", direction: "none" })
   const [data, setData] = useState<Informasi[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  // State paginasi
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 10,
+  })
+  const [pageCount, setPageCount] = useState(0)
+
+  const [refreshKey, setRefreshKey] = useState(0)
+
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true)
+      setError(null)
       try {
-        const response = await fetch("http://localhost:8000/api/informasi")
+        const skip = pagination.pageIndex * pagination.pageSize
+        const limit = pagination.pageSize
+
+        const response = await fetch(`/api/informasi?skip=${skip}&limit=${limit}`)
         if (!response.ok) {
-          throw new Error("Failed to fetch data")
+          throw new Error("Gagal mengambil data")
         }
-        const result = await response.json()
-        setData(result)
+        const result: PaginatedResponse = await response.json()
+
+        setData(result.items)
+        setPageCount(Math.ceil(result.total / pagination.pageSize))
       } catch (err) {
         if (err instanceof Error) {
           setError(err.message)
         } else {
-          setError("An unknown error occurred")
+          setError("Terjadi kesalahan yang tidak diketahui")
         }
       } finally {
         setLoading(false)
@@ -48,53 +67,9 @@ export default function KelolaInformasi() {
     }
 
     fetchData()
-  }, [])
+  }, [pagination.pageIndex, pagination.pageSize, refreshKey])
 
-  const sortedData = useMemo(() => {
-    const sortableItems = [...data]
-    if (sortConfig.direction !== "none") {
-      sortableItems.sort((a, b) => {
-        const aValue = a[sortConfig.key as keyof Informasi]
-        const bValue = b[sortConfig.key as keyof Informasi]
-
-        if (aValue == null && bValue == null) return 0
-        if (aValue == null) return sortConfig.direction === "asc" ? 1 : -1
-        if (bValue == null) return sortConfig.direction === "asc" ? -1 : 1
-
-        if (aValue < bValue) {
-          return sortConfig.direction === "asc" ? -1 : 1
-        }
-        if (aValue > bValue) {
-          return sortConfig.direction === "asc" ? 1 : -1
-        }
-        return 0
-      })
-    }
-    return sortableItems
-  }, [data, sortConfig])
-
-  const cycleSort = (key: string) => {
-    if (sortConfig.key !== key) {
-      setSortConfig({ key, direction: "asc" })
-    } else {
-      if (sortConfig.direction === "asc") {
-        setSortConfig({ key, direction: "desc" })
-      } else if (sortConfig.direction === "desc") {
-        setSortConfig({ key, direction: "none" })
-      } else {
-        setSortConfig({ key, direction: "asc" })
-      }
-    }
-  }
-
-  const renderSortIcon = (key: string) => {
-    const direction = sortConfig.key === key ? sortConfig.direction : "none"
-    if (direction === "asc") return <ArrowUp className="h-4 w-4" />
-    if (direction === "desc") return <ArrowDown className="h-4 w-4" />
-    return <ArrowUpDown className="h-4 w-4 opacity-50" />
-  }
-
-  // Format date to dd/mm/yyyy
+  // Format tanggal ke dd/mm/yyyy
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
     if (isNaN(date.getTime())) {
@@ -106,123 +81,171 @@ export default function KelolaInformasi() {
     return `${day}/${month}/${year}`
   }
 
-  if (loading) {
-    return <div>Loading...</div>
+  const columns: ColumnDef<Informasi>[] = [
+    {
+      id: "no",
+      header: "No",
+      cell: ({ row }) => <div className="text-left font-medium pl-2">{(pagination.pageIndex * pagination.pageSize) + row.index + 1}</div>,
+      size: 60,
+      minSize: 60,
+      enableResizing: false,
+    },
+    {
+      accessorKey: "title",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            className="px-0 hover:bg-transparent w-full justify-start text-left"
+          >
+            Nama Informasi
+            <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        )
+      },
+      cell: ({ row }) => (
+        <div className="w-full overflow-x-auto whitespace-nowrap pb-1 custom-scrollbar">
+          <div className="text-left font-medium">{row.getValue("title")}</div>
+        </div>
+      ),
+      size: 300,
+      minSize: 200,
+    },
+    {
+      accessorKey: "category",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            className="px-0 hover:bg-transparent w-full justify-start text-left"
+          >
+            Kategori
+            <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        )
+      },
+      cell: ({ row }) => (
+        <div className="w-full overflow-x-auto whitespace-nowrap pb-1 custom-scrollbar">
+          <div className="text-left">{row.getValue("category") || "-"}</div>
+        </div>
+      ),
+      size: 200,
+      minSize: 150,
+    },
+    {
+      accessorKey: "source_url",
+      header: "Sumber",
+      cell: ({ row }) => {
+        const isManual = row.original.is_manual_input
+        const url = row.getValue("source_url") as string
+
+        return (
+          <div className="w-full overflow-x-auto whitespace-nowrap pb-1 custom-scrollbar">
+            <div className="flex items-center justify-start gap-2">
+              {!isManual ? (
+                <>
+                  <Globe className="h-4 w-4 text-blue-500 flex-shrink-0" />
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-blue-600"
+                    title={url}
+                  >
+                    {url}
+                  </a>
+                </>
+              ) : (
+                <>
+                  <ClipboardList className="h-4 w-4 text-orange-500 flex-shrink-0" />
+                  <span className="text-muted-foreground">input manual</span>
+                </>
+              )}
+            </div>
+          </div>
+        )
+      },
+      size: 250,
+      minSize: 200,
+    },
+    {
+      accessorKey: "scraped_at",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            className="px-0 hover:bg-transparent w-full justify-start text-left"
+          >
+            Tanggal
+            <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        )
+      },
+      cell: ({ row }) => (
+        <div className="flex items-center justify-start gap-2">
+          <CalendarPlus className="h-4 w-4 text-muted-foreground" />
+          <span>{formatDate(row.getValue("scraped_at"))}</span>
+        </div>
+      ),
+      size: 150,
+      minSize: 120,
+    },
+    {
+      id: "actions",
+      header: "",
+      cell: ({ row }) => {
+        return (
+          <div className="text-left">
+            <Link
+              to={`/informasi/detail/${row.original.id}`}
+              className="inline-flex items-center gap-1 font-bold hover:underline text-blue-600"
+            >
+              <Pencil className="h-4 w-4" />
+              Edit
+            </Link>
+          </div>
+        )
+      },
+      size: 100,
+      minSize: 80,
+      enableResizing: false,
+    },
+  ]
+
+  if (loading && data.length === 0) {
+    return <div>Memuat...</div>
   }
 
   if (error) {
-    return <div>Error: {error}</div>
+    return (
+      <ErrorState
+        message={error}
+        onRetry={() => setRefreshKey(prev => prev + 1)}
+      />
+    );
   }
 
   return (
-    <>
-      {data.length === 0 ? (
-        <EmptyState
-          message="Belum ada informasi"
-          description={
-            <span>
-              Belum ada informasi. <a href="/informasi/tambah" className="text-blue-500 underline hover:text-blue-800">Tambahkan informasi baru</a>
-            </span>
-          }
-        />
-      ) : (
-        <Table className="w-full">
-          <TableHeader>
-            <TableRow>
-              {/* No column */}
-              <TableHead className="w-12 px-2 py-2.5 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
-                No
-              </TableHead>
-
-              {/* Nama Informasi */}
-              <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
-                <div className="flex items-center gap-2">
-                  <span>Nama Informasi</span>
-                  <button onClick={() => cycleSort("title")}>{renderSortIcon("title")}</button>
-                </div>
-              </TableHead>
-
-              {/* Kategori Informasi */}
-              <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
-                <div className="flex items-center gap-2">
-                  <span>Kategori Informasi</span>
-                  <button onClick={() => cycleSort("category")}>{renderSortIcon("category")}</button>
-                </div>
-              </TableHead>
-
-              {/* Sumber */}
-              <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
-                <div className="flex items-center justify-start gap-2">
-                  <span>Sumber</span>
-                  <button onClick={() => cycleSort("source_url")}>{renderSortIcon("source_url")}</button>
-                </div>
-              </TableHead>
-
-              {/* Tanggal */}
-              <TableHead className="w-48 px-2 py-2 text-neutral-900 text-sm font-bold leading-tight tracking-tight font-sans">
-                <div className="flex items-center justify-end gap-2">
-                  <span>Tanggal</span>
-                  <button onClick={() => cycleSort("scraped_at")}>{renderSortIcon("scraped_at")}</button>
-                </div>
-              </TableHead>
-
-              {/* Edit column */}
-              <TableHead className="w-32 px-2 py-2"></TableHead>
-
-              {/* Empty column */}
-              <TableHead className="w-32 px-2 py-2"></TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {sortedData.map((row, index) => (
-              <TableRow key={row.id}>
-                <TableCell className="text-center font-medium">{index + 1}</TableCell>
-                <TableCell className="text-start">{row.title}</TableCell>
-                <TableCell className="text-start">{row.category || "-"}</TableCell>
-                <TableCell className="text-start">
-                  <div className="flex items-center justify-start gap-2">
-                    {!row.is_manual_input ? (
-                      <>
-                        <Globe className="h-6 w-6" />
-                        <a
-                          href={row.source_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline hover:text-blue-600"
-                        >
-                          {row.source_url}
-                        </a>
-                      </>
-                    ) : (
-                      <>
-                        <ClipboardList className="h-6 w-6" />
-                        <span>input manual</span>
-                      </>
-                    )}
-                  </div>
-                </TableCell>
-                <TableCell className="text-end">
-                  <div className="flex items-center justify-end gap-2">
-                    <CalendarPlus className="h-6 w-6" />
-                    <span>{formatDate(row.scraped_at)}</span>
-                  </div>
-                </TableCell>
-                <TableCell className="text-right">
-                  <a
-                    href={`/informasi/detail/${row.id}`}
-                    className="inline-flex items-center gap-1 font-bold hover:underline"
-                  >
-                    <Pencil className="h-4 w-4" />
-                    Edit
-                  </a>
-                </TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      )}
-    </>
+    <div className="container mx-auto">
+      <DataTable
+        columns={columns}
+        data={data}
+        manualPagination={true}
+        pageCount={pageCount}
+        pagination={pagination}
+        onPaginationChange={setPagination}
+        hideSearch={true}
+        emptyState={
+          <EmptyState
+            message="Belum ada informasi"
+            description="Coba periksa kembali filter atau tambahkan data baru."
+          />
+        }
+        hideSelectionCount={true}
+      />
+    </div>
   )
 }

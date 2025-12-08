@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/hooks/use-mobile.ts
+ * Deskripsi: Hook untuk mendeteksi apakah perangkat pengguna adalah mobile.
+ */
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768

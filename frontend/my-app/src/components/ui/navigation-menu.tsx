@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/navigation-menu.tsx
+ * Deskripsi: Komponen Navigation Menu untuk navigasi situs.
+ */
 import * as React from "react"
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu"
 import { cva } from "class-variance-authority"

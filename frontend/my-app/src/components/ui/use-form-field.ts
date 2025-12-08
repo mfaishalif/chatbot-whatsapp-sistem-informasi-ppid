@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/use-form-field.ts
+ * Deskripsi: Hook kustom untuk mengakses konteks field formulir.
+ */
 import * as React from "react"
 import { useFormContext, useFormState, type FieldPath, type FieldValues } from "react-hook-form"
 

@@ -1,3 +1,7 @@
+"""
+File: backend/app/rag/scraper_service.py
+Deskripsi: Layanan utama untuk scraping konten dari berbagai sumber.
+"""
 import requests
 from bs4 import BeautifulSoup
 import time
@@ -6,12 +10,86 @@ import re
 import ollama
 from datetime import datetime
 from typing import List, Dict, Any
-from sqlmodel import Session
+from sqlmodel import Session, select
 from app.crud.content_items import get_or_create_content_item, create_text_content, parse_scraper_json_to_db
 from app.models.content_items import ContentItem
 from app.crud.scraping_target import get_all_scraping_targets
 from app.models.scraping import ScrapingTarget
 from app.rag.specialized_scrapers import run_specialized_scraper
+
+# --- TARGET HARDCODED ---
+HARDCODED_TARGETS = [
+    # --- BERITA ---
+    {"url": "https://ppid.bojonegorokab.go.id/category/serta-merta/", "type": "dinamis", "category": "Serta Merta"},
+    {"url": "https://ppid.bojonegorokab.go.id/category/serta-merta/covid-19/", "type": "dinamis", "category": "Covid-19"},
+    {"url": "https://ppid.bojonegorokab.go.id/category/uncategorized/", "type": "dinamis", "category": "Uncategorized"},
+    
+    # --- HALAMAN STATIS ---
+    {"url": "https://ppid.bojonegorokab.go.id/informasi-dikecualikan/", "type": "statis", "category": "Informasi Dikecualikan"},
+    {"url": "https://ppid.bojonegorokab.go.id/hak-pemohon-informasi/", "type": "statis", "category": "Hak Pemohon Informasi"},
+    {"url": "https://ppid.bojonegorokab.go.id/form-permohonan/", "type": "statis", "category": "Form Permohonan Informasi"},
+    {"url": "https://ppid.bojonegorokab.go.id/form-keberatan/", "type": "statis", "category": "Form Keberatan"},
+    
+    # --- PROFIL PPID (Statis & Khusus) ---
+    {"url": "https://ppid.bojonegorokab.go.id/profil-ppid/", "type": "statis", "category": "Profil PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/lambang-daerah/", "type": "statis", "category": "Profil PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/visi-misi/", "type": "statis", "category": "Profil PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/struktur/", "type": "statis", "category": "Profil PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/tugas-fungsi/", "type": "statis", "category": "Profil PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/bagan/", "type": "statis", "category": "Profil PPID"},
+    
+    # --- LAYANAN & INFORMASI KHUSUS (Specialized Scrapers) ---
+    {"url": "https://ppid.bojonegorokab.go.id/video-profil/", "type": "khusus", "category": "Profil PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/sk-ppid-2025/", "type": "khusus", "category": "SK PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/aset-ppid/", "type": "khusus", "category": "Aset PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/laporan-harta-kekayaan-pejabat/", "type": "khusus", "category": "LHKPN"},
+    {"url": "https://ppid.bojonegorokab.go.id/standar-layanan/", "type": "khusus", "category": "Standar Layanan"},
+    {"url": "https://ppid.bojonegorokab.go.id/alur-informasi/", "type": "khusus", "category": "Alur Informasi"},
+    {"url": "https://ppid.bojonegorokab.go.id/maklumat-pelayanan/", "type": "khusus", "category": "Maklumat Pelayanan"},
+    {"url": "https://ppid.bojonegorokab.go.id/alur-keberatan/", "type": "khusus", "category": "Alur Keberatan"},
+    {"url": "https://ppid.bojonegorokab.go.id/survei-kepuasan-masyarakat/", "type": "khusus", "category": "Survei Kepuasan"},
+    {"url": "https://ppid.bojonegorokab.go.id/desk-layanan/", "type": "khusus", "category": "Desk Layanan"},
+    {"url": "https://ppid.bojonegorokab.go.id/data-pemohon-informasi/", "type": "khusus", "category": "Data Pemohon"},
+    {"url": "https://ppid.bojonegorokab.go.id/laporan-keuangan/", "type": "khusus", "category": "Laporan Keuangan"},
+    {"url": "https://ppid.bojonegorokab.go.id/dip-bojonegoro/", "type": "khusus", "category": "Daftar Informasi Publik"},
+    {"url": "https://ppid.bojonegorokab.go.id/laporan/", "type": "khusus", "category": "Laporan PPID"},
+    {"url": "https://ppid.bojonegorokab.go.id/layanan-perizinan/", "type": "khusus", "category": "Layanan Perizinan"},
+    {"url": "https://ppid.bojonegorokab.go.id/panduan-layanan-ppid/", "type": "khusus", "category": "Panduan Layanan"},
+    {"url": "https://ppid.bojonegorokab.go.id/regulasi/", "type": "khusus", "category": "Regulasi"},
+    {"url": "https://ppid.bojonegorokab.go.id/rencana-umum-pengadaan-rup/", "type": "khusus", "category": "RUP"},
+    {"url": "https://ppid.bojonegorokab.go.id/transparansi-anggaran/", "type": "khusus", "category": "Transparansi Anggaran"},
+]
+
+def initialize_scraping_targets(session: Session):
+    """
+    Menginisialisasi target scraping hardcoded ke database jika belum ada.
+    """
+    print("--- Memeriksa dan Menginisialisasi Target Scraping Hardcoded ---")
+    added_count = 0
+    for target in HARDCODED_TARGETS:
+        # Cek apakah target sudah ada
+        existing_target = session.exec(
+            select(ScrapingTarget).where(ScrapingTarget.url == target["url"])
+        ).first()
+        
+        if not existing_target:
+            new_target = ScrapingTarget(
+                url=target["url"],
+                type=target["type"],
+                category=target["category"],
+                description=f"Target otomatis: {target['category']}",
+                schedule="daily" # Jadwal default
+            )
+            session.add(new_target)
+            added_count += 1
+            print(f"  [+] Menambahkan target baru: {target['url']} ({target['category']})")
+    
+    if added_count > 0:
+        session.commit()
+        print(f"--- Selesai. {added_count} target baru ditambahkan. ---")
+    else:
+        print("--- Semua target hardcoded sudah ada. Tidak ada perubahan. ---")
+
 
 # ==============================================================================
 # KONFIGURASI AI
@@ -140,7 +218,7 @@ def ekstrak_info_berita_lengkap(article_url: str) -> Dict[str, Any] | None:
         if paragraphs:
             konten_text = '\n\n'.join([p.get_text(strip=True) for p in paragraphs if p.get_text(strip=True)])
         
-        # --- IMAGE PROCESSING ---
+        # --- PEMROSESAN GAMBAR ---
         image_descriptions = []
         images = search_area.find_all('img')
         for img in images:
@@ -207,7 +285,7 @@ def ekstrak_info_halaman_statis(url: str) -> Dict[str, Any] | None:
         
         konten_text = content_div.get_text(separator='\n', strip=True)
 
-        # --- IMAGE PROCESSING ---
+        # --- PEMROSESAN GAMBAR ---
         image_descriptions = []
         images = content_div.find_all('img')
         for img in images:
@@ -239,7 +317,7 @@ def ekstrak_info_halaman_statis(url: str) -> Dict[str, Any] | None:
         return None
 
 # ==============================================================================
-# FUNGSI-FUNGUSI PEMBUNGKUS UNTUK SETIAP TUGAS
+# FUNGSI-FUNGSI PEMBUNGKUS UNTUK SETIAP TUGAS
 # ==============================================================================
 
 def jalankan_scrape_dinamis(base_url: str, session: Session):
@@ -263,7 +341,7 @@ def jalankan_scrape_dinamis(base_url: str, session: Session):
             print(f"  -> Scraping: {link}")
             hasil_scrape = ekstrak_info_berita_lengkap(link)
             if hasil_scrape:
-                # 1. Create/Get ContentItem
+                # 1. Buat/Dapatkan ContentItem
                 content_item = get_or_create_content_item(
                     session=session,
                     source_url=hasil_scrape.get("sumber_url", ""),
@@ -271,8 +349,8 @@ def jalankan_scrape_dinamis(base_url: str, session: Session):
                     scraper_type="dinamis"
                 )
                 
-                # 2. Create TextContent
-                # Convert tags list to string if needed, or keep as list if model supports it (model has tags: str)
+                # 2. Buat TextContent
+                # Konversi daftar tag ke string jika diperlukan, atau biarkan sebagai daftar jika model mendukungnya (model memiliki tags: str)
                 tags_list = hasil_scrape.get("tags", [])
                 tags_str = ",".join(tags_list) if isinstance(tags_list, list) else str(tags_list)
                 
@@ -295,7 +373,7 @@ def jalankan_scrape_statis(url: str, session: Session):
     print(f"\nMemulai scraping untuk halaman statis: {url}...")
     hasil = ekstrak_info_halaman_statis(url)
     if hasil:
-        # 1. Create/Get ContentItem
+        # 1. Buat/Dapatkan ContentItem
         content_item = get_or_create_content_item(
             session=session,
             source_url=hasil.get("sumber_url", ""),
@@ -303,7 +381,7 @@ def jalankan_scrape_statis(url: str, session: Session):
             scraper_type="statis"
         )
         
-        # 2. Create TextContent
+        # 2. Buat TextContent
         create_text_content(
             session=session,
             content_item=content_item,
@@ -332,19 +410,30 @@ def jalankan_scrape_khusus(url: str, session: Session):
 # ENTRY POINT UNTUK EKSEKUSI
 # ==============================================================================
 
-def jalankan_tugas_scraping(session: Session):
+def jalankan_tugas_scraping(session: Session, target_ids: List[int] = None):
     """
     Fungsi utama untuk menjalankan tugas scraping berdasarkan daftar target dari database.
     
     Args:
         session: Sesi database untuk menyimpan hasil scraping.
+        target_ids: Daftar ID target opsional untuk dijalankan. Jika None, jalankan semua target.
     """
     
     try:
+        # Inisialisasi target hardcoded terlebih dahulu
+        initialize_scraping_targets(session)
+        
         targets = get_all_scraping_targets(session)
         if not targets:
             print("Tidak ada target scraping ditemukan di database.")
             return
+
+        # Filter berdasarkan target_ids jika disediakan
+        if target_ids:
+            targets = [t for t in targets if t.id in target_ids]
+            if not targets:
+                print(f"Tidak ada target ditemukan untuk IDs: {target_ids}")
+                return
 
         print(f"\n--- MEMULAI SEMUA TUGAS SCRAPING DARI {len(targets)} TARGET ---")
         for target in targets:

@@ -1,3 +1,7 @@
+"""
+File: backend/app/core/config.py
+Deskripsi: Konfigurasi aplikasi menggunakan Pydantic BaseSettings.
+"""
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
@@ -6,7 +10,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     class Config:
-        env_file = ".env"
+        env_file = ".env.local"
         extra = "ignore"
 
 

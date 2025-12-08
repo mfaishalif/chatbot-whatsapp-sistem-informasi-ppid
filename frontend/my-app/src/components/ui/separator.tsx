@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/separator.tsx
+ * Deskripsi: Komponen Separator untuk memisahkan konten.
+ */
 "use client"
 
 import * as React from "react"

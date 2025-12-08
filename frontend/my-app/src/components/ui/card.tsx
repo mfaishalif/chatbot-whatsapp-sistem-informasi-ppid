@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/card.tsx
+ * Deskripsi: Komponen Card untuk mengelompokkan konten terkait.
+ */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"

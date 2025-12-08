@@ -1,3 +1,7 @@
+"""
+File: backend/app/api/informasi.py
+Deskripsi: Endpoint untuk mengelola Informasi/Knowledge Base (CRUD).
+"""
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 from typing import List, Any
@@ -10,7 +14,9 @@ from app.crud.content_items import get_or_create_content_item, create_text_conte
 router = APIRouter(tags=["informasi"])
 
 def map_content_to_response(item: ContentItem) -> dict:
-    # Helper to map ContentItem to KnowledgeBaseResponse format
+    """
+    Helper untuk memetakan ContentItem ke format KnowledgeBaseResponse.
+    """
     response = {
         "id": item.id,
         "source_url": item.source_url,
@@ -51,21 +57,23 @@ def create_manual_informasi(
     session: Session = Depends(get_db),
     informasi_in: InformasiCreate
 ):
-    """Create new informasi/knowledge base item from manual input."""
+    """
+    Membuat item informasi/knowledge base baru dari input manual.
+    """
     try:
-        # Create ContentItem
+        # Buat ContentItem
         content_item = get_or_create_content_item(
             session=session,
-            source_url=informasi_in.sumber or f"manual-{informasi_in.namaInformasi}", # Fallback if no URL
+            source_url=informasi_in.sumber or f"manual-{informasi_in.namaInformasi}", # Fallback jika tidak ada URL
             category=informasi_in.kategori or "Manual",
             scraper_type="manual",
             is_manual_input=True
         )
         
-        # Create TextContent
+        # Buat TextContent
         tags_list = informasi_in.tags.split(",") if informasi_in.tags else []
         
-        # Convert date to datetime if present
+        # Konversi date ke datetime jika ada
         pub_date = None
         if informasi_in.tanggalTerbit:
             from datetime import datetime, time
@@ -85,23 +93,42 @@ def create_manual_informasi(
     except Exception as e:
         import traceback
         traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"Error creating informasi: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Gagal membuat informasi: {str(e)}")
 
-@router.get("/informasi", response_model=List[KnowledgeBaseResponse])
-def get_all_informasi(session: Session = Depends(get_db)):
-    """Get all informasi/knowledge base items"""
-    # Query ContentItems that have text_content (or all)
-    statement = select(ContentItem).order_by(ContentItem.scraped_at.desc())
+from app.schemas.knowledge_base import KnowledgeBaseResponse, PaginatedKnowledgeBaseResponse
+from sqlmodel import func
+
+# ... imports ...
+
+@router.get("/informasi", response_model=PaginatedKnowledgeBaseResponse)
+def get_all_informasi(
+    session: Session = Depends(get_db),
+    skip: int = 0,
+    limit: int = 10
+):
+    """
+    Mendapatkan semua item informasi/knowledge base dengan pagination.
+    """
+    # Hitung total item
+    count_statement = select(func.count(ContentItem.id))
+    total = session.exec(count_statement).one()
+
+    # Query item dengan pagination
+    statement = select(ContentItem).order_by(ContentItem.scraped_at.desc()).offset(skip).limit(limit)
     results = session.exec(statement).all()
     
-    return [map_content_to_response(item) for item in results]
+    items = [map_content_to_response(item) for item in results]
+    
+    return PaginatedKnowledgeBaseResponse(items=items, total=total)
 
 @router.get("/informasi/{informasi_id}", response_model=KnowledgeBaseResponse)
 def get_informasi_by_id(informasi_id: int, session: Session = Depends(get_db)):
-    """Get specific informasi by ID"""
+    """
+    Mendapatkan informasi spesifik berdasarkan ID.
+    """
     item = session.get(ContentItem, informasi_id)
     if not item:
-        raise HTTPException(status_code=404, detail="Informasi not found")
+        raise HTTPException(status_code=404, detail="Informasi tidak ditemukan")
     return map_content_to_response(item)
 
 @router.put("/informasi/{informasi_id}", response_model=KnowledgeBaseResponse)
@@ -111,12 +138,14 @@ def update_informasi(
     informasi_id: int,
     informasi_in: InformasiCreate
 ):
-    """Update an informasi/knowledge base item."""
+    """
+    Memperbarui item informasi/knowledge base.
+    """
     item = session.get(ContentItem, informasi_id)
     if not item:
-        raise HTTPException(status_code=404, detail="Informasi not found")
+        raise HTTPException(status_code=404, detail="Informasi tidak ditemukan")
         
-    # Update ContentItem fields
+    # Update field ContentItem
     if informasi_in.sumber:
         item.source_url = informasi_in.sumber
     if informasi_in.kategori:
@@ -137,13 +166,13 @@ def update_informasi(
             text_content.published_date = None
             
         if informasi_in.tags:
-            text_content.tags = informasi_in.tags # TextContent.tags is str, so this is fine if we want to store raw string
-            # But wait, create_text_content joins list.
-            # Here we are assigning directly to model field which is str.
-            # So passing "api,test" is correct.
+            text_content.tags = informasi_in.tags # TextContent.tags adalah str
+            # create_text_content menggabungkan list.
+            # Di sini kita assign langsung ke field model yang berupa str.
+            # Jadi passing "api,test" sudah benar.
         session.add(text_content)
         
-        # Trigger embedding update (manual call needed since we are updating directly)
+        # Trigger update embedding (panggil manual karena update langsung)
         from app.crud.content_items import update_embedding
         session.commit()
         session.refresh(text_content)
@@ -159,12 +188,14 @@ def delete_informasi(
     session: Session = Depends(get_db),
     informasi_id: int
 ):
-    """Delete an informasi/knowledge base item."""
+    """
+    Menghapus item informasi/knowledge base.
+    """
     item = session.get(ContentItem, informasi_id)
     if not item:
-        raise HTTPException(status_code=404, detail="Informasi not found")
+        raise HTTPException(status_code=404, detail="Informasi tidak ditemukan")
     
-    # Map before deleting to return response
+    # Map sebelum menghapus untuk return response
     response = map_content_to_response(item)
     
     session.delete(item)

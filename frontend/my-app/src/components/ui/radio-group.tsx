@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/radio-group.tsx
+ * Deskripsi: Komponen Radio Group untuk pilihan tunggal dari beberapa opsi.
+ */
 import * as React from "react"
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group"
 import { CircleIcon } from "lucide-react"

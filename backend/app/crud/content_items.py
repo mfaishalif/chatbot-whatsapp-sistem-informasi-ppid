@@ -1,3 +1,7 @@
+"""
+File: backend/app/crud/content_items.py
+Deskripsi: Operasi CRUD untuk item konten (master, teks, gambar, dokumen) dan log scraping.
+"""
 from sqlmodel import Session, select
 from app.models.content_items import ContentItem, TextContent, ImageContent, DocumentContent, ScrapingLog
 from datetime import datetime
@@ -11,7 +15,7 @@ def create_content_item(
     scraper_type: str,
     is_manual_input: bool = False
 ) -> ContentItem:
-    """Create a new content item (master record)"""
+    """Membuat item konten baru (record master)"""
     content_item = ContentItem(
         source_url=source_url,
         category=category,
@@ -31,7 +35,7 @@ def get_or_create_content_item(
     scraper_type: str,
     is_manual_input: bool = False
 ) -> ContentItem:
-    """Get existing content item by source_url or create new one"""
+    """Mendapatkan item konten yang ada berdasarkan source_url atau membuat yang baru"""
     if source_url:
         existing = session.exec(
             select(ContentItem).where(ContentItem.source_url == source_url)
@@ -40,7 +44,7 @@ def get_or_create_content_item(
             existing.updated_at = datetime.utcnow()
             existing.category = category
             existing.scraper_type = scraper_type
-            # Should we update is_manual_input? Maybe.
+            # Haruskah kita memperbarui is_manual_input? Mungkin.
             existing.is_manual_input = is_manual_input
             session.add(existing)
             session.commit()
@@ -54,29 +58,29 @@ from sqlalchemy import text
 
 def update_embedding(session: Session, item: Any, model_name: str = "bge-m3:latest"):
     """
-    Update formatted_rag_text and embedding for a content item.
-    Uses pgai ai.ollama_embed to generate embedding in the database.
+    Memperbarui formatted_rag_text dan embedding untuk item konten.
+    Menggunakan pgai ai.ollama_embed untuk menghasilkan embedding di database.
     """
-    # 1. Generate RAG text using the property
+    # 1. Generate teks RAG menggunakan properti
     rag_text = item.rag_text
     if not rag_text:
         return
 
-    # 2. Update formatted_rag_text column
+    # 2. Perbarui kolom formatted_rag_text
     item.formatted_rag_text = rag_text
     session.add(item)
     session.commit()
     session.refresh(item)
 
-    # 3. Generate embedding using pgai
-    # We use direct SQL execution because SQLModel doesn't support calling functions in update easily
-    # Note: We use http://host.docker.internal:11434 if running in Docker and accessing local Ollama
-    # But here we configured Ollama in Docker on port 11434 (internal network)
-    # Wait, we changed docker-compose to use bind mount and port 11435:11434
-    # Inside Docker network, it is still http://ollama:11434
+    # 3. Generate embedding menggunakan pgai
+    # Kita menggunakan eksekusi SQL langsung karena SQLModel tidak mendukung pemanggilan fungsi dalam update dengan mudah
+    # Catatan: Kita menggunakan http://host.docker.internal:11434 jika berjalan di Docker dan mengakses Ollama lokal
+    # Tapi di sini kita mengonfigurasi Ollama di Docker pada port 11434 (jaringan internal)
+    # Tunggu, kita mengubah docker-compose untuk menggunakan bind mount dan port 11435:11434
+    # Di dalam jaringan Docker, masih http://ollama:11434
     
-    # Escape single quotes in rag_text for SQL string
-    # Actually, using parameters is safer
+    # Escape tanda kutip tunggal di rag_text untuk string SQL
+    # Sebenarnya, menggunakan parameter lebih aman
     
     table_name = item.__tablename__
     
@@ -90,8 +94,8 @@ def update_embedding(session: Session, item: Any, model_name: str = "bge-m3:late
         session.exec(query, params={"model": model_name, "text": rag_text, "id": item.id})
         session.commit()
     except Exception as e:
-        print(f"Error generating embedding for {table_name} {item.id}: {e}")
-        # Don't fail the whole operation, just log error
+        print(f"Error menghasilkan embedding untuk {table_name} {item.id}: {e}")
+        # Jangan gagalkan seluruh operasi, cukup log error
 
 
 def create_text_content(
@@ -103,8 +107,8 @@ def create_text_content(
     published_date: Optional[datetime] = None,
     tags: Optional[List[str]] = None
 ) -> TextContent:
-    """Create or update text content for a content item"""
-    # Check if text content already exists
+    """Membuat atau memperbarui konten teks untuk item konten"""
+    # Cek jika konten teks sudah ada
     existing = session.exec(
         select(TextContent).where(TextContent.content_item_id == content_item.id)
     ).first()
@@ -148,7 +152,7 @@ def create_image_content(
     ocr_text: Optional[str] = None,
     image_type: Optional[str] = None
 ) -> ImageContent:
-    """Create image content for a content item"""
+    """Membuat konten gambar untuk item konten"""
     image_content = ImageContent(
         content_item_id=content_item.id,
         image_url=image_url,
@@ -176,7 +180,7 @@ def create_document_content(
     description: Optional[str] = None,
     file_size_bytes: Optional[int] = None
 ) -> DocumentContent:
-    """Create document content for a content item"""
+    """Membuat konten dokumen untuk item konten"""
     document_content = DocumentContent(
         content_item_id=content_item.id,
         document_url=document_url,
@@ -205,7 +209,7 @@ def log_scraping_operation(
     started_at: Optional[datetime] = None,
     completed_at: Optional[datetime] = None
 ) -> ScrapingLog:
-    """Log a scraping operation"""
+    """Mencatat operasi scraping"""
     if not started_at:
         started_at = datetime.utcnow()
     if not completed_at:
@@ -231,48 +235,48 @@ def log_scraping_operation(
 
 def parse_scraper_json_to_db(session: Session, scraped_data: List[Dict[str, Any]], source_url: str, scraper_type: str) -> int:
     """
-    Parse JSON Lines data from scrapers and insert into normalized schema.
-    Returns number of items created.
+    Mem-parsing data JSON Lines dari scraper dan memasukkannya ke dalam skema yang dinormalisasi.
+    Mengembalikan jumlah item yang dibuat.
     """
     items_created = 0
     
     for item in scraped_data:
-        # Determine content type based on item structure
+        # Tentukan tipe konten berdasarkan struktur item
         kategori = item.get("kategori", "Unknown")
-        # Truncate category to 100 chars (DB limit)
+        # Potong kategori hingga 100 karakter (batas DB)
         if len(kategori) > 100:
             kategori = kategori[:100]
             
-        # Get source_url
+        # Ambil source_url
         url_val = item.get("url", item.get("url_gambar", source_url))
-        # Ensure url is not too long (though DB is text, good practice)
+        # Pastikan url tidak terlalu panjang (meskipun DB adalah teks, praktik yang baik)
         if url_val and len(url_val) > 2000:
             url_val = url_val[:2000]
         
-        # Create master content item
+        # Buat item konten master
         content_item = get_or_create_content_item(
             session=session,
             source_url=url_val,
             category=kategori,
-            scraper_type=scraper_type[:50] if scraper_type else None # Truncate scraper_type to 50
+            scraper_type=scraper_type[:50] if scraper_type else None # Potong scraper_type hingga 50
         )
         
-        # Detect content type and create appropriate child record
+        # Deteksi tipe konten dan buat record anak yang sesuai
         if "url_gambar" in item or "deskripsi_ai" in item:
-            # Image content
+            # Konten gambar
             create_image_content(
                 session=session,
                 content_item=content_item,
                 image_url=item.get("url_gambar", ""),
                 title=item.get("judul_gambar", item.get("judul", None)),
-                ai_description=item.get("deskripsi_ai", ""),
+                ai_description=item.get("deskripsi_ai", item.get("deskripsi_alur", "")),
                 ocr_text=item.get("isi_maklumat", None),
                 image_type=item.get("tipe", "photo")
             )
             items_created += 1
             
         elif "document_url" in item or item.get("tipe") == "File PDF" or "File" in item.get("tipe_data", "") or "Dataset" in item.get("tipe_data", ""):
-            # Document content
+            # Konten dokumen
             create_document_content(
                 session=session,
                 content_item=content_item,
@@ -284,7 +288,7 @@ def parse_scraper_json_to_db(session: Session, scraped_data: List[Dict[str, Any]
             items_created += 1
             
         else:
-            # Text content (default)
+            # Konten teks (default)
             create_text_content(
                 session=session,
                 content_item=content_item,

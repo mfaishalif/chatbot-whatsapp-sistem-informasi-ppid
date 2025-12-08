@@ -1,3 +1,7 @@
+"""
+File: backend/app/rag/specialized_scrapers.py
+Deskripsi: Modul untuk memuat dan menjalankan scraper khusus secara dinamis.
+"""
 import importlib.util
 import os
 import sys
@@ -5,8 +9,8 @@ from typing import List, Dict, Any
 
 # Path ke direktori scraper individual
 # Menggunakan path absolut atau relatif dari root project
-# __file__ is at backend/app/rag/specialized_scrapers.py
-# We need to go up 4 levels to reach project root
+# __file__ ada di backend/app/rag/specialized_scrapers.py
+# Kita perlu naik 4 level untuk mencapai root project
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SCRAPER_DIR = os.path.join(BASE_DIR, "scraping", "individual scraper")
 

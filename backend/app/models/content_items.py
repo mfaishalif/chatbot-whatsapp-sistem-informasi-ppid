@@ -1,3 +1,7 @@
+"""
+File: backend/app/models/content_items.py
+Deskripsi: Model database untuk item konten (master, teks, gambar, dokumen) dan log scraping.
+"""
 from typing import Optional, List
 from datetime import datetime
 from sqlmodel import Field, SQLModel, Relationship
@@ -5,7 +9,7 @@ from pgvector.sqlalchemy import Vector
 from sqlalchemy import Column
 
 class ContentItem(SQLModel, table=True):
-    """Master table for all scraped content"""
+    """Tabel master untuk semua konten yang discraping"""
     __tablename__ = "content_items"
     
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -16,34 +20,34 @@ class ContentItem(SQLModel, table=True):
     category: Optional[str] = Field(default=None, index=True)
     is_manual_input: bool = Field(default=False)
     
-    # Relationships
+    # Relasi
     text_content: Optional["TextContent"] = Relationship(back_populates="content_item", sa_relationship_kwargs={"cascade": "all, delete-orphan"})
     image_contents: list["ImageContent"] = Relationship(back_populates="content_item", sa_relationship_kwargs={"cascade": "all, delete-orphan"})
     document_contents: list["DocumentContent"] = Relationship(back_populates="content_item", sa_relationship_kwargs={"cascade": "all, delete-orphan"})
     
     def get_rag_text(self, version: str = "default") -> Optional[str]:
         """
-        Get RAG text from appropriate child content.
+        Mendapatkan teks RAG dari konten anak yang sesuai.
         
         Args:
-            version: "default", "compact", "simple", or "metadata_only"
+            version: "default", "compact", "simple", atau "metadata_only"
         
         Returns:
-            RAG-optimized text string or None if no content
+            String teks yang dioptimalkan untuk RAG atau None jika tidak ada konten
         """
-        # Check text content (one-to-one)
+        # Cek konten teks (one-to-one)
         if self.text_content:
             if version == "compact":
                 return self.text_content.rag_text_compact
             return self.text_content.rag_text
         
-        # Check image contents (one-to-many, get first)
+        # Cek konten gambar (one-to-many, ambil yang pertama)
         if self.image_contents:
             if version == "simple":
                 return self.image_contents[0].rag_text_simple
             return self.image_contents[0].rag_text
         
-        # Check document contents (one-to-many, get first)
+        # Cek konten dokumen (one-to-many, ambil yang pertama)
         if self.document_contents:
             if version == "metadata_only":
                 return self.document_contents[0].rag_text_metadata_only
@@ -53,7 +57,7 @@ class ContentItem(SQLModel, table=True):
 
 
 class TextContent(SQLModel, table=True):
-    """Text-based content (articles, static pages)"""
+    """Konten berbasis teks (artikel, halaman statis)"""
     __tablename__ = "text_content"
     
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -62,38 +66,38 @@ class TextContent(SQLModel, table=True):
     content: str
     author: Optional[str] = Field(default=None)
     published_date: Optional[datetime] = Field(default=None)
-    tags: Optional[str] = Field(default=None)  # JSON string for now, will use ARRAY later
-    formatted_rag_text: Optional[str] = Field(default=None)  # For pgai vectorization
-    embedding: Optional[List[float]] = Field(default=None, sa_column=Column(Vector(1024)))
+    tags: Optional[str] = Field(default=None)  # JSON string untuk saat ini, akan menggunakan ARRAY nanti
+    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
+    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
     created_at: datetime = Field(default_factory=datetime.utcnow)
     
-    # Relationship
+    # Relasi
     content_item: ContentItem = Relationship(back_populates="text_content")
     
     @property
     def rag_text(self) -> str:
         """
-        Construct RAG-optimized text for embedding.
-        Format: Title | Author | Content | Tags
+        Membangun teks yang dioptimalkan untuk RAG untuk embedding.
+        Format: Judul | Penulis | Konten | Tag
         """
         parts = []
         
-        # Title (always present)
+        # Judul (selalu ada)
         parts.append(f"Judul: {self.title}")
         
-        # Author if available
+        # Penulis jika tersedia
         if self.author:
             parts.append(f"Penulis: {self.author}")
         
-        # Published date for temporal context
+        # Tanggal publikasi untuk konteks temporal
         if self.published_date:
             date_str = self.published_date.strftime("%Y-%m-%d")
             parts.append(f"Tanggal: {date_str}")
         
-        # Main content
+        # Konten utama
         parts.append(f"Konten: {self.content}")
         
-        # Tags for topic classification
+        # Tag untuk klasifikasi topik
         if self.tags:
             parts.append(f"Kategori: {self.tags}")
         
@@ -102,15 +106,15 @@ class TextContent(SQLModel, table=True):
     @property
     def rag_text_compact(self) -> str:
         """
-        Compact version for shorter context windows.
-        Format: Title - Content (first 500 chars)
+        Versi ringkas untuk jendela konteks yang lebih pendek.
+        Format: Judul - Konten (500 karakter pertama)
         """
         content_preview = self.content[:500] + "..." if len(self.content) > 500 else self.content
         return f"{self.title} - {content_preview}"
 
 
 class ImageContent(SQLModel, table=True):
-    """Image content with AI-generated descriptions"""
+    """Konten gambar dengan deskripsi yang dihasilkan AI"""
     __tablename__ = "image_content"
     
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -120,38 +124,38 @@ class ImageContent(SQLModel, table=True):
     ai_description: Optional[str] = Field(default=None)
     ocr_text: Optional[str] = Field(default=None)
     image_type: Optional[str] = Field(default=None)  # 'diagram', 'photo', 'document_scan'
-    formatted_rag_text: Optional[str] = Field(default=None)  # For pgai vectorization
-    embedding: Optional[List[float]] = Field(default=None, sa_column=Column(Vector(1024)))
+    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
+    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
     created_at: datetime = Field(default_factory=datetime.utcnow)
     
-    # Relationship
+    # Relasi
     content_item: ContentItem = Relationship(back_populates="image_contents")
     
     @property
     def rag_text(self) -> str:
         """
-        Construct RAG-optimized text for image content.
-        Format: [Image Type] Title | AI Description | OCR Text
+        Membangun teks yang dioptimalkan untuk RAG untuk konten gambar.
+        Format: [Tipe Gambar] Judul | Deskripsi AI | Teks OCR
         """
         parts = []
         
-        # Image type context
+        # Konteks tipe gambar
         img_type = self.image_type or "gambar"
         parts.append(f"[{img_type.upper()}]")
         
-        # Title if available
+        # Judul jika tersedia
         if self.title:
             parts.append(f"Judul: {self.title}")
         
-        # AI Description (most important for images)
+        # Deskripsi AI (paling penting untuk gambar)
         if self.ai_description:
             parts.append(f"Deskripsi Visual: {self.ai_description}")
         
-        # OCR text if available (for diagrams/documents)
+        # Teks OCR jika tersedia (untuk diagram/dokumen)
         if self.ocr_text:
             parts.append(f"Teks Terbaca: {self.ocr_text}")
         
-        # Source URL for reference
+        # URL Sumber untuk referensi
         parts.append(f"URL: {self.image_url}")
         
         return " | ".join(parts)
@@ -159,7 +163,7 @@ class ImageContent(SQLModel, table=True):
     @property
     def rag_text_simple(self) -> str:
         """
-        Simple version focusing on visual content only.
+        Versi sederhana yang berfokus pada konten visual saja.
         """
         if self.ai_description:
             prefix = f"{self.title}: " if self.title else ""
@@ -168,7 +172,7 @@ class ImageContent(SQLModel, table=True):
 
 
 class DocumentContent(SQLModel, table=True):
-    """Document/file content (PDFs, DOCs, etc.)"""
+    """Konten dokumen/file (PDF, DOC, dll.)"""
     __tablename__ = "document_content"
     
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -178,39 +182,39 @@ class DocumentContent(SQLModel, table=True):
     document_type: Optional[str] = Field(default=None)  # 'pdf', 'doc', 'xls'
     description: Optional[str] = Field(default=None)
     file_size_bytes: Optional[int] = Field(default=None)
-    formatted_rag_text: Optional[str] = Field(default=None)  # For pgai vectorization
-    embedding: Optional[List[float]] = Field(default=None, sa_column=Column(Vector(1024)))
+    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
+    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
     created_at: datetime = Field(default_factory=datetime.utcnow)
     
-    # Relationship
+    # Relasi
     content_item: ContentItem = Relationship(back_populates="document_contents")
     
     @property
     def rag_text(self) -> str:
         """
-        Construct RAG-optimized text for document content.
-        Format: [Document Type] Title | Description | URL
+        Membangun teks yang dioptimalkan untuk RAG untuk konten dokumen.
+        Format: [Tipe Dokumen] Judul | Deskripsi | URL
         """
         parts = []
         
-        # Document type
+        # Tipe dokumen
         doc_type = (self.document_type or "file").upper()
         parts.append(f"[DOKUMEN {doc_type}]")
         
-        # Title (important for document identification)
+        # Judul (penting untuk identifikasi dokumen)
         title = self.title or "Dokumen Tanpa Judul"
         parts.append(f"Judul: {title}")
         
-        # Description/summary
+        # Deskripsi/ringkasan
         if self.description:
             parts.append(f"Deskripsi: {self.description}")
         
-        # File info
+        # Info file
         if self.file_size_bytes:
             size_mb = self.file_size_bytes / (1024 * 1024)
             parts.append(f"Ukuran: {size_mb:.2f} MB")
         
-        # Download link
+        # Link download
         parts.append(f"Download: {self.document_url}")
         
         return "\n".join(parts)
@@ -218,7 +222,7 @@ class DocumentContent(SQLModel, table=True):
     @property
     def rag_text_metadata_only(self) -> str:
         """
-        Version without URL (for pure semantic search).
+        Versi tanpa URL (untuk pencarian semantik murni).
         """
         title = self.title or "Dokumen"
         if self.description:
@@ -227,7 +231,7 @@ class DocumentContent(SQLModel, table=True):
 
 
 class ScrapingLog(SQLModel, table=True):
-    """Audit trail for scraping operations"""
+    """Jejak audit untuk operasi scraping"""
     __tablename__ = "scraping_logs"
     
     id: Optional[int] = Field(default=None, primary_key=True)

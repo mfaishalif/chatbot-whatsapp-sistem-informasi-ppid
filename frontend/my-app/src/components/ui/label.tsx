@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/label.tsx
+ * Deskripsi: Komponen Label untuk elemen formulir.
+ */
 import * as React from "react"
 import * as LabelPrimitive from "@radix-ui/react-label"
 

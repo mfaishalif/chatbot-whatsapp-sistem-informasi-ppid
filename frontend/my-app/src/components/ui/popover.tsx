@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/popover.tsx
+ * Deskripsi: Komponen Popover untuk menampilkan konten mengambang.
+ */
 import * as React from "react"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
 

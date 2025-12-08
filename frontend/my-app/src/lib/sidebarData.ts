@@ -1,4 +1,9 @@
-// Sidebar navigation data
+/**
+ * File: frontend/my-app/src/lib/sidebarData.ts
+ * Deskripsi: Data navigasi untuk sidebar aplikasi.
+ */
+
+// Data navigasi sidebar
 export function getSidebarData(pathname: string) {
   return {
     navMain: [

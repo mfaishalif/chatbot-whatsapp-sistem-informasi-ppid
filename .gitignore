@@ -16,6 +16,7 @@ docker-compose.override.yml
 # Environment
 .env
 .env*.local
+.env.prod
 
 # IDEs
 .vscode/

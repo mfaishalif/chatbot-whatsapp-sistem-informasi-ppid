@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/pages/FormPermohonan.tsx
+ * Deskripsi: Halaman formulir untuk mengajukan permohonan informasi publik baru.
+ */
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -19,7 +23,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 const formSchema = z.object({
   nama: z.string().min(1, "Nama wajib diisi"),
-  nik: z.string().min(6, "NIK minimal 6 digit"),
+  nik: z.string().min(16, "NIK minimal 16 digit"),
   alamat: z.string().min(1, "Alamat wajib diisi"),
   pekerjaan: z.string().min(1, "Pekerjaan wajib diisi"),
   telepon: z.string().min(1, "No. telepon wajib diisi"),
@@ -77,25 +81,25 @@ export default function FormPermohonan() {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/api/permohonan", {
+      const response = await fetch("/api/permohonan", {
         method: "POST",
         body: formData,
       });
 
       if (response.ok) {
-        toast.success("Form submitted successfully!");
+        toast.success("Formulir berhasil dikirim!");
         form.reset();
       } else {
         const errorData = await response.json();
-        toast.error(`Form submission failed: ${errorData.detail || response.statusText}`);
+        toast.error(`Pengiriman formulir gagal: ${errorData.detail || response.statusText}`);
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      toast.error("An error occurred while submitting the form.");
+      toast.error("Terjadi kesalahan saat mengirim formulir.");
     }
   }
 
-  // Helper component for required field label
+  // Komponen pembantu untuk label field wajib
   const RequiredLabel = ({ children }: { children: React.ReactNode }) => (
     <FormLabel className="font-geist font-medium text-[14px] leading-[150%] tracking-[0.5%] text-neutral-900">
       {children}<span style={{ color: '#F50000' }}>*</span>
@@ -112,7 +116,7 @@ export default function FormPermohonan() {
             className="text-start font-inter font-medium text-[20px] leading-[150%] tracking-[1.5%] text-neutral-900"
           >Data Pemohon</h2>
 
-          {/* Name and NIK side by side */}
+          {/* Nama dan NIK berdampingan */}
           <div className="grid grid-cols-2 gap-[29px]">
             <FormField
               control={form.control}
@@ -168,7 +172,7 @@ export default function FormPermohonan() {
             )}
           />
 
-          {/* Pekerjaan and Telepon side by side */}
+          {/* Pekerjaan dan Telepon berdampingan */}
           <div className="grid grid-cols-2 gap-[29px]">
             <FormField
               control={form.control}
@@ -229,7 +233,7 @@ export default function FormPermohonan() {
                 <FormControl>
                   <Input
                     type="file"
-                    accept="image/*,application/pdf"
+                    accept="image/jpeg,image/png,application/pdf"
                     onChange={e => field.onChange(e.target.files)}
                   />
                 </FormControl>
@@ -250,7 +254,7 @@ export default function FormPermohonan() {
                 <FormControl>
                   <Input
                     type="file"
-                    accept="application/pdf,application/msword"
+                    accept="application/pdf,application/msword, image/png, image/jpeg"
                     onChange={e => field.onChange(e.target.files)}
                   />
                 </FormControl>

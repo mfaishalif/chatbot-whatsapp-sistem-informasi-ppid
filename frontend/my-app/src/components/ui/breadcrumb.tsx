@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/breadcrumb.tsx
+ * Deskripsi: Komponen Breadcrumb untuk navigasi hierarki halaman.
+ */
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { ChevronRight, MoreHorizontal } from "lucide-react"
@@ -93,7 +97,7 @@ function BreadcrumbEllipsis({
       {...props}
     >
       <MoreHorizontal className="size-4" />
-      <span className="sr-only">More</span>
+      <span className="sr-only">Lainnya</span>
     </span>
   )
 }

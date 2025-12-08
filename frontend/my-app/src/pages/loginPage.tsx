@@ -1,7 +1,11 @@
+/**
+ * File: frontend/my-app/src/pages/loginPage.tsx
+ * Deskripsi: Halaman login untuk administrator.
+ */
 import { Separator } from "@radix-ui/react-separator"
 import logoPPID from "../assets/logo-PPID-bojonegoro.png"
 import { Button } from "@/components/ui/button"
-// using native inputs here so we can attach refs and key handlers
+// menggunakan input native di sini agar bisa melampirkan ref dan key handler
 import {
   Form,
   FormControl,
@@ -15,11 +19,12 @@ import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { Eye } from "lucide-react"
 import { useState, useRef } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useLocation } from "react-router-dom"
+import { useAuth } from "@/contexts/AuthContext"
 
 const loginSchema = z.object({
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required"),
+  username: z.string().min(1, "Username wajib diisi"),
+  password: z.string().min(1, "Password wajib diisi"),
 })
 
 type LoginFormValues = z.infer<typeof loginSchema>
@@ -28,6 +33,11 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [generalError, setGeneralError] = useState<string | null>(null)
   const navigate = useNavigate()
+  const location = useLocation()
+  const { login } = useAuth()
+
+  // Dapatkan halaman yang ingin dikunjungi, atau default ke /beranda
+  const from = location.state?.from?.pathname || "/beranda"
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -50,16 +60,21 @@ export default function LoginPage() {
       });
 
       if (response.ok) {
-        console.log("Login successful");
-        navigate("/informasi/daftar");
+        console.log("Login berhasil");
+
+        // Gunakan AuthContext untuk mengatur state global (token sekarang ada di cookie)
+        login("cookie-token");
+
+        // Redirect ke halaman yang dituju
+        navigate(from, { replace: true });
       } else {
         const errorData = await response.json();
-        setGeneralError(errorData.detail || "An unknown error occurred");
+        setGeneralError(errorData.detail || "Terjadi kesalahan yang tidak diketahui");
         form.setValue("password", "");
       }
     } catch (error) {
-      setGeneralError("Failed to connect to the server. Please try again later.");
-      console.error("Login error:", error);
+      setGeneralError("Gagal terhubung ke server. Silakan coba lagi nanti.");
+      console.error("Error login:", error);
     }
   }
 
@@ -95,18 +110,18 @@ export default function LoginPage() {
           className="text-neutral-900 font-semibold text-start"
           style={{ lineHeight: "150%", letterSpacing: "0.5%", fontSize: "16px" }}
         >
-          Welcome Back
+          Selamat Datang Kembali
           <span
             className="text-neutral-500 font-medium size-3.5"
           >
-            <br />Login to Your Admin Account
+            <br />Masuk ke Akun Admin Anda
           </span>
         </h1>
 
-        {/* Login Form */}
+        {/* Form Login */}
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-7">
-            {/* General Error Message */}
+            {/* Pesan Error Umum */}
             {generalError && (
               <div className="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm">
                 {generalError}
@@ -127,7 +142,7 @@ export default function LoginPage() {
                         usernameRef.current = e
                       }}
                       autoComplete="off"
-                      placeholder="Enter your username"
+                      placeholder="Masukkan username Anda"
                       onKeyDown={handleEnterOnUsername}
                       className="file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive"
                     />
@@ -154,7 +169,7 @@ export default function LoginPage() {
                         onKeyDown={handleEnterOnPassword}
                         type={showPassword ? "text" : "password"}
                         autoComplete="off"
-                        placeholder="Enter your password"
+                        placeholder="Masukkan password Anda"
                         className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 pr-10"
                       />
                       <button
@@ -177,7 +192,7 @@ export default function LoginPage() {
               type="submit"
               className="w-full bg-neutral-900 text-white hover:bg-neutral-800 font-medium"
             >
-              Login
+              Masuk
             </Button>
           </form>
         </Form>

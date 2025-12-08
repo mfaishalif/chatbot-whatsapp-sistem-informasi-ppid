@@ -1,3 +1,7 @@
+"""
+File: backend/app/core/security.py
+Deskripsi: Utilitas keamanan untuk hashing password dan pembuatan token JWT.
+"""
 from datetime import datetime, timedelta, timezone
 from typing import Any, Union
 
@@ -9,6 +13,16 @@ from app.core.config import settings
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def create_access_token(subject: Union[str, Any], expires_delta: timedelta | None = None) -> str:
+    """
+    Membuat JWT access token.
+    
+    Args:
+        subject: Subjek token (biasanya user ID atau username)
+        expires_delta: Durasi kedaluwarsa opsional
+    
+    Returns:
+        String token JWT yang dienkode
+    """
     if expires_delta:
         expire = datetime.now(timezone.utc) + expires_delta
     else:
@@ -19,7 +33,9 @@ def create_access_token(subject: Union[str, Any], expires_delta: timedelta | Non
     return encoded_jwt
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Memverifikasi password plain text terhadap hash."""
     return pwd_context.verify(plain_password, hashed_password)
 
 def get_password_hash(password: str) -> str:
+    """Menghasilkan hash bcrypt dari password."""
     return pwd_context.hash(password)

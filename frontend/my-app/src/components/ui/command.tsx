@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/command.tsx
+ * Deskripsi: Komponen Command Palette untuk pencarian dan eksekusi perintah.
+ */
 "use client"
 
 import * as React from "react"
@@ -31,7 +35,7 @@ function Command({
 
 function CommandDialog({
   title = "Command Palette",
-  description = "Search for a command to run...",
+  description = "Cari perintah untuk dijalankan...",
   children,
   className,
   showCloseButton = true,

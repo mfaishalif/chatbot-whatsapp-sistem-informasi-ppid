@@ -1,4 +1,7 @@
-// src/components/ui/EmptyState.tsx
+/**
+ * File: frontend/my-app/src/components/ui/EmptyState.tsx
+ * Deskripsi: Komponen UI untuk menampilkan status kosong (tidak ada data).
+ */
 import React from "react";
 import { PackageX } from "lucide-react";
 

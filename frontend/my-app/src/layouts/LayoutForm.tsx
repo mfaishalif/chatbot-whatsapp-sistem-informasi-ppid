@@ -1,13 +1,18 @@
+/**
+ * File: frontend/my-app/src/layouts/LayoutForm.tsx
+ * Deskripsi: Layout untuk halaman formulir dan detail permohonan.
+ */
 import { toast } from "sonner";
 import { ClipboardList, Eye, FileText, Info, Mail, ArrowLeft, Check, X } from "lucide-react"
 import { Outlet, useLocation, useNavigate, useSearchParams, useParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { useState, useEffect } from "react"
 import type { Permohonan } from "@/types/permohonan"
+import ErrorState from "@/components/ui/ErrorState"
 
-// Header selector component - switches between form and detail views
+// Komponen header selector - beralih antara tampilan formulir dan detail
 const Header = ({ meta, isDetailView, onBack }: { meta: FormMeta; isDetailView?: boolean; onBack?: () => void }) => {
-  // Detail view header with back button
+  // Header tampilan detail dengan tombol kembali
   if (isDetailView) {
     return (
       <div className="mb-6">
@@ -17,13 +22,13 @@ const Header = ({ meta, isDetailView, onBack }: { meta: FormMeta; isDetailView?:
           className="w-fit flex items-center gap-2"
         >
           <ArrowLeft className="w-4 h-4" />
-          Previous
+          Kembali
         </Button>
       </div>
     )
   }
 
-  // Form view header with blue container
+  // Header tampilan formulir dengan container biru
   return (
     <div className="bg-blue-700 h-auto lg:h-[256px] p-8 lg:p-16 mb-6">
       <div
@@ -63,14 +68,14 @@ const formMetadata: Record<string, FormMeta> = {
     description: "Lihat rincian lengkap permohonan informasi publik Anda",
     isDetailView: true
   },
-  // Add more form metadata here as needed
+  // Tambahkan metadata formulir lainnya di sini jika diperlukan
 }
 
-// New: InfoBox selector component (detached). Returns the responsive container (lg:col-span-1).
+// Baru: Komponen selector InfoBox (terpisah). Mengembalikan container responsif (lg:col-span-1).
 const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formPath: string; isDetailView?: boolean; onUpdateStatus?: (status: "approved" | "rejected") => void; permohonan?: Permohonan }) => {
   const baseContainer = "border rounded-lg p-6";
 
-  // Detail view info panel with dynamic status-based content
+  // Panel info tampilan detail dengan konten berbasis status dinamis
   if (isDetailView) {
     const statusConfig: Record<string, { displayText: string; color: string; }> = {
       "pending": { displayText: "Menunggu Konfirmasi", color: "text-orange-500" },
@@ -78,7 +83,7 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
       "rejected": { displayText: "Ditolak", color: "text-red-500" },
     };
 
-    const currentStatus = statusConfig[permohonan?.status_permohonan || ""] || { displayText: "Unknown", color: "text-gray-500" };
+    const currentStatus = statusConfig[permohonan?.status_permohonan || ""] || { displayText: "Tidak Diketahui", color: "text-gray-500" };
     const isWaitingStatus = permohonan?.status_permohonan === "pending";
 
     return (
@@ -87,57 +92,44 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
           className={`${baseContainer} bg-blue-50 border-slate-200`}
         >
           <h2
-            className="text-start font-bold text-xl text-blue-700 mb-6"
-            style={{ fontFamily: "inter" }}
+            className="text-start font-bold text-xl text-blue-700 mb-6 font-inter"
           >
             Tindaki Permohonan Informasi
           </h2>
 
           <div className="space-y-4 text-sm">
-            {/* Status List Item */}
+            {/* Item Daftar Status */}
             <div className="flex items-center gap-2">
               <Info className="w-4 h-4 flex-shrink-0" style={{ color: "#3B82F6" }} />
-              <span className="font-bold" style={{ fontFamily: "inter", fontSize: "14px", color: "#3B82F6", fontWeight: 700 }}>
+              <span className="font-bold font-inter text-sm text-[#3B82F6]">
                 Status: <span className={`${currentStatus.color}`}>{currentStatus.displayText}</span>
               </span>
             </div>
 
-            {/* Duration List Item */}
+            {/* Item Daftar Durasi */}
             <div className="flex items-center gap-2">
               <Info className="w-4 h-4 flex-shrink-0" style={{ color: "#3B82F6" }} />
-              <span className="font-bold" style={{ fontFamily: "inter", fontSize: "14px", color: "#3B82F6", fontWeight: 700 }}>
+              <span className="font-bold font-inter text-sm text-[#3B82F6]">
                 {isWaitingStatus ? "Telah Menunggu: " : currentStatus.displayText === "Disetujui" ? "Disetujui dalam" : "Ditolak dalam"} <span>{permohonan?.durasi}</span>
               </span>
             </div>
           </div>
 
-          {/* Action Buttons - only shown for Menunggu Konfirmasi status */}
+          {/* Tombol Aksi - hanya ditampilkan untuk status Menunggu Konfirmasi */}
           {isWaitingStatus && (
             <div className="mt-6 space-y-3">
-              {/* Setuju Button */}
+              {/* Tombol Setuju */}
               <button
-                className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white rounded-md px-4 py-2"
-                style={{
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  lineHeight: "150%",
-                  letterSpacing: "0.5%"
-                }}
+                className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white rounded-md px-4 py-2 text-sm font-medium leading-[150%] tracking-[0.5%]"
                 onClick={() => onUpdateStatus && onUpdateStatus("approved")}
               >
                 <Check className="w-6 h-6" />
                 Setujui Permohonan
               </button>
 
-              {/* Tolak Button */}
+              {/* Tombol Tolak */}
               <button
-                className="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white rounded-md px-4 py-2"
-                style={{
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  lineHeight: "160%",
-                  letterSpacing: "0.5%"
-                }}
+                className="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white rounded-md px-4 py-2 text-sm font-medium leading-[160%] tracking-[0.5%]"
                 onClick={() => onUpdateStatus && onUpdateStatus("rejected")}
               >
                 <X className="w-6 h-6" />
@@ -150,7 +142,7 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
     )
   }
 
-  // Special panel for the "formpermohonan" route
+  // Panel khusus untuk rute "formpermohonan"
   if (formPath === "permohonan-informasi") {
     const steps = [
       { text: "Mengisi data pemohon lengkap (nama, alamat, kontak)", icon: Info },
@@ -184,7 +176,7 @@ const InfoBox = ({ formPath, isDetailView, onUpdateStatus, permohonan }: { formP
     )
   }
 
-  // Default info panel for other routes
+  // Panel info default untuk rute lainnya
   return (
     <div className="lg:col-span-1">
       <div className={`${baseContainer} bg-blue-50 border-blue-200`}>
@@ -222,12 +214,26 @@ export default function LayoutForm() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const formPath = location.pathname.split("/").pop() || ""
+  const formPath = location.pathname.split("/").filter(Boolean).pop() || ""
   const isDetailView = location.pathname.includes("Detail") || location.pathname.includes("detail")
-  const meta = formMetadata[formPath.startsWith("f$") ? "permohonan-informasi" : isDetailView ? "detail" : formPath] || {
-    title: "Form Not Found",
-    description: "The requested form does not exist"
+
+  console.log("DEBUG: pathname:", location.pathname);
+  console.log("DEBUG: formPath:", formPath);
+
+  // Map segmen path URL ke kunci metadata
+  let metaKey = formPath;
+  if (formPath === "permohonan") {
+    metaKey = "permohonan-informasi";
+  } else if (isDetailView) {
+    metaKey = "detail";
   }
+
+  const meta = formMetadata[metaKey] || {
+    title: "Formulir Tidak Ditemukan",
+    description: "Formulir yang diminta tidak ada"
+  }
+
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -236,10 +242,13 @@ export default function LayoutForm() {
         return;
       }
 
+      setLoading(true); // Pastikan loading diset true saat mencoba ulang
+      setError(null); // Reset error saat mencoba ulang
+
       try {
-        const response = await fetch(`http://localhost:8000/api/permohonan/${permohonanId}`);
+        const response = await fetch(`/api/permohonan/${permohonanId}`);
         if (!response.ok) {
-          throw new Error("Failed to fetch data");
+          throw new Error("Gagal mengambil data");
         }
         const result = await response.json();
         setPermohonan(result);
@@ -247,7 +256,7 @@ export default function LayoutForm() {
         if (err instanceof Error) {
           setError(err.message);
         } else {
-          setError("An unknown error occurred");
+          setError("Terjadi kesalahan yang tidak diketahui");
         }
       } finally {
         setLoading(false);
@@ -259,17 +268,21 @@ export default function LayoutForm() {
     } else {
       setLoading(false);
     }
-  }, [permohonanId, isDetailView]);
+  }, [permohonanId, isDetailView, refreshKey]);
 
   const handleBack = () => {
-    navigate(-1)
+    if (permohonan?.status_permohonan === 'pending') {
+      navigate('/permohonan/antrian');
+    } else {
+      navigate('/permohonan/riwayat');
+    }
   }
 
   const handleUpdateStatus = async (status: "approved" | "rejected") => {
     if (!permohonanId) return;
 
     try {
-      const response = await fetch(`http://localhost:8000/api/permohonan/${permohonanId}/status`, {
+      const response = await fetch(`/api/permohonan/${permohonanId}/status`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -278,40 +291,47 @@ export default function LayoutForm() {
       });
 
       if (response.ok) {
-        toast.success(`Permohonan has been ${status}.`);
-        navigate("/AntrianPermohonan");
+        toast.success(`Permohonan telah ${status === "approved" ? "disetujui" : "ditolak"}.`);
+        navigate("/permohonan/antrian");
       } else {
         const errorData = await response.json();
-        toast.error(`Failed to update status: ${errorData.detail || response.statusText}`);
+        toast.error(`Gagal memperbarui status: ${errorData.detail || response.statusText}`);
       }
     } catch (error) {
-      console.error("Error updating status:", error);
-      toast.error("An error occurred while updating the status.");
+      console.error("Error memperbarui status:", error);
+      toast.error("Terjadi kesalahan saat memperbarui status.");
     }
   };
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div>Memuat...</div>;
   }
 
   if (error) {
-    return <div>Error: {error}</div>;
+    return (
+      <div className="min-h-screen bg-white p-6 flex items-start justify-center pt-20">
+        <ErrorState
+          message={error}
+          onRetry={() => setRefreshKey(prev => prev + 1)}
+        />
+      </div>
+    );
   }
 
   return (
     <div className="min-h-screen bg-white p-6">
       <div className="w-full max-w-[1072px] mx-auto">
-        {/* Dynamic Header - changes based on view type */}
+        {/* Header Dinamis - berubah berdasarkan tipe tampilan */}
         <Header meta={meta} isDetailView={isDetailView} onBack={handleBack} />
 
-        {/* Responsive Layout Container */}
+        {/* Container Layout Responsif */}
         <div className="flex flex-col lg:grid lg:grid-cols-3 gap-6">
-          {/* InfoBox — comes second on mobile, third on desktop */}
+          {/* InfoBox — urutan kedua di mobile, ketiga di desktop */}
           <div className="order-2 lg:order-2 lg:col-span-1">
             <InfoBox formPath={formPath} isDetailView={meta.isDetailView} onUpdateStatus={handleUpdateStatus} permohonan={permohonan} />
           </div>
 
-          {/* Form Container — comes third on mobile, second on desktop */}
+          {/* Container Formulir — urutan ketiga di mobile, kedua di desktop */}
           <div className="order-3 lg:order-1 lg:col-span-2">
             <div className="border rounded-lg p-6 bg-white shadow-sm">
               <Outlet context={{ permohonan }} />

@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/pages/DetailPermohonan.tsx
+ * Deskripsi: Komponen untuk menampilkan detail permohonan informasi dalam mode baca-saja (read-only).
+ */
 import { Separator } from "@/components/ui/separator"
 import { MessageCircleQuestion, Download } from "lucide-react"
 import { Input } from "@/components/ui/input"
@@ -19,7 +23,7 @@ import { useEffect } from "react"
 import { useOutletContext } from "react-router-dom"
 import type { Permohonan } from "@/types/permohonan"
 
-// Override disabled styling only for this component
+// Override gaya disabled hanya untuk komponen ini
 const disabledFieldStyles = `
   .detail-permohonan input:disabled,
   .detail-permohonan textarea:disabled {
@@ -87,7 +91,7 @@ export default function DetailPermohonan() {
     }
   }, [permohonan, form]);
 
-  // Helper component for required field label
+  // Komponen pembantu untuk label field wajib
   const RequiredLabel = ({ children }: { children: React.ReactNode }) => (
     <FormLabel>
       {children}<span style={{ color: '#F50000' }}>*</span>
@@ -98,16 +102,7 @@ export default function DetailPermohonan() {
     <main className="max-w-3xl mx-auto p-6 detail-permohonan">
       <style>{disabledFieldStyles}</style>
       <h1
-        style={{
-          fontFamily: "Inter",
-          fontSize: "32px",
-          fontWeight: 500,
-          lineHeight: "150%",
-          letterSpacing: "1.5%",
-          color: "rgb(23, 23, 23)",
-          marginBottom: "24px",
-          textAlign: "start",
-        }}
+        className="font-inter text-[32px] font-medium leading-[150%] tracking-[1.5%] text-neutral-900 mb-6 text-start"
       >
         Form Permohonan Informasi
       </h1>
@@ -115,13 +110,12 @@ export default function DetailPermohonan() {
         <form className="space-y-6">
           <Separator />
           <h2
-            className="text-start text-xl font-medium"
-            style={{ fontFamily: "Inter", lineHeight: "150%", letterSpacing: "1.5%" }}
+            className="text-start text-xl font-medium font-inter leading-[150%] tracking-[1.5%]"
           >
             Data Pemohon
           </h2>
 
-          {/* Name and NIK side by side */}
+          {/* Nama dan NIK berdampingan */}
           <div className="grid grid-cols-2 gap-[29px]">
             <FormField
               control={form.control}
@@ -178,7 +172,7 @@ export default function DetailPermohonan() {
             )}
           />
 
-          {/* Pekerjaan and Telepon side by side */}
+          {/* Pekerjaan dan Telepon berdampingan */}
           <div className="grid grid-cols-2 gap-[29px]">
             <FormField
               control={form.control}
@@ -243,7 +237,7 @@ export default function DetailPermohonan() {
           <FormField
             control={form.control}
             name="ktp"
-            render={({ field }) => (
+            render={() => (
               <FormItem>
                 <RequiredLabel>Upload KTP / Identitas</RequiredLabel>
                 <FormControl>
@@ -265,8 +259,7 @@ export default function DetailPermohonan() {
                   </div>
                 </FormControl>
                 <FormMessage />
-                <span className="text-start text-neutral-500"
-                  style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}
+                <span className="text-start text-neutral-500 font-inter text-sm font-normal leading-[150%] tracking-[0.5%]"
                 >
                   Format: PDF, JPG, PNG. Maksimal 2MB.
                 </span>
@@ -277,7 +270,7 @@ export default function DetailPermohonan() {
           <FormField
             control={form.control}
             name="tor"
-            render={({ field }) => (
+            render={() => (
               <FormItem>
                 <FormLabel>Upload Kerangka Acuan Kerja (KAK) / Term of Reference (ToR) (Opsional)</FormLabel>
                 <FormControl>
@@ -299,8 +292,7 @@ export default function DetailPermohonan() {
                   </div>
                 </FormControl>
                 <FormMessage
-                  className="text-start text-neutral-500"
-                  style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}
+                  className="text-start text-neutral-500 font-inter text-sm font-normal leading-[150%] tracking-[0.5%]"
                 >
                   Format: PDF, DOC, DOCX, JPG, PNG. Maksimal 5MB.
                   <span className="text-blue-500 flex items-center gap-1 mt-1">
@@ -314,8 +306,7 @@ export default function DetailPermohonan() {
 
           <Separator />
           <h2
-            className="text-start text-xl font-medium"
-            style={{ fontFamily: "Inter", lineHeight: "150%", letterSpacing: "1.5%" }}
+            className="text-start text-xl font-medium font-inter leading-[150%] tracking-[1.5%]"
           >
             Rincian Permohonan
           </h2>
@@ -362,8 +353,7 @@ export default function DetailPermohonan() {
 
           <Separator />
           <h2
-            className="text-start text-xl font-medium"
-            style={{ fontFamily: "Inter", lineHeight: "150%", letterSpacing: "1.5%" }}
+            className="text-start text-xl font-medium font-inter leading-[150%] tracking-[1.5%]"
           >
             Cara Memperoleh Informasi
           </h2>
@@ -378,15 +368,15 @@ export default function DetailPermohonan() {
                   <RadioGroup value={field.value} className="flex flex-col">
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="tertulis" id={`${field.name}-tertulis`} />
-                      <label htmlFor={`${field.name}-tertulis`} className="select-none" style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}>Melihat/membaca</label>
+                      <label htmlFor={`${field.name}-tertulis`} className="select-none font-inter text-sm font-normal leading-[150%] tracking-[0.5%]">Melihat/membaca</label>
                     </div>
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="lisan" id={`${field.name}-lisan`} />
-                      <label htmlFor={`${field.name}-lisan`} className="select-none" style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}>Mendengarkan</label>
+                      <label htmlFor={`${field.name}-lisan`} className="select-none font-inter text-sm font-normal leading-[150%] tracking-[0.5%]">Mendengarkan</label>
                     </div>
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="salinan" id={`${field.name}-salinan`} />
-                      <label htmlFor={`${field.name}-salinan`} className="select-none" style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}>Memperoleh salinan informasi</label>
+                      <label htmlFor={`${field.name}-salinan`} className="select-none font-inter text-sm font-normal leading-[150%] tracking-[0.5%]">Memperoleh salinan informasi</label>
                     </div>
                   </RadioGroup>
                 </FormControl>
@@ -405,23 +395,23 @@ export default function DetailPermohonan() {
                   <RadioGroup value={field.value} className="flex flex-col">
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="ambil" id={`${field.name}-ambil`} />
-                      <label htmlFor={`${field.name}-ambil`} className="select-none" style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}>Mengambil langsung</label>
+                      <label htmlFor={`${field.name}-ambil`} className="select-none font-inter text-sm font-normal leading-[150%] tracking-[0.5%]">Mengambil langsung</label>
                     </div>
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="kurir" id={`${field.name}-kurir`} />
-                      <label htmlFor={`${field.name}-kurir`} className="select-none" style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}>Kurir</label>
+                      <label htmlFor={`${field.name}-kurir`} className="select-none font-inter text-sm font-normal leading-[150%] tracking-[0.5%]">Kurir</label>
                     </div>
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="pos" id={`${field.name}-pos`} />
-                      <label htmlFor={`${field.name}-pos`} className="select-none" style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}>Pos</label>
+                      <label htmlFor={`${field.name}-pos`} className="select-none font-inter text-sm font-normal leading-[150%] tracking-[0.5%]">Pos</label>
                     </div>
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="faksimili" id={`${field.name}-faksimili`} />
-                      <label htmlFor={`${field.name}-faksimili`} className="select-none" style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}>Faksimili</label>
+                      <label htmlFor={`${field.name}-faksimili`} className="select-none font-inter text-sm font-normal leading-[150%] tracking-[0.5%]">Faksimili</label>
                     </div>
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="email" id={`${field.name}-email`} />
-                      <label htmlFor={`${field.name}-email`} className="select-none" style={{ fontFamily: "Inter", fontSize: "14px", fontWeight: 400, lineHeight: "150%", letterSpacing: "0.5%" }}>Email</label>
+                      <label htmlFor={`${field.name}-email`} className="select-none font-inter text-sm font-normal leading-[150%] tracking-[0.5%]">Email</label>
                     </div>
                   </RadioGroup>
                 </FormControl>

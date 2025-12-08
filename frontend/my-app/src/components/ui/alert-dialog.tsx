@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/alert-dialog.tsx
+ * Deskripsi: Komponen Alert Dialog untuk menampilkan pesan peringatan atau konfirmasi.
+ */
 import * as React from "react"
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 

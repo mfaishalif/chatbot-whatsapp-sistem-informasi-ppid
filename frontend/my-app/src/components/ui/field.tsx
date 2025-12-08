@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/field.tsx
+ * Deskripsi: Komponen Field untuk tata letak formulir yang terstruktur.
+ */
 import { useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 

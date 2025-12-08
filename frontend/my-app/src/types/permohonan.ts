@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/types/permohonan.ts
+ * Deskripsi: Definisi tipe data untuk entitas Permohonan dan Berkas.
+ */
 export type Permohonan = {
   id_permohonan: number;
   nama_lengkap: string;

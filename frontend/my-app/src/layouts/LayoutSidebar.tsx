@@ -1,4 +1,8 @@
-import { Outlet, useLocation } from "react-router-dom"
+/**
+ * File: frontend/my-app/src/layouts/LayoutSidebar.tsx
+ * Deskripsi: Layout utama dengan sidebar navigasi dan breadcrumb.
+ */
+import { Outlet, useLocation, Link } from "react-router-dom"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import { Separator } from "@/components/ui/separator"
@@ -12,7 +16,7 @@ interface BreadcrumbPath {
   isStandalone: boolean
 }
 
-// Breadcrumb configuration mapping
+// Konfigurasi pemetaan breadcrumb
 const breadcrumbConfig: Record<string, BreadcrumbPath> = {
   "/": { parent: undefined, current: "Beranda", isStandalone: true },
   "/beranda": { parent: undefined, current: "Beranda", isStandalone: true },
@@ -26,12 +30,17 @@ const breadcrumbConfig: Record<string, BreadcrumbPath> = {
 }
 
 function getBreadcrumb(pathname: string): BreadcrumbPath {
-  // Check exact match in config
-  if (breadcrumbConfig[pathname]) {
-    return breadcrumbConfig[pathname]
+  // Normalisasi pathname: hapus slash di akhir jika bukan root, dan ubah ke huruf kecil
+  const normalizedPath = (pathname.length > 1 && pathname.endsWith('/')
+    ? pathname.slice(0, -1)
+    : pathname).toLowerCase();
+
+  // Cek kecocokan tepat di konfigurasi
+  if (breadcrumbConfig[normalizedPath]) {
+    return breadcrumbConfig[normalizedPath]
   }
 
-  // Check for detail routes
+  // Cek untuk rute detail
   if (pathname.startsWith("/permohonan/detail/")) {
     return {
       parent: "Kelola Permohonan Informasi",
@@ -50,7 +59,7 @@ function getBreadcrumb(pathname: string): BreadcrumbPath {
     }
   }
 
-  // Search in sidebar data for matching routes
+  // Cari di data sidebar untuk rute yang cocok
   const sidebarData = getSidebarData(pathname)
   for (const group of sidebarData.navMain) {
     for (const item of group.items) {
@@ -76,11 +85,11 @@ export default function Sidebar() {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-screen">
+      <div className="min-h-screen flex w-full">
         <AppSidebar />
 
-        {/* force main to stretch */}
-        <main className="flex-1 w-full p-6 flex flex-col">
+        {/* paksa main untuk merenggang */}
+        <main className="flex-1 w-full p-4 flex flex-col min-w-0">
           <div className="self-start mb-4 flex items-center gap-2">
             <SidebarTrigger className="-ml-1" />
             <Separator orientation="vertical" className="h-4" />
@@ -96,8 +105,10 @@ export default function Sidebar() {
                   <>
                     <BreadcrumbItem className="hidden md:block">
                       {breadcrumb.parentUrl ? (
-                        <BreadcrumbLink href={breadcrumb.parentUrl} className="hover:text-foreground cursor-pointer">
-                          {breadcrumb.parent}
+                        <BreadcrumbLink asChild className="hover:text-foreground cursor-pointer">
+                          <Link to={breadcrumb.parentUrl}>
+                            {breadcrumb.parent}
+                          </Link>
                         </BreadcrumbLink>
                       ) : (
                         <span className="text-muted-foreground">{breadcrumb.parent}</span>
@@ -113,7 +124,7 @@ export default function Sidebar() {
             </Breadcrumb>
           </div>
 
-          {/* Outlet must also be full width */}
+          {/* Outlet juga harus full width */}
           <div className="flex-1 w-full overflow-x-auto">
             <Outlet />
           </div>

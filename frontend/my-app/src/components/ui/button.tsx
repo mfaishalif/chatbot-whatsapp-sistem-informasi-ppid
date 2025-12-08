@@ -1,3 +1,7 @@
+/**
+ * File: frontend/my-app/src/components/ui/button.tsx
+ * Deskripsi: Komponen Button standar dengan berbagai varian.
+ */
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
