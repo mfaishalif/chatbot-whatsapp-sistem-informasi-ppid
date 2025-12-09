@@ -1,0 +1,23 @@
+use_case: Lihat Beranda (Dashboard)
+actor: Admin (PPID)
+purpose: Menyajikan ringkasan aktivitas sistem (statistik, grafik tren, quick actions) untuk memudahkan monitoring dan aksi cepat.
+preconditions:
+  - Admin sudah login
+postconditions:
+  - Admin dapat menavigasi ke halaman terkait dari kartu / tabel
+  - Data ringkasan tercatat (analytics)
+main_flow:
+  - Admin membuka halaman Beranda
+  - Sistem mengambil ringkasan statistik: jumlah permohonan baru, akan melewati batas waktu, total KB, statistik bulan ini
+  - Sistem mengambil data untuk grafik tren (permohonan per hari/minggu)
+  - Sistem mengambil 5 permohonan terbaru dan 5 KB terbaru untuk tabel quick actions
+  - Sistem menampilkan kartu info, grafik tren, tabel aksi cepat
+alternative_flows:
+  - A1: Data belum tersedia -> tampilkan placeholder / skeleton + tombol "Refresh"
+  - A2: Sebagian endpoint gagal -> tampilkan data yang berhasil + toast error
+metrics:
+  - waktu load beranda
+  - frekuensi klik quick action
+  - accuracy data counts vs DB
+security_considerations:
+  - jangan expose isi dokumen melalui API summary endpoint; hanya metadata/links

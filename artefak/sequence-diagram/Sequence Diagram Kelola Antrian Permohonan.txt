@@ -1,0 +1,34 @@
+@startuml
+title Sequence: Proses Persetujuan Permohonan
+
+actor Admin
+participant Frontend as "Dashboard (UI)"
+participant Backend as "API Server"
+participant DB as "Database"
+participant Notif as "WhatsApp Service"
+
+Admin -> Frontend: buka Antrian Permohonan
+Frontend -> Backend: GET /api/permohonan?status=menunggu
+Backend -> DB: query permohonan (status=menunggu)
+DB --> Backend: hasil daftar permohonan
+Backend --> Frontend: JSON daftar permohonan
+Frontend --> Admin: render tabel
+
+Admin -> Frontend: klik "Lihat Detail" (tiket #123)
+Frontend -> Backend: GET /api/permohonan/123
+Backend -> DB: fetch permohonan #123
+DB --> Backend: data permohonan
+Backend --> Frontend: JSON detail
+Frontend --> Admin: tampilkan Halaman Detail
+
+Admin -> Frontend: klik "Setujui"
+Frontend -> Backend: POST /api/permohonan/123/approve {adminId}
+Backend -> DB: update permohonan.status = 'Disetujui', move to riwayat, insert audit_log
+DB --> Backend: OK
+Backend -> Notif: POST /notify {phone, template: approved, tiket:123}
+Notif --> Backend: queued / sent (or error)
+Backend --> Frontend: 200 OK {status: Disetujui}
+Frontend --> Admin: tampilkan notifikasi sukses & update tabel
+
+note over Backend,Notif: jika Notif error -> log dan mark for retry
+@enduml
