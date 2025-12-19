@@ -1,0 +1,41 @@
+@startuml
+title Activity Diagram: Login Admin
+
+|Admin PPID|
+start
+:Buka Halaman Login;
+:Input Username & Password;
+:Klik Tombol 'Masuk';
+
+|Sistem PPID|
+:Validasi input data;
+if (Data Lengkap?) then (Ya)
+    :Cari user by username;
+    if (User Ditemukan?) then (Ya)
+        :Verifikasi password (Hash);
+        if (Password Valid?) then (Ya)
+            :Generate Access Token;
+            :Simpan Token di Cookie/Storage;
+            :Redirect ke Dashboard;
+            |Admin PPID|
+            :Tampil Halaman Dashboard;
+            stop
+        else (Tidak)
+            |Sistem PPID|
+            :Return Error 'Password Salah';
+        endif
+    else (Tidak)
+        |Sistem PPID|
+        :Return Error 'User Tidak Ditemukan';
+    endif
+else (Tidak)
+    |Sistem PPID|
+    :Tampilkan Validasi Error;
+endif
+
+|Admin PPID|
+:Tampilkan Pesan Error;
+:Tetap di Halaman Login;
+stop
+
+@enduml

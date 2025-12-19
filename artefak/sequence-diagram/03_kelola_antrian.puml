@@ -1,0 +1,32 @@
+@startuml
+autonumber
+skinparam style strictuml
+
+actor "Admin PPID" as Admin
+box "Frontend (React)" #FAFAFA
+    boundary "AntrianPage" as ListUI
+    boundary "DetailPermohonan" as DetailUI
+end box
+box "Backend (FastAPI)" #F0FFF0
+    control "PermohonanController" as Ctrl
+    entity "Permohonan Model" as Model
+end box
+
+== View List ==
+Admin -> ListUI ++: Open Antrian Menu
+ListUI -> Ctrl ++: GET /api/permohonan?status=pending
+Ctrl -> Model ++: filter_by_status('pending')
+return list_permohonan
+return JSON List
+ListUI --> Admin --: Display Table
+
+== View Detail ==
+Admin -> ListUI: Click 'Detail'
+ListUI -> DetailUI ++: Navigate to Detail
+DetailUI -> Ctrl ++: GET /api/permohonan/{id}
+Ctrl -> Model ++: find_by_id(id)
+return permohonan_data
+return JSON Detail
+DetailUI --> Admin --: Show Read-Only Form
+note right: Detail View only (No Approve Action in System)
+@enduml

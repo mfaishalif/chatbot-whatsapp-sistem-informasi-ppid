@@ -1,0 +1,36 @@
+@startuml
+autonumber
+skinparam style strictuml
+
+actor "Admin PPID" as Admin
+box "Frontend (React)" #FAFAFA
+    boundary "InformasiPage" as ListUI
+    boundary "FormInformasi" as FormUI
+end box
+box "Backend (FastAPI)" #F0FFF0
+    control "InformasiController" as Ctrl
+    entity "Informasi Model" as Model
+    control "RAG Service" as RAG
+end box
+
+== Add Information ==
+Admin -> FormUI ++: Input New Information
+FormUI -> Ctrl ++: POST /api/informasi
+Ctrl -> Model ++: create_informasi()
+return new_id
+Ctrl -> RAG ++: update_index(new_content)
+return success
+return 201 Created
+FormUI --> Admin --: Show Success Alert
+
+== Edit Information ==
+Admin -> ListUI: Click Edit
+ListUI -> FormUI ++: Load Data
+FormUI -> Ctrl ++: PUT /api/informasi/{id}
+Ctrl -> Model ++: update_informasi()
+return success
+Ctrl -> RAG ++: reindex_content(id)
+return success
+return 200 OK
+FormUI --> Admin --: Show Success Alert
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+autonumber
+skinparam style strictuml
+
+actor "Admin PPID" as Admin
+box "Frontend (React)" #FAFAFA
+    boundary "DashboardPage" as UI
+end box
+box "Backend (FastAPI)" #F0FFF0
+    control "DashboardController" as Ctrl
+    entity "Permohonan Model" as PModel
+    entity "Log Model" as LogModel
+end box
+
+Admin -> UI ++: Open Dashboard
+par Fetch Stats
+    UI -> Ctrl ++: GET /api/dashboard/stats
+    Ctrl -> PModel ++: count_by_status()
+    return counts
+    return {total, pending, done}
+else Fetch Activity
+    UI -> Ctrl ++: GET /api/dashboard/activity
+    Ctrl -> LogModel ++: get_recent_activity()
+    return logs
+    return activity_data
+end
+UI --> Admin --: Render Charts & Stats
+@enduml

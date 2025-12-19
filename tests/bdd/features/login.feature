@@ -1,22 +1,18 @@
-Feature: Autentikasi Admin
-  Sebagai seorang Admin,
-  Saya harus bisa login ke dashboard
-  Agar saya dapat mengelola sistem PPID.
+Feature: Log Masuk Admin
+  As an Administrator
+  I want to login to the system
+  So that I can access the dashboard and manage the system
 
-  Background:
-    Given Admin berada di halaman login
+  Scenario: Successful Login with Valid Credentials
+    Given admin navigates to the login page
+    When admin enters valid "username" and "password"
+    And admin clicks the "Masuk" button
+    Then admin should be redirected to the dashboard page
+    And admin should see the header "Selamat Datang Kembali"
 
-  Scenario: Admin login dengan kredensial yang valid
-    When Admin memasukkan username "admin"
-    And Admin memasukkan password "password"
-    And Admin menekan tombol "Login"
-    Then Admin berhasil masuk
-    And Admin diarahkan ke halaman "Dashboard"
-
-  Scenario: Admin login dengan kredensial yang salah
-    When Admin memasukkan username "invalid"
-    And Admin memasukkan password "invalid"
-    And Admin menekan tombol "Login"
-    Then Admin gagal masuk
-    And Admin tetap berada di halaman login
-    And Admin melihat pesan error "Invalid username or password"
+  Scenario: Failed Login with Invalid Credentials
+    Given admin navigates to the login page
+    When admin enters invalid credentials
+    And admin clicks the "Masuk" button
+    Then admin should stay on the login page
+    And admin should see an error notification
