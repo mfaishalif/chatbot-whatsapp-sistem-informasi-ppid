@@ -1,0 +1,36 @@
+Feature: Kelola Antrian Permohonan
+  Sebagai Admin PPID
+  Saya ingin melihat dan menindaklanjuti permohonan yang masuk
+  Supaya setiap permohonan mendapat keputusan dan pemberitahuan yang tepat waktu
+
+  Background:
+    Given Admin telah login ke dashboard
+
+  Scenario: Melihat daftar antrian permohonan
+    Given Terdapat 3 permohonan baru dengan status "Menunggu Konfirmasi"
+    When Admin menavigasi ke halaman "Antrian Permohonan"
+    Then Admin melihat tabel berisi 3 permohonan
+    And Setiap baris menampilkan "Nomor Tiket", "Nama Pemohon", "Status", "Lama Menunggu"
+    And Ada tombol "Lihat Detail" pada setiap baris
+
+  Scenario: Menyetujui permohonan dari antrian
+    Given Admin berada di "Antrian Permohonan"
+    When Admin memilih permohonan dan membuka "Halaman Detail Permohonan (Antrian)"
+    And Admin menekan tombol "Setujui"
+    Then Status permohonan berubah menjadi "Disetujui"
+    And Permohonan dipindahkan ke "Riwayat Permohonan"
+    And Sistem mengirimkan notifikasi WhatsApp ke pemohon dengan pesan "Permohonan Anda telah disetujui"
+
+  Scenario: Menolak permohonan dari antrian
+    Given Admin berada di "Antrian Permohonan"
+    When Admin membuka detail permohonan dan menekan tombol "Tolak"
+    And Admin mengisi alasan penolakan di modal konfirmasi
+    Then Status permohonan berubah menjadi "Ditolak"
+    And Permohonan dipindahkan ke "Riwayat Permohonan"
+    And Sistem mengirimkan notifikasi WhatsApp ke pemohon dengan alasan penolakan
+
+  Scenario: Admin membatalkan aksi persetujuan/penolakan
+    Given Admin sedang melihat modal konfirmasi
+    When Admin menekan "Batal"
+    Then Tidak ada perubahan status
+    And Admin tetap berada di halaman detail

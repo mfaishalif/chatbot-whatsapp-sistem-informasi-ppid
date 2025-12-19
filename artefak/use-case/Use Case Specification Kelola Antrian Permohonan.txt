@@ -1,0 +1,31 @@
+use_case: Kelola Antrian Permohonan
+actor: Admin (PPID)
+purpose: Meninjau, menindaklanjuti, dan memindahkan permohonan dari antrian ke riwayat (disetujui / ditolak). Mengirim notifikasi ke pemohon via WhatsApp ketika status berubah.
+preconditions:
+  - Admin sudah login dan memiliki hak akses "kelola permohonan"
+  - Terdapat setidaknya 1 permohonan berstatus "Menunggu Konfirmasi"
+postconditions:
+  - Permohonan yang diproses berpindah ke riwayat dengan status akhir (Disetujui / Ditolak)
+  - Pemohon menerima notifikasi WhatsApp sesuai hasil keputusan
+main_flow:
+  - Admin membuka halaman "Antrian Permohonan"
+  - Sistem menampilkan daftar permohonan Menunggu Konfirmasi (sortable, paginasi)
+  - Admin memilih satu baris -> klik "Lihat Detail"
+  - Sistem menampilkan Halaman Detail Permohonan (read-only) dengan tombol aksi: Setujui, Tolak
+  - Admin menekan "Setujui" atau "Tolak"
+  - Sistem memvalidasi aksi, memperbarui status di DB, memindahkan entri ke Riwayat, mencatat audit log
+  - Sistem memicu layanan notifikasi WhatsApp untuk menginformasikan pemohon
+alternative_flows:
+  - A1: Admin membatalkan tindakan pada modal konfirmasi -> tidak ada perubahan status
+  - A2: Notifikasi WhatsApp gagal -> sistem mencatat kegagalan dan menandai permohonan untuk retry / alert
+  - A3: Data file (KTP/TOR) tidak bisa diunduh -> admin diberi opsi "Download ulang" / "Lihat di viewer"
+error_handling:
+  - Jika update DB gagal -> tampilkan error, jangan ubah status; log error
+  - Jika admin kehilangan sesi -> redirect ke login
+metrics:
+  - waktu rata-rata penanganan antrian
+  - jumlah permohonan disetujui / ditolak per hari
+  - rasio keberhasilan pengiriman notifikasi
+security_considerations:
+  - akses ke file upload harus melalui signed-url / proteksi agar hanya admin & pemohon yang dapat mengunduh
+  - audit log untuk setiap perubahan status

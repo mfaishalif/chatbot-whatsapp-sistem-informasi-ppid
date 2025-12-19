@@ -1,0 +1,52 @@
+@startuml
+title Activity: Kelola Antrian Permohonan
+
+|Admin|
+start
+:Masuk ke "Antrian Permohonan";
+|Sistem|
+:Ambil daftar permohonan (status = Menunggu Konfirmasi);
+:Render tabel antrian;
+|Admin|
+:Klik "Lihat Detail" pada satu permohonan;
+|Sistem|
+:Ambil detail permohonan dari DB;
+:Render Halaman Detail Permohonan;
+|Admin|
+if (Menekan "Setujui"?) then (ya)
+  :Klik "Setujui";
+  |Sistem|
+  :Tampilkan modal konfirmasi;
+  |Admin|
+  :Konfirmasi "Setujui";
+  |Sistem|
+  :Update status -> "Disetujui";
+  :Pindahkan permohonan ke Riwayat;
+  fork
+    :Kirim notifikasi WhatsApp (Disetujui);
+  fork again
+    :Catat audit log;
+  end fork
+  :Tampilkan pesan sukses;
+else (tidak)
+  if (Menekan "Tolak"?) then (ya)
+    :Klik "Tolak";
+    |Sistem|
+    :Tampilkan modal alasan penolakan;
+    |Admin|
+    :Masukkan alasan -> Konfirmasi;
+    |Sistem|
+    :Update status -> "Ditolak";
+    :Pindahkan permohonan ke Riwayat;
+    fork
+      :Kirim notifikasi WhatsApp (Ditolak + alasan);
+    fork again
+      :Catat audit log;
+    end fork
+    :Tampilkan pesan sukses;
+  else (tidak)
+    :Tutup / kembali ke tabel antrian;
+  endif
+endif
+stop
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title Activity: Lihat Beranda (Dashboard)
+
+|Admin|
+start
+:Login berhasil;
+:Klik menu "Beranda";
+|Frontend|
+:Render skeleton/loading state;
+|Frontend|
+->|Backend| : Request /api/dashboard/summary
+|Backend|
+:Ambil statistik (permohonan baru, deadline dekat, total KB);
+:Ambil data tren permohonan;
+:Ambil 5 permohonan terbaru & 5 KB terbaru;
+|DB|
+:Query tables (permohonan, kb, stats);
+DB --> Backend: results
+Backend --> Frontend: JSON summary
+|Frontend|
+:Render Kartu Informasi;
+:Render Grafik Tren;
+:Render Tabel Permohonan Terbaru;
+:Render Tabel KB Terbaru;
+|Admin|
+:Melihat ringkasan & aksi cepat;
+if (Klik "Lihat Detail"?) then (ya)
+  -> Frontend: navigasi ke halaman detail permohonan
+else (tidak)
+  :Tetap di Beranda;
+endif
+stop
+@enduml
