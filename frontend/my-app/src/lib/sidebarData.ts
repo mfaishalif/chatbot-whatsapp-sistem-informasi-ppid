@@ -17,7 +17,7 @@ export function getSidebarData(pathname: string) {
         ],
       },
       {
-        title: "Kelola KnowledgeBase",
+        title: "Kelola Informasi",
         url: "#",
         icon: "Globe",
         items: [

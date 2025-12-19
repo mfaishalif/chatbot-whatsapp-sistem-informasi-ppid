@@ -242,7 +242,7 @@ export default function KelolaScraping() {
       <div className="flex flex-col gap-[24px] items-start text-start">
         <div>
           <h1 className="font-inter font-medium text-[32px] leading-[150%] tracking-[1.5%] text-neutral-900">
-            Otomatisasi Perbaruan KnowledgeBase
+            Otomatisasi Perbaruan Basis Pengetahuan
           </h1>
         </div>
 

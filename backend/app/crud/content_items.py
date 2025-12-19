@@ -84,16 +84,45 @@ def update_embedding(session: Session, item: Any, model_name: str = "bge-m3:late
     
     table_name = item.__tablename__
     
+    
+    # Gunakan host dari environment variable atau default ke internal docker network
+    import os
+    import requests
+    db_ollama_host = os.getenv("OLLAMA_DB_HOST", "http://ollama:11434")
+    
+    # Cek konektivitas ke Ollama sebelum memicu fungsi DB
+    # Ini mencegah hanging lama jika Ollama mati/stop
+    try:
+        # Panggil endpoint version atau tags yang ringan
+        # Note: db_ollama_host di sini adalah yang bisa diakses oleh DATABASE container?
+        # Salah. db_ollama_host adalah yang dipakai oleh pgai di dalam database.
+        # Kita tidak bisa cek konektivitas DB ke Ollama dari sini (API container) dengan mudah 
+        # kecuali API container juga punya akses ke Ollama host yang sama.
+        # Di docker network, 'ollama' resolve ke IP yang sama.
+        # Jadi kita bisa cek dari sini.
+        ollama_url = db_ollama_host.replace("http://host.docker.internal", "http://ollama") 
+        # Jika db_ollama_host pakai host.docker.internal, di linux container mungkin beda, 
+        # tapi asumsi user pakai .env.prod standar 'http://ollama:11434'.
+        
+        # Simple timeout check (1 second)
+        requests.get(f"{ollama_url}/api/version", timeout=1) 
+    except Exception:
+        print(f"Warning: Ollama tidak dapat dihubungi di {db_ollama_host}. Skipping embedding untuk item {item.id}.")
+        return
+
     query = text(f"""
         UPDATE {table_name}
-        SET embedding = ai.ollama_embed(:model, :text, host => 'http://host.docker.internal:11434')
+        SET embedding = ai.ollama_embed(:model, :text, host => :host)
         WHERE id = :id
     """)
     
     try:
-        session.exec(query, params={"model": model_name, "text": rag_text, "id": item.id})
+        # Gunakan timeout statement level jika didukung, atau andalkan catch global di atas
+        # Postgres tidak punya query timeout per statement yang mudah diatur dari sini tanpa session config
+        session.exec(query, params={"model": model_name, "text": rag_text, "id": item.id, "host": db_ollama_host})
         session.commit()
     except Exception as e:
+        session.rollback() # CRITICAL: Reset aborted transaction so further DB ops don't fail
         print(f"Error menghasilkan embedding untuk {table_name} {item.id}: {e}")
         # Jangan gagalkan seluruh operasi, cukup log error
 

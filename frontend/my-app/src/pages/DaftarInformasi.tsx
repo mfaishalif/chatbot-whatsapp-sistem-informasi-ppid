@@ -4,18 +4,23 @@
  */
 import { useState, useEffect } from "react"
 import type { ColumnDef, PaginationState } from "@tanstack/react-table"
-import { ArrowUpDown, Pencil, Globe, ClipboardList, CalendarPlus } from "lucide-react"
+import { ArrowUpDown, Pencil, Globe, ClipboardList, CalendarPlus, User, Tag } from "lucide-react"
 import EmptyState from "@/components/ui/EmptyState"
 import ErrorState from "@/components/ui/ErrorState"
 import { Link } from "react-router-dom"
 import { DataTable } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 
 type Informasi = {
   id: number
   title: string
+  content: string
   category: string | null
   source_url: string
+  published_date: string | null
+  author: string | null
+  tags: string[]
   scraped_at: string
   is_manual_input: boolean
 }
@@ -126,13 +131,38 @@ export default function KelolaInformasi() {
           </Button>
         )
       },
-      cell: ({ row }) => (
-        <div className="w-full overflow-x-auto whitespace-nowrap pb-1 custom-scrollbar">
-          <div className="text-left">{row.getValue("category") || "-"}</div>
-        </div>
-      ),
+      cell: ({ row }) => {
+        const category = row.getValue("category") as string | null
+        return (
+          <div className="text-left">
+            {category ? (
+              <Badge variant="secondary" className="font-normal">
+                <Tag className="h-3 w-3 mr-1" />
+                {category}
+              </Badge>
+            ) : (
+              <span className="text-muted-foreground">-</span>
+            )}
+          </div>
+        )
+      },
       size: 200,
       minSize: 150,
+    },
+    {
+      accessorKey: "author",
+      header: "Penulis",
+      cell: ({ row }) => {
+        const author = row.getValue("author") as string | null
+        return (
+          <div className="flex items-center gap-2">
+            <User className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+            <span className="truncate">{author || "-"}</span>
+          </div>
+        )
+      },
+      size: 180,
+      minSize: 120,
     },
     {
       accessorKey: "source_url",

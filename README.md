@@ -1,142 +1,424 @@
-# PPID WhatsApp Chatbot
+# 🤖 PPID Bojonegoro WhatsApp Chatbot
 
-## Description
+Sistem chatbot WhatsApp untuk layanan informasi publik PPID (Pejabat Pengelola Informasi dan Dokumentasi) Kabupaten Bojonegoro.
 
-This system is designed to streamline the process of information requests between **Users (information requesters)** and **Admins (information providers)** through an interactive chatbot. With this approach, communication flows become faster, more structured, and properly documented.
+## 📋 Deskripsi
 
----
-
-## System Usage Flow
-
-### User (Information Requester)
-
-1. **General Inquiry via Chatbot**  
-   - If the information is available → the chatbot directly provides the answer.  
-   - If the information is not available, or if the user wishes to submit an information request → the chatbot directs the user to the request form.  
-
-2. **Form Submission Options**  
-   - **Manual:** The chatbot provides a registration link to the request form for the user to complete independently.  
-   - **Guided (Interactive):** The chatbot asks the form questions step-by-step and automatically submits the responses to the system.  
-
-3. **Receiving the Request Outcome**  
-   - If approved → the user receives the requested document/information through the chatbot.  
-   - If rejected → the user receives the reason for rejection as delivered by the chatbot.  
+Sistem ini dirancang untuk mempermudah proses permohonan informasi publik antara **Pemohon** dan **Admin PPID** melalui chatbot WhatsApp yang interaktif. Dengan pendekatan ini, komunikasi menjadi lebih cepat, terstruktur, dan terdokumentasi dengan baik.
 
 ---
 
-### Admin (Information Provider)
+## 🏗️ Arsitektur Sistem
 
-1. **Access the Admin Dashboard** to view the list of incoming information requests.  
-2. **Process Requests:**  
-   - **Approve:** The admin uploads the requested document/information, which is then forwarded to the chatbot for delivery to the user.  
-   - **Reject:** The admin provides a reason for rejection, which the chatbot communicates to the user.  
-3. **Manage Information Database:**  
-   - Admins can add, update, or remove information available to the chatbot through the web dashboard.  
+```
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│   WhatsApp      │────▶│  WhatsApp       │────▶│   PostgreSQL    │
+│   (User)        │     │  Service        │     │   + pgvector    │
+└─────────────────┘     └────────┬────────┘     └─────────────────┘
+                                 │
+                        ┌────────▼────────┐     ┌─────────────────┐
+                        │   Ollama LLM    │     │     Redis       │
+                        │   (AI Engine)   │     │   (Session)     │
+                        └─────────────────┘     └─────────────────┘
 
----
-
-## Core System Components
-
-- **Chatbot** → The main interaction channel between users and the system.  
-- **Information Request Form** → Used by users to submit formal information requests.  
-- **Admin Dashboard** → A management interface for processing requests and maintaining the information database.  
-- **Request Documentation** → Every request and response is logged for auditing and transparency purposes.  
-
----
-
-## Benefits
-
-- **For Users:** Simplifies the process of requesting information with clear guidance.  
-- **For Admins:** Provides an efficient, centralized dashboard for managing requests.  
-- **For Organizations:** Ensures transparency, accountability, and efficiency in public information services.  
-
----
-
-## Technical Setup
-
-### 1. Production Setup (Full Docker)
-This mode runs all services (Frontend, Backend, Database, Redis, Ollama, Scraper, WhatsApp) in Docker containers.
-
-**Prerequisites:**
-- Docker & Docker Compose
-- Environment file `.env.prod`
-
-**Steps:**
-1. **Configure Environment:**
-   Copy `.env.prod.example` to `.env.prod` and adjust values (secret keys, credentials).
-   ```bash
-   cp .env.prod.example .env.prod
-   ```
-
-2. **Run with Docker Compose:**
-   ```bash
-   docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
-   ```
-
-3. **Access:**
-   - Frontend: `http://localhost`
-   - API Docs: `http://localhost/api/docs`
-
----
-
-### 2. Development Setup (Hybrid Mode)
-This mode runs infrastructure (DB, Redis) in Docker, while Backend and Frontend run locally for hot-reloading.
-
-**Prerequisites:**
-- Python 3.12+ & pip
-- Node.js 18+ & npm
-- Docker & Docker Compose
-
-**Step 1: Start Infrastructure (DB & Redis)**
-Start PostgreSQL and Redis containers. Ollama is optional (disabled by default in dev).
-```bash
-docker compose -f docker-compose.dev.yml up -d
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│   Frontend      │────▶│   Backend API   │────▶│   Scraper       │
+│   (React/Vite)  │     │   (FastAPI)     │     │   Service       │
+└─────────────────┘     └─────────────────┘     └─────────────────┘
 ```
 
-**Step 2: Setup Backend**
-1. Navigate to backend:
-   ```bash
-   cd backend
-   ```
-2. Create virtual environment & install dependencies:
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # Linux/Mac
-   # .venv\Scripts\activate   # Windows
-   pip install -r requirements.txt
-   ```
-3. Setup Environment Variables:
-   Create `.env.local` (ensure `DATABASE_URL` points to localhost):
-   ```bash
-   cp .env.local.example .env.local
-   ```
-4. Run Database Migrations (Fix for "relation does not exist"):
-   ```bash
-   # Enable pgvector extension (if first time)
-   docker exec chatbot-whatsapp-ppid-db-1 psql -U postgres -d chatbot_db -c "CREATE EXTENSION IF NOT EXISTS vector;"
-   
-   # Run migrations
-   python -m alembic upgrade head
-   ```
-5. Start Backend Server:
-   ```bash
-   uvicorn app.main:app --reload
+### Komponen Utama:
+
+| Service | Teknologi | Deskripsi |
+|---------|-----------|-----------|
+| **Frontend** | React + Vite | Dashboard admin untuk kelola permohonan |
+| **Backend** | FastAPI (Python) | REST API untuk frontend |
+| **WhatsApp Service** | FastAPI + LangGraph | Chatbot AI untuk WhatsApp |
+| **Scraper Service** | FastAPI + Playwright | Scraping knowledge base dari website PPID |
+| **Database** | PostgreSQL + pgvector | Penyimpanan data dan vector embeddings |
+| **Cache** | Redis | Session management chatbot |
+| **AI Engine** | Ollama (Llama 3.2) | LLM untuk intent classification dan RAG |
+
+---
+
+## 🚀 Alur Penggunaan
+
+### Untuk Pemohon (User)
+
+1. **Tanya Informasi via Chatbot**
+   - Jika informasi tersedia → chatbot langsung menjawab
+   - Jika belum tersedia → diarahkan ke form permohonan
+
+2. **Pengisian Form Permohonan**
+   - **Manual:** Chatbot memberikan link form untuk diisi sendiri
+   - **Dipandu (Interaktif):** Chatbot menanyakan satu-per-satu dan mengisi otomatis
+
+3. **Menerima Hasil Permohonan**
+   - Disetujui → dokumen/informasi dikirim via chatbot
+   - Ditolak → alasan penolakan disampaikan via chatbot
+
+### Untuk Admin PPID
+
+1. Akses **Dashboard Admin** untuk melihat daftar permohonan
+2. Proses permohonan (Approve/Reject)
+3. Kelola Knowledge Base melalui fitur scraping
+
+---
+
+## 💻 Setup Development (Local)
+
+### Prasyarat
+
+| Software | Minimum Version | Cek Instalasi |
+|----------|-----------------|---------------|
+| Docker | 24.0+ | `docker --version` |
+| Docker Compose | 2.20+ | `docker compose version` |
+| Python | 3.12+ | `python --version` |
+| Node.js | 18+ | `node --version` |
+| Git | 2.0+ | `git --version` |
+
+### Instalasi Docker
+
+<details>
+<summary><b>🐧 Linux (Ubuntu/Debian)</b></summary>
+
+```bash
+# Update package index
+sudo apt update
+
+# Install dependencies
+sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
+
+# Add Docker GPG key
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+# Add Docker repository
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# Install Docker
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+
+# Add user to docker group (logout/login required)
+sudo usermod -aG docker $USER
+
+# Verify installation
+docker --version
+docker compose version
+```
+</details>
+
+<details>
+<summary><b>🍎 macOS</b></summary>
+
+```bash
+# Install Docker Desktop via Homebrew
+brew install --cask docker
+
+# Atau download dari: https://www.docker.com/products/docker-desktop
+
+# Buka Docker Desktop dan tunggu sampai running
+# Verify installation
+docker --version
+docker compose version
+```
+</details>
+
+<details>
+<summary><b>🪟 Windows</b></summary>
+
+1. **Install WSL2 (jika belum):**
+   ```powershell
+   wsl --install
    ```
 
-**Step 3: Setup Frontend**
-1. Navigate to frontend:
-   ```bash
-   cd frontend/my-app
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start Dev Server:
-   ```bash
-   npm run dev
-   ```
-4. Access: `http://localhost:5173`
+2. **Download Docker Desktop:**
+   - Kunjungi: https://www.docker.com/products/docker-desktop
+   - Download dan install Docker Desktop for Windows
 
-**Note on Proxy Errors:**
-Since `scraper-service` and `whatsapp-service` are not running in this minimal dev setup, you may see proxy errors in the terminal (`ECONNREFUSED`). The frontend Dashboard has been updated to handle these gracefully (showing "Offline" status) without crashing.
+3. **Konfigurasi Docker Desktop:**
+   - Buka Docker Desktop → Settings → General
+   - Pastikan "Use WSL 2 based engine" dicentang
+   - Settings → Resources → WSL Integration → Enable untuk distro WSL kamu
+
+4. **Verify di WSL/PowerShell:**
+   ```bash
+   docker --version
+   docker compose version
+   ```
+</details>
+
+---
+
+### Step 1: Clone Repository
+
+```bash
+git clone https://github.com/your-org/chatbot-whatsapp-ppid.git
+cd chatbot-whatsapp-ppid
+```
+
+### Step 2: Jalankan Infrastructure (Docker)
+
+```bash
+# Jalankan PostgreSQL, Redis, dan Ollama
+docker compose -f docker-compose.dev.yml up -d
+
+# Pastikan containers running
+docker ps
+```
+
+### Step 3: Setup Backend
+
+<details>
+<summary><b>🐧 Linux / 🍎 macOS</b></summary>
+
+```bash
+# Masuk ke folder backend
+cd backend
+
+# Buat virtual environment
+python3 -m venv .venv
+
+# Aktifkan virtual environment
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Copy environment file
+cp .env.local.example .env.local
+
+# Jalankan migrasi database
+docker exec chatbot-whatsapp-ppid-db-1 psql -U postgres -d chatbot_db -c "CREATE EXTENSION IF NOT EXISTS vector;"
+python -m alembic upgrade head
+
+# Jalankan server
+uvicorn app.main:app --reload --port 8000
+```
+</details>
+
+<details>
+<summary><b>🪟 Windows (PowerShell/CMD)</b></summary>
+
+```powershell
+# Masuk ke folder backend
+cd backend
+
+# Buat virtual environment
+python -m venv .venv
+
+# Aktifkan virtual environment
+.venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Copy environment file
+copy .env.local.example .env.local
+
+# Jalankan migrasi database
+docker exec chatbot-whatsapp-ppid-db-1 psql -U postgres -d chatbot_db -c "CREATE EXTENSION IF NOT EXISTS vector;"
+python -m alembic upgrade head
+
+# Jalankan server
+uvicorn app.main:app --reload --port 8000
+```
+</details>
+
+Backend berjalan di: `http://localhost:8000`
+API Docs: `http://localhost:8000/docs`
+
+### Step 4: Setup Frontend
+
+```bash
+# Masuk ke folder frontend
+cd frontend/my-app
+
+# Install dependencies
+npm install
+
+# Jalankan development server
+npm run dev
+```
+
+Frontend berjalan di: `http://localhost:5173`
+
+---
+
+## 🏭 Setup Production
+
+### Prasyarat
+- Server dengan Docker & Docker Compose
+- Domain dengan SSL certificate
+- WhatsApp Business API credentials
+
+### Step 1: Konfigurasi Environment
+
+```bash
+# Copy example file
+cp .env.prod.example .env.prod
+
+# Edit dengan nilai production
+nano .env.prod
+```
+
+Isi variabel berikut:
+```bash
+# Database
+POSTGRES_USER=ppid_admin
+POSTGRES_PASSWORD=your_secure_password
+POSTGRES_DB=ppid_db
+
+# WhatsApp API (dari Meta Developer Console)
+WHATSAPP_ACCESS_TOKEN=your_access_token
+WHATSAPP_PHONE_NUMBER_ID=your_phone_id
+WHATSAPP_VERIFY_TOKEN=your_verify_token
+
+# Security
+SECRET_KEY=$(openssl rand -hex 32)
+ALLOW_ORIGINS=["https://yourdomain.com"]
+```
+
+### Step 2: Jalankan dengan Docker Compose
+
+```bash
+# Build dan jalankan semua services
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+
+# Cek status
+docker compose -f docker-compose.prod.yml ps
+
+# Lihat logs
+docker compose -f docker-compose.prod.yml logs -f
+```
+
+### Step 3: Konfigurasi Nginx (Reverse Proxy)
+
+Contoh konfigurasi untuk domain dengan SSL:
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name yourdomain.com;
+
+    ssl_certificate /path/to/cert.pem;
+    ssl_certificate_key /path/to/key.pem;
+
+    location / {
+        proxy_pass http://localhost:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location /webhook {
+        proxy_pass http://localhost:8001;
+        proxy_set_header Host $host;
+    }
+}
+```
+
+### Step 4: Setup WhatsApp Webhook
+
+1. Buka [Meta for Developers](https://developers.facebook.com)
+2. Buat/pilih WhatsApp Business App
+3. Setup Webhook:
+   - Callback URL: `https://yourdomain.com/webhook`
+   - Verify Token: sama dengan `WHATSAPP_VERIFY_TOKEN`
+4. Subscribe ke events: `messages`
+
+---
+
+## 🧪 Testing
+
+### Jalankan Test Suite
+
+```bash
+cd backend
+source .venv/bin/activate
+
+# Test RAG Accuracy
+python tests/test_rag_accuracy.py
+
+# Test Registration Flow
+python tests/test_registration_flow.py
+
+# Test File Upload
+python tests/test_file_upload.py
+```
+
+### Interactive Chat CLI
+
+```bash
+# Dari root project
+python chat_cli.py
+```
+
+Commands dalam CLI:
+- `/reset` - Reset session
+- `/status` - Lihat status registrasi
+- `/upload ktp <path>` - Upload KTP
+- `/upload tor <path>` - Upload TOR
+- `/quit` - Keluar
+
+---
+
+## 📁 Struktur Folder
+
+```
+chatbot-whatsapp-ppid/
+├── backend/              # REST API (FastAPI)
+│   ├── app/
+│   ├── alembic/          # Database migrations
+│   └── tests/
+├── frontend/             # Dashboard Admin (React)
+│   └── my-app/
+├── whatsapp_service/     # Chatbot Service (LangGraph)
+│   └── app/
+│       ├── chatbot/
+│       │   ├── nodes/    # Intent, RAG, Registration
+│       │   └── utils/    # Redis, File handler
+│       └── api/
+├── scraper_service/      # Knowledge Base Scraper
+├── nginx/                # Nginx config
+├── docker-compose.dev.yml
+├── docker-compose.prod.yml
+└── chat_cli.py           # Interactive CLI
+```
+
+---
+
+## 🔧 Troubleshooting
+
+### Error: "relation does not exist"
+```bash
+# Enable pgvector extension
+docker exec chatbot-whatsapp-ppid-db-1 psql -U postgres -d chatbot_db -c "CREATE EXTENSION IF NOT EXISTS vector;"
+
+# Run migrations
+cd backend && python -m alembic upgrade head
+```
+
+### Error: "Cannot connect to Ollama"
+```bash
+# Pastikan Ollama container running
+docker ps | grep ollama
+
+# Cek logs
+docker logs chatbot-whatsapp-ppid-ollama-1
+```
+
+### Error: "ECONNREFUSED" di Frontend
+Ini normal di development mode karena tidak semua service berjalan. Dashboard akan menampilkan status "Offline" untuk service yang tidak aktif.
+
+---
+
+## 📞 Kontak
+
+- **Email:** ppid@bojonegorokab.go.id
+- **Website:** https://ppid.bojonegorokab.go.id
+
+---
+
+## 📄 Lisensi
+
+© 2024 PPID Kabupaten Bojonegoro. All rights reserved.

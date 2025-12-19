@@ -156,12 +156,12 @@ async def get_chatbot_status(session: Session = Depends(get_db)):
     """
     Mendapatkan status engine RAG dan vector store.
     """
-    from app.models.content_items import DocumentContent
+    from app.models.content_items import ContentItem
     from sqlalchemy import func
     
     try:
-        # Hitung total vektor (dokumen)
-        vector_count = session.query(func.count(DocumentContent.id)).scalar()
+        # Hitung total item konten (informasi terindeks)
+        vector_count = session.query(func.count(ContentItem.id)).scalar()
         
         return {
             "status": "ready",

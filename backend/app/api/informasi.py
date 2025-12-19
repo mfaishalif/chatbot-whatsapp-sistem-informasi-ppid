@@ -1,21 +1,20 @@
 """
 File: backend/app/api/informasi.py
-Deskripsi: Endpoint untuk mengelola Informasi/Knowledge Base (CRUD).
+Deskripsi: Endpoint untuk mengelola Informasi (CRUD).
 """
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 from typing import List, Any
 from app.db.database import get_db
 from app.models.content_items import ContentItem, TextContent
-from app.schemas.knowledge_base import KnowledgeBaseResponse
-from app.schemas.informasi import InformasiCreate
+from app.schemas.informasi import InformasiCreate, InformasiResponse, PaginatedInformasiResponse
 from app.crud.content_items import get_or_create_content_item, create_text_content
 
 router = APIRouter(tags=["informasi"])
 
 def map_content_to_response(item: ContentItem) -> dict:
     """
-    Helper untuk memetakan ContentItem ke format KnowledgeBaseResponse.
+    Helper untuk memetakan ContentItem ke format InformasiResponse.
     """
     response = {
         "id": item.id,
@@ -51,14 +50,14 @@ def map_content_to_response(item: ContentItem) -> dict:
         
     return response
 
-@router.post("/informasi", response_model=KnowledgeBaseResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/informasi", response_model=InformasiResponse, status_code=status.HTTP_201_CREATED)
 def create_manual_informasi(
     *,
     session: Session = Depends(get_db),
     informasi_in: InformasiCreate
 ):
     """
-    Membuat item informasi/knowledge base baru dari input manual.
+    Membuat item informasi baru dari input manual.
     """
     try:
         # Buat ContentItem
@@ -95,19 +94,16 @@ def create_manual_informasi(
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Gagal membuat informasi: {str(e)}")
 
-from app.schemas.knowledge_base import KnowledgeBaseResponse, PaginatedKnowledgeBaseResponse
 from sqlmodel import func
 
-# ... imports ...
-
-@router.get("/informasi", response_model=PaginatedKnowledgeBaseResponse)
+@router.get("/informasi", response_model=PaginatedInformasiResponse)
 def get_all_informasi(
     session: Session = Depends(get_db),
     skip: int = 0,
     limit: int = 10
 ):
     """
-    Mendapatkan semua item informasi/knowledge base dengan pagination.
+    Mendapatkan semua item informasi dengan pagination.
     """
     # Hitung total item
     count_statement = select(func.count(ContentItem.id))
@@ -119,9 +115,9 @@ def get_all_informasi(
     
     items = [map_content_to_response(item) for item in results]
     
-    return PaginatedKnowledgeBaseResponse(items=items, total=total)
+    return PaginatedInformasiResponse(items=items, total=total)
 
-@router.get("/informasi/{informasi_id}", response_model=KnowledgeBaseResponse)
+@router.get("/informasi/{informasi_id}", response_model=InformasiResponse)
 def get_informasi_by_id(informasi_id: int, session: Session = Depends(get_db)):
     """
     Mendapatkan informasi spesifik berdasarkan ID.
@@ -131,7 +127,7 @@ def get_informasi_by_id(informasi_id: int, session: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Informasi tidak ditemukan")
     return map_content_to_response(item)
 
-@router.put("/informasi/{informasi_id}", response_model=KnowledgeBaseResponse)
+@router.put("/informasi/{informasi_id}", response_model=InformasiResponse)
 def update_informasi(
     *,
     session: Session = Depends(get_db),
@@ -139,7 +135,7 @@ def update_informasi(
     informasi_in: InformasiCreate
 ):
     """
-    Memperbarui item informasi/knowledge base.
+    Memperbarui item informasi.
     """
     item = session.get(ContentItem, informasi_id)
     if not item:
@@ -182,14 +178,14 @@ def update_informasi(
     session.refresh(item)
     return map_content_to_response(item)
 
-@router.delete("/informasi/{informasi_id}", response_model=KnowledgeBaseResponse)
+@router.delete("/informasi/{informasi_id}", response_model=InformasiResponse)
 def delete_informasi(
     *,
     session: Session = Depends(get_db),
     informasi_id: int
 ):
     """
-    Menghapus item informasi/knowledge base.
+    Menghapus item informasi.
     """
     item = session.get(ContentItem, informasi_id)
     if not item:

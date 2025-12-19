@@ -15,15 +15,16 @@ from langchain_core.messages import AIMessage
 
 def basa_basi_node(state: ChatState) -> dict:
     """Node untuk merespons sapaan atau basa-basi."""
-    return {"messages": [AIMessage(content="Halo! Saya adalah asisten virtual PPID Bojonegoro, siap membantu Anda terkait akses informasi publik. Ada yang bisa saya bantu?")]}
+    return {"messages": [AIMessage(content="Hai! 👋 Aku asisten virtual PPID Bojonegoro. Ada yang bisa kubantu soal informasi publik? 😊")]}
 
 def ambigu_node(state: ChatState) -> dict:
     """Node untuk menangani intent yang tidak dikenali atau ambigu."""
-    return {"messages": [AIMessage(content="Maaf, saya kurang mengerti maksud Anda. Bisa tolong perjelas permintaan Anda?")]}
+    return {"messages": [AIMessage(content="Hmm, aku kurang paham maksudnya nih 🤔\n\nKamu bisa bilang:\n• *Tanya info* - untuk bertanya\n• *Daftar permohonan* - untuk mengajukan permohonan\n• *Cek status* - untuk cek status permohonan")]}
     
 def partial_data_node(state: ChatState) -> dict:
     """Node untuk menangani input data parsial di luar konteks registrasi."""
-    return {"messages": [AIMessage(content="Saya mendeteksi Anda mengirimkan data yang mirip dengan formulir permohonan. Untuk mendaftar secara resmi, Anda harus memulai sesi registrasi terlebih dahulu.\n\nApakah Anda ingin mengisi formulir online secara manual atau ingin saya pandu melalui chat ini?")]}
+    return {"messages": [AIMessage(content="Sepertinya kamu mau kirim data permohonan ya? 📝\n\nUntuk daftar secara resmi, mulai sesi registrasi dulu dengan ketik: *Daftar permohonan*\n\nAtau mau langsung via web? Klik: ppid.bojonegorokab.go.id/form-permohonan")]}
+
 
 # ... (existing imports)
 

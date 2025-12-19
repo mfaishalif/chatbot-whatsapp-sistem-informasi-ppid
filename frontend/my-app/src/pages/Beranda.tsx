@@ -233,7 +233,7 @@ export default function Beranda() {
           title="Informasi Terindeks"
           value={systemStatus.vectorCount}
           icon={Search}
-          description="Knowledge base RAG"
+          description="Basis Pengetahuan RAG"
         />
       </div>
 

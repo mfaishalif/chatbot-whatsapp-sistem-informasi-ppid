@@ -66,7 +66,9 @@ export default function TambahkanInformasi() {
         body: JSON.stringify(payload),
       });
 
+      console.log('Response status:', response.status); // DEBUG LOG
       if (response.ok) {
+        console.log('Toast success triggering...'); // DEBUG LOG
         toast.success('Informasi berhasil ditambahkan!');
         setFormData({
           namaInformasi: '',
@@ -320,7 +322,8 @@ export default function TambahkanInformasi() {
             <div className="flex flex-col gap-6">
               <Button
                 type="submit"
-                disabled={!isFormValid}
+                // disabled={!isFormValid} // Allow click to show validation toast
+
                 className="w-full h-10 font-inter font-medium flex items-center justify-center gap-2"
                 style={{
                   backgroundColor: isFormValid ? 'rgb(0, 0, 0)' : 'rgb(155, 155, 155)',

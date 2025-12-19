@@ -8,19 +8,19 @@ from app.chatbot.state import ChatState, RegistrationData
 from langchain_core.messages import AIMessage
 
 QUESTIONS = [
-    "Silakan ketik Nama Lengkap Anda (sesuai KTP):",
-    "Silakan ketik NIK Anda (16 digit angka):",
-    "Silakan ketik Alamat lengkap Anda:",
-    "Silakan ketik Pekerjaan Anda:",
-    "Silakan ketik Email aktif Anda:",
-    "Silakan ketik Nomor HP/WhatsApp aktif Anda:",
-    "Rincian Informasi apa yang Anda butuhkan?",
-    "Apa tujuan penggunaan informasi tersebut?",
-    "Bagaimana cara Anda ingin memperoleh informasi? (Ketik 'Melihat', 'Mendengarkan', atau 'Salinan')",
-    "Bagaimana cara Anda ingin mendapatkan salinan? (Ketik 'Langsung', 'Kurir', 'Pos', 'Faksimili', atau 'Email')",
-    "Upload KTP (Ketik 'upload:ktp:namafile.jpg:base64data' atau 'skip' jika tidak bisa upload via chat)",
-    "Upload Term of Reference - Opsional (Ketik 'upload:tor:namafile.pdf:base64data' atau 'skip')",
-    "Konfirmasi" # Langkah khusus
+    "📝 Boleh tau *nama lengkap* kamu? (sesuai KTP ya)",
+    "🔢 Sekarang, ketik *NIK* kamu (16 digit angka di KTP)",
+    "🏠 Alamat lengkap kamu dimana?",
+    "💼 Apa pekerjaan kamu saat ini?",
+    "📧 Email aktif yang bisa dihubungi?",
+    "📱 Nomor HP/WhatsApp aktif kamu?",
+    "📋 Informasi apa yang kamu butuhkan? Ceritakan dengan detail ya",
+    "🎯 Untuk apa informasi ini akan digunakan?",
+    "📖 Mau dapat informasinya dengan cara apa?\n   • Ketik *Melihat* - untuk lihat langsung\n   • Ketik *Salinan* - untuk dapat copy-nya",
+    "📬 Salinannya mau dikirim lewat mana?\n   • *Langsung* - ambil di kantor\n   • *Email* - kirim via email\n   • *Kurir/Pos* - dikirim ke alamat",
+    "📷 Sekarang upload foto KTP kamu.\n   (Ketik *skip* kalau mau upload nanti via web)",
+    "📄 Ada dokumen pendukung/proposal? (Opsional)\n   (Ketik *skip* kalau tidak ada)",
+    "Konfirmasi"
 ]
 
 KEYS = [
@@ -64,7 +64,7 @@ def validate_input(step: int, content: str) -> tuple[bool, str]:
         extracted = extract_data("nik", content)
         if extracted:
             return True, extracted
-        return False, "NIK harus berupa 16 digit angka. Silakan coba lagi."
+        return False, "🤔 Hmm, NIK harus 16 digit angka ya.\nContoh: 3522012345678901\n\nCoba ketik ulang NIK kamu:"
             
     elif step == 2: # Alamat
         cleaned = extract_data("alamat", content)
@@ -78,13 +78,13 @@ def validate_input(step: int, content: str) -> tuple[bool, str]:
         extracted = extract_data("email", content)
         if extracted:
             return True, extracted
-        return False, "Format email tidak valid. Silakan coba lagi."
+        return False, "📧 Ups, format emailnya belum tepat.\nContoh: nama@gmail.com\n\nCoba ketik ulang email kamu:"
             
     elif step == 5: # No HP
         extracted = extract_data("phone", content)
         if extracted:
             return True, extracted
-        return False, "Nomor HP harus berupa angka dan valid. Silakan coba lagi."
+        return False, "📱 Hmm, nomor HPnya belum valid.\nContoh: 081234567890\n\nCoba ketik ulang ya:"
             
     elif step == 6: # Rincian
         cleaned = extract_data("rincian_informasi", content)
@@ -102,7 +102,7 @@ def validate_input(step: int, content: str) -> tuple[bool, str]:
         elif "salinan" in content.lower():
             return True, "Mendapatkan Salinan Informasi"
         else:
-            return False, "Mohon pilih 'Melihat', 'Mendengarkan', atau 'Salinan'."
+            return False, "🤔 Ketik salah satu ya:\n• *Melihat* - lihat langsung\n• *Salinan* - dapat copy-nya"
             
     elif step == 9: # Cara Mendapat
         if "langsung" in content.lower():
@@ -116,7 +116,7 @@ def validate_input(step: int, content: str) -> tuple[bool, str]:
         elif "email" in content.lower():
             return True, "Email"
         else:
-            return False, "Mohon pilih 'Langsung', 'Kurir', 'Pos', 'Faksimili', atau 'Email'."
+            return False, "🤔 Ketik salah satu ya:\n• *Langsung* - ambil di kantor\n• *Email* - kirim via email\n• *Kurir/Pos* - dikirim ke alamat"
     elif step == 10: # KTP Upload
         # Format: upload:ktp:filename.jpg:base64data
         # Atau: skip
@@ -126,17 +126,17 @@ def validate_input(step: int, content: str) -> tuple[bool, str]:
         if content.startswith("upload:"):
             parts = content.split(":", 3)
             if len(parts) != 4:
-                return False, "Format upload salah. Gunakan: upload:ktp:namafile.jpg:base64data"
+                return False, "😅 Format upload-nya kurang tepat.\nCoba: upload:ktp:foto.jpg:base64data\n\nAtau ketik *skip* kalau mau upload nanti"
             
             _, file_type, filename, base64_data = parts
             
             if file_type != "ktp":
-                return False, "Tipe file harus 'ktp'"
+                return False, "🔄 Tipe file harus *ktp* ya.\nFormat: upload:ktp:foto.jpg:base64data"
             
             # Kita akan memproses file di logika utama
             return True, content
         else:
-            return False, "Mohon upload file dengan format: upload:ktp:namafile.jpg:base64data atau ketik 'skip'"
+            return False, "📷 Untuk upload KTP:\n• Ketik: upload:ktp:foto.jpg:base64data\n• Atau ketik *skip* kalau mau upload nanti via web"
             
     elif step == 11: # TOR Upload (Opsional)
         # Selalu izinkan skip untuk field opsional
@@ -146,16 +146,16 @@ def validate_input(step: int, content: str) -> tuple[bool, str]:
         if content.startswith("upload:"):
             parts = content.split(":", 3)
             if len(parts) != 4:
-                return False, "Format upload salah. Gunakan: upload:tor:namafile.pdf:base64data"
+                return False, "😅 Format upload-nya kurang tepat.\nCoba: upload:tor:proposal.pdf:base64data\n\nAtau ketik *skip* kalau tidak ada dokumen pendukung"
             
             _, file_type, filename, base64_data = parts
             
             if file_type != "tor":
-                return False, "Tipe file harus 'tor'"
+                return False, "🔄 Tipe file harus *tor* ya.\nFormat: upload:tor:proposal.pdf:base64data"
             
             return True, content
         else:
-            return False, "Mohon upload file dengan format: upload:tor:namafile.pdf:base64data atau ketik 'skip'"
+            return False, "📄 Untuk upload dokumen pendukung:\n• Ketik: upload:tor:proposal.pdf:base64data\n• Atau ketik *skip* kalau tidak ada"
             
     return True, content
 
@@ -182,26 +182,22 @@ def format_confirmation(data: RegistrationData) -> str:
 
 # --- Registration Preview ---
 REGISTRATION_PREVIEW = """
-📋 *Persiapan Permohonan Informasi*
+👋 *Hai! Mau ajukan permohonan informasi?*
 
-Sebelum memulai, pastikan Anda telah menyiapkan:
-1. *Foto KTP* (Wajib)
-2. *Term of Reference/Proposal* (Opsional, jika ada)
+Sebelum mulai, siapin dulu ya:
+📷 Foto KTP (wajib)
+📄 Proposal/TOR (opsional)
 
-Kami akan menanyakan data berikut:
-1. Nama Lengkap
-2. NIK (16 digit)
-3. Alamat
-4. Pekerjaan
-5. Email
-6. Nomor HP/WA
-7. Rincian Informasi yang Dibutuhkan
-8. Tujuan Penggunaan Informasi
-9. Cara Memperoleh Informasi (Melihat/Salinan)
-10. Cara Mendapat Salinan (Email/Langsung/Pos)
+Nanti aku akan tanya beberapa data:
+• Nama, NIK, Alamat
+• Pekerjaan, Email, No HP
+• Detail informasi yang dibutuhkan
+• Tujuan penggunaan
 
-Apakah Anda sudah siap melanjutkan?
-(Ketik *'Lanjut'* atau *'Siap'* untuk memulai, atau *'Batal'* jika tidak jadi)
+Tenang, prosesnya cepat kok! ⏱️
+
+*Sudah siap?*
+Ketik *Lanjut* untuk mulai, atau *Batal* kalau belum siap
 """
 
 def registration_node(state: ChatState) -> dict:
@@ -225,7 +221,8 @@ def registration_node(state: ChatState) -> dict:
             "rincian_informasi": None, "tujuan_penggunaan": None, 
             "cara_memperoleh": None, "cara_mendapat": None,
             "ktp_file": None, "tor_file": None,
-            "step": -1 # Mulai di Intro/Preview
+            "step": -1, # Mulai di Intro/Preview
+            "is_editing": False
         }
         
         # Jika intent adalah "registrasi_umum" atau "registrasi_pandu", tampilkan preview dulu
@@ -343,15 +340,12 @@ def registration_node(state: ChatState) -> dict:
                      break
 
         if target_step is not None:
+            # Jika user sedang di konfirmasi atau setelahnya, set mode editing
+            # Agar setelah edit, kembali ke konfirmasi
+            if step >= len(KEYS):
+                reg_data["is_editing"] = True
+            
             reg_data["step"] = target_step
-            # Jika kita lompat, kita mungkin ingin set is_editing=True agar user kembali ke konfirmasi?
-            # Atau biarkan mereka lanjut dari sana? 
-            # "Ganti" menyiratkan koreksi. Jika mereka di step 5 dan bilang "ganti nama" (step 0),
-            # mereka mungkin ingin memperbaiki nama lalu lompat kembali ke 5? 
-            # Atau ulangi semuanya dari 0?
-            # Alur standar: Jika mereka lompat balik, mereka ulangi dari sana.
-            # Tapi jika mereka di Konfirmasi (step=len), mereka sedang mengedit.
-            # Mari asumsikan ulangi dari sana untuk kesederhanaan, KECUALI mereka di konfirmasi.
             
             return {
                 "messages": [AIMessage(content=f"Baik, silakan masukkan {KEYS[target_step].replace('_', ' ').title()} baru:")],

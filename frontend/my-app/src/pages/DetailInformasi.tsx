@@ -104,10 +104,17 @@ export default function DetailInformasi() {
     }
     setIsSaving(true);
     try {
+      const payload = {
+        ...formData,
+        tanggalTerbit: formData.tanggalTerbit || null,
+        penulis: formData.penulis || null,
+        sumber: null, // Asumsikan sumber tidak diupdate di form ini, atau tambahkan field
+      };
+
       const response = await fetch(`${API_BASE_URL}/informasi/${informasiId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
       if (!response.ok) {
         const errorData = await response.json();

@@ -22,53 +22,57 @@ import { Toaster } from "@/components/ui/sonner"
 import { AuthProvider } from "./contexts/AuthContext"
 import ProtectedRoute from "./components/ProtectedRoute"
 
+import { ThemeProvider } from "next-themes";
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <Toaster position="top-center" />
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          {/* Rute Publik: Login */}
-          <Route path="/login" element={
-            <div className="min-h-screen min-w-screen flex items-center justify-center bg-neutral-100">
-              <LoginPage />
-            </div>
-          } />
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <Toaster position="top-center" />
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            {/* Rute Publik: Login */}
+            <Route path="/login" element={
+              <div className="min-h-screen min-w-screen flex items-center justify-center bg-neutral-100">
+                <LoginPage />
+              </div>
+            } />
 
-          {/* Rute Publik: Formulir */}
-          <Route path="/form" element={<Form />}>
-            <Route path="permohonan" element={<FormPermohonan />} />
-          </Route>
-
-          {/* Rute Terlindungi */}
-          <Route element={<ProtectedRoute />}>
-            {/* Rute Sidebar */}
-            <Route element={<Sidebar />}>
-              <Route path="/" element={<Beranda />} />
-              <Route path="/beranda" element={<Beranda />} />
-
-              {/* Grup Permohonan */}
-              <Route path="/permohonan">
-                <Route path="antrian" element={<AntrianPermohonan />} />
-                <Route path="riwayat" element={<RiwayatPermohonan />} />
-                <Route path="buat" element={<FormPermohonan />} />
-                <Route element={<Form />}>
-                  <Route path="detail/:id" element={<DetailPermohonan />} />
-                </Route>
-              </Route>
-
-              {/* Grup Informasi */}
-              <Route path="/informasi">
-                <Route path="daftar" element={<DaftarInformasi />} />
-                <Route path="tambah" element={<TambahkanInformasi />} />
-                <Route path="detail/:informasiId" element={<DetailInformasi />} />
-              </Route>
-
-              <Route path="/kelola-scraping" element={<KelolaScraping />} />
+            {/* Rute Publik: Formulir */}
+            <Route path="/form" element={<Form />}>
+              <Route path="permohonan" element={<FormPermohonan />} />
             </Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+
+            {/* Rute Terlindungi */}
+            <Route element={<ProtectedRoute />}>
+              {/* Rute Sidebar */}
+              <Route element={<Sidebar />}>
+                <Route path="/" element={<Beranda />} />
+                <Route path="/beranda" element={<Beranda />} />
+
+                {/* Grup Permohonan */}
+                <Route path="/permohonan">
+                  <Route path="antrian" element={<AntrianPermohonan />} />
+                  <Route path="riwayat" element={<RiwayatPermohonan />} />
+                  <Route path="buat" element={<FormPermohonan />} />
+                  <Route element={<Form />}>
+                    <Route path="detail/:id" element={<DetailPermohonan />} />
+                  </Route>
+                </Route>
+
+                {/* Grup Informasi */}
+                <Route path="/informasi">
+                  <Route path="daftar" element={<DaftarInformasi />} />
+                  <Route path="tambah" element={<TambahkanInformasi />} />
+                  <Route path="detail/:informasiId" element={<DetailInformasi />} />
+                </Route>
+
+                <Route path="/kelola-scraping" element={<KelolaScraping />} />
+              </Route>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   </React.StrictMode>
 )

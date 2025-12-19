@@ -52,7 +52,7 @@ function getBreadcrumb(pathname: string): BreadcrumbPath {
 
   if (pathname.startsWith("/informasi/detail/")) {
     return {
-      parent: "Kelola KnowledgeBase",
+      parent: "Kelola Informasi",
       current: "Detail Informasi",
       parentUrl: "/informasi/daftar",
       isStandalone: false,

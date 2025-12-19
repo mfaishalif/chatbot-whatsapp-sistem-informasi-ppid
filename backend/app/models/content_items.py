@@ -68,7 +68,7 @@ class TextContent(SQLModel, table=True):
     published_date: Optional[datetime] = Field(default=None)
     tags: Optional[str] = Field(default=None)  # JSON string untuk saat ini, akan menggunakan ARRAY nanti
     formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
-    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
+    embedding: Optional[List[float]] = Field(default=None, sa_column=Column(Vector(1024)))
     created_at: datetime = Field(default_factory=datetime.utcnow)
     
     # Relasi
@@ -125,7 +125,7 @@ class ImageContent(SQLModel, table=True):
     ocr_text: Optional[str] = Field(default=None)
     image_type: Optional[str] = Field(default=None)  # 'diagram', 'photo', 'document_scan'
     formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
-    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
+    embedding: Optional[List[float]] = Field(default=None, sa_column=Column(Vector(1024)))
     created_at: datetime = Field(default_factory=datetime.utcnow)
     
     # Relasi
@@ -183,7 +183,7 @@ class DocumentContent(SQLModel, table=True):
     description: Optional[str] = Field(default=None)
     file_size_bytes: Optional[int] = Field(default=None)
     formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
-    formatted_rag_text: Optional[str] = Field(default=None)  # Untuk vektorisasi pgai
+    embedding: Optional[List[float]] = Field(default=None, sa_column=Column(Vector(1024)))
     created_at: datetime = Field(default_factory=datetime.utcnow)
     
     # Relasi

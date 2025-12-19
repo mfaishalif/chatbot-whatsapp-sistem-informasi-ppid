@@ -19,6 +19,8 @@ class RegistrationData(TypedDict):
     ktp_file: Optional[str]  # Path file setelah upload
     tor_file: Optional[str]  # Path file setelah upload (opsional)
     step: int  # Indeks pertanyaan saat ini (0 sampai 10)
+    is_editing: Optional[bool]  # Flag untuk mode editing dari konfirmasi
+
 
 class ChatState(TypedDict):
     # Riwayat pesan
