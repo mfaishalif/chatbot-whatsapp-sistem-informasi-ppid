@@ -74,7 +74,8 @@ export default function KelolaScraping() {
         setIsScraping(data.is_scraping);
       }
     } catch (error) {
-      console.error("Failed to fetch scraping status:", error);
+      console.warn("Failed to fetch scraping status (service might be down):", error);
+      setIsScraping(false);
     }
   };
 
@@ -114,7 +115,7 @@ export default function KelolaScraping() {
         }
       }
     } catch (error) {
-      console.error("Failed to fetch schedule:", error);
+      console.warn("Failed to fetch schedule:", error);
     }
   };
 
@@ -206,10 +207,16 @@ export default function KelolaScraping() {
   const fetchTargets = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/scraping/targets`);
-      const data = await response.json();
-      setTargets(data);
+      if (response.ok) {
+        const data = await response.json();
+        setTargets(data || []);
+      } else {
+        console.warn("Scraper service unreachable, setting empty targets");
+        setTargets([]);
+      }
     } catch (error) {
-      console.error("Failed to fetch targets:", error);
+      console.warn("Failed to fetch targets:", error);
+      setTargets([]);
     }
   };
 

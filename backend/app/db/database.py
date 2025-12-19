@@ -7,7 +7,11 @@ from sqlmodel import create_engine, Session
 from dotenv import load_dotenv
 
 # Muat variabel lingkungan dari file .env
-load_dotenv()
+# Muat variabel lingkungan
+# Prioritas: 1. System Environment (Docker/Shell) 2. .env.local 3. .env
+# load_dotenv secara default TIDAK menimpa variabel yang sudah ada (override=False)
+load_dotenv(dotenv_path=".env.local") 
+load_dotenv() 
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 

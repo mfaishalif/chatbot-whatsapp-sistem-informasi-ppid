@@ -1,0 +1,83 @@
+services:
+  db:
+    image: timescale/timescaledb-ha:pg17
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=chatbot_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - postgres_data_dev:/home/postgres/pgdata/data
+    networks:
+      - chatbot_net_dev
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d chatbot_db" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:alpine
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data_dev:/data
+    networks:
+      - chatbot_net_dev
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   restart: always
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [ gpu ]
+  #   networks:
+  #     - chatbot_net_dev
+  #   healthcheck:
+  #     test: [ "CMD-SHELL", "ollama list || exit 1" ]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # # Optional: Ollama Init for pulling models automatically in dev too
+  # ollama-init:
+  #   image: ollama/ollama:latest
+  #   restart: "no"
+  #   environment:
+  #     OLLAMA_HOST: http://ollama:11434
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   entrypoint: /bin/sh
+  #   command:
+  #     - "-c"
+  #     - "echo 'Waiting for Ollama...'; while ! wget -q -O - http://ollama:11434 > /dev/null 2>&1; do sleep 2; done; echo 'Ollama Ready. Pulling models...'; ollama pull llama3.2:latest; ollama pull bge-m3:latest; echo 'Models pulled!'"
+  #   networks:
+  #     - chatbot_net_dev
+  #   depends_on:
+  #     ollama:
+  #       condition: service_started
+
+volumes:
+  postgres_data_dev:
+  redis_data_dev:
+  ollama_data:
+    # Share models with prod to avoid redownloading
+
+networks:
+  chatbot_net_dev:
+    driver: bridge

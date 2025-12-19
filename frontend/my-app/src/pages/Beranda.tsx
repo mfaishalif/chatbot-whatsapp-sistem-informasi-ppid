@@ -79,16 +79,37 @@ export default function Beranda() {
         const rejected = allData.filter(p => p.status_permohonan === 'rejected');
 
         // Statistik Chatbot
-        const chatRes = await fetch('/api/whatsapp/status');
-        const chatData = await chatRes.json();
+        let chatData = { configured: false, active_sessions: 0 };
+        try {
+          const chatRes = await fetch('/api/whatsapp/status');
+          if (chatRes.ok) {
+            chatData = await chatRes.json();
+          }
+        } catch (e) {
+          console.warn("WhatsApp service unreachable", e);
+        }
 
         // Status RAG
-        const ragRes = await fetch('/api/chatbot/status');
-        const ragData = await ragRes.json();
+        let ragData = { status: 'offline', vector_count: 0 };
+        try {
+          const ragRes = await fetch('/api/chatbot/status');
+          if (ragRes.ok) {
+            ragData = await ragRes.json();
+          }
+        } catch (e) {
+          console.warn("RAG service unreachable", e);
+        }
 
         // Status Scraper
-        const scraperRes = await fetch('/api/scraping/status');
-        const scraperData = await scraperRes.json();
+        let scraperData = { is_scraping: false };
+        try {
+          const scraperRes = await fetch('/api/scraping/status');
+          if (scraperRes.ok) {
+            scraperData = await scraperRes.json();
+          }
+        } catch (e) {
+          console.warn("Scraper service unreachable", e);
+        }
 
         // Data Grafik
         const chartRes = await fetch('/api/dashboard/activity');
