@@ -168,6 +168,8 @@ services:
         condition: service_healthy
       ollama:
         condition: service_healthy
+    volumes:
+      - ./scraping-experiments:/scraping
     networks:
       - chatbot_net
     logging:

@@ -1,0 +1,888 @@
+{
+  "accurate": 0,
+  "partial": 0,
+  "inaccurate": 0,
+  "skipped": 20,
+  "details": [
+    {
+      "question": "Apa visi dan misi PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, Visi Misi Kabupaten Bojonegoro adalah:\n\n- VISI: Mewujudkan pelayanan informasi dan dokumentasi untuk mendukung tata Kelola pemerintahan yang bersih, transparan dan bertanggung jawab\n- MISI:\n  - Meningkatkanya kinerja PPID melalui peningkatan kompetensi SDM pengelola PPID dan penyelenggaraan pelayanan informasi dan dokumentasi berbasis teknologi informasi.\n  - Meningkatnya partisipasi public dalam perencanaan, pengawasan dan pelaksanaan anggaran menuju Terwujudnya Bojonegoro Makmur dan Membanggakan.\n\n*Sumber:*\n1. Visi Misi (https://ppid.bojonegorokab.go.id/visi-misi/)\n2. Visi Misi Kabupaten Bojonegoro (http://ppid.bojonegorokab.go.id/visi-dan-misi/)\n3. Surat edaran ke PPID SKPD Kabupaten Bojonegoro Nomor 489/0510/412.45/2016 (http://ppid.bojonegorokab.go.id/data/PPID/Surat%20Edaran%20ke%20PPID%20SKPD%20Bojonegoro.jpg)\n4. Profil PPID Bojonegoro (http://ppid.bojonegorokab.go.id/bagan/)\n5. Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025) (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Ir.-HERI-WIDODO-M.Si_..pdf)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 9,
+          "title": "Visi Misi",
+          "text": "VISI\nMewujudkan pelayanan informasi dan dokumentasi untuk mendukung tata Kelola pemerintahan yang bersih, transparan dan bertanggung jawab\nMISI\nMeningkatkanya kinerja PPID melalui peningkatan kompetensi SDM pengelola PPID dan penyelenggaraan pelayanan informasi dan dokumentasi berbasis teknologi informasi.\nMeningkatnya partisipasi public dalam perencanaan, pengawasan dan pelaksanaan anggran menuju Terwujudnya Bojonegoro Makmur dan Membanggakan\nTAGLINE\nTerwujudnya Bojonegoro Makmur dan Membanggak",
+          "source_url": "https://ppid.bojonegorokab.go.id/visi-misi/",
+          "similarity": 0.6803983317049488
+        },
+        {
+          "id": 80,
+          "title": "Visi Misi Kabupaten Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Profil Kabupaten Bojonegoro'. Judul: Visi Misi Kabupaten Bojonegoro. Ringkasan: Berisi Visi dan Misi kepemimpinan masa jabatan Bupati dan wakil Bupati. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/visi-dan-misi/",
+          "similarity": 0.6386004443335678
+        },
+        {
+          "id": 275,
+          "title": "Surat edaran ke PPID SKPD Kabupaten Bojonegoro Nomor 489/0510/412.45/2016",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat edaran ke PPID SKPD Kabupaten Bojonegoro Nomor 489/0510/412.45/2016. Deskripsi: Hal Pelaksanaan Target Sismon Untuk KIP Tentang Desk PPID, Biaya yang timbul terkait permohonan informasi dan proses sengketa.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/PPID/Surat%20Edaran%20ke%20PPID%20SKPD%20Bojonegoro.jpg",
+          "similarity": 0.6050323171635065
+        },
+        {
+          "id": 83,
+          "title": "Profil PPID Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Profil PPID Bojonegoro. Ringkasan: Berisi tentang informasi Profil Pejabat Pengelola Informasi dan Dokumentasi Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/bagan/",
+          "similarity": 0.5963128052109105
+        },
+        {
+          "id": 27,
+          "title": "Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025)",
+          "text": "LHKPN Tahun 2025. Detail Pejabat: Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025).",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Ir.-HERI-WIDODO-M.Si_..pdf",
+          "similarity": 0.5847880020054912
+        }
+      ]
+    },
+    {
+      "question": "Apa tugas dan fungsi PPID?",
+      "response": "Berdasarkan data kami, PPID memiliki visi untuk mewujudkan pelayanan informasi dan dokumentasi yang mendukung tata Kelola pemerintahan yang bersih, transparan dan bertanggung jawab. Misi utamanya adalah meningkatkan kinerja PPID melalui peningkatan kompetensi SDM pengelola PPID dan penyelenggaraan pelayanan informasi dan dokumentasi berbasis teknologi informasi.\n\nSelain itu, PPID juga memiliki tujuan untuk meningkatkan partisipasi masyarakat dalam perencanaan, pengawasan, dan pelaksanaan anggaran menuju Terwujudnya Bojonegoro Makmur dan Membanggakan.\n\n*Sumber:*\n1. Visi Misi (https://ppid.bojonegorokab.go.id/visi-misi/)\n2. Tupoksi (http://ppid.bojonegorokab.go.id/regulasi/)\n3. E-Book Panduan Layanan Informasi PPID (https://drive.google.com/file/d/1oXgnJ_V4HuVHycnKKuCLqRIFxTwhgTN8/view)\n4. Dinas Perindustrian dan Tenaga Kerja (https://ppid.bojonegorokab.go.id/data/Regulasi/SK%20PPID%20SKPD/SK%20Kepala%20Dinas%20Perindustrian%20dan%20Tenaga%20Kerja%202019.PDF)\n5. Badan Kepegawaian Pendidikan dan Pelatihan (https://ppid.bojonegorokab.go.id/data/Regulasi/SK%20PPID%20SKPD/SK%20Kepala%20Badan%20Kepegawaian%20Pendidikan%20dan%20Pelatihan%202019.pdf)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 9,
+          "title": "Visi Misi",
+          "text": "VISI\nMewujudkan pelayanan informasi dan dokumentasi untuk mendukung tata Kelola pemerintahan yang bersih, transparan dan bertanggung jawab\nMISI\nMeningkatkanya kinerja PPID melalui peningkatan kompetensi SDM pengelola PPID dan penyelenggaraan pelayanan informasi dan dokumentasi berbasis teknologi informasi.\nMeningkatnya partisipasi public dalam perencanaan, pengawasan dan pelaksanaan anggran menuju Terwujudnya Bojonegoro Makmur dan Membanggakan\nTAGLINE\nTerwujudnya Bojonegoro Makmur dan Membanggak",
+          "source_url": "https://ppid.bojonegorokab.go.id/visi-misi/",
+          "similarity": 0.5415943879778232
+        },
+        {
+          "id": 85,
+          "title": "Tupoksi",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Tupoksi. Ringkasan: Berisi tentang Tupoksi PPID. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/regulasi/",
+          "similarity": 0.5301170016099855
+        },
+        {
+          "id": 233,
+          "title": "E-Book Panduan Layanan Informasi PPID",
+          "text": "Dokumen Panduan Layanan PPID. Judul: E-Book Panduan Layanan Informasi PPID. Deskripsi: Silahkan baca E-Book berikut untuk mendapat informasi seputar layanan PPID, mulai dari klasifikasi informasi, tata cara permohonan informasi, keberatan informasi, dan masih banyak lagi..",
+          "source_url": "https://drive.google.com/file/d/1oXgnJ_V4HuVHycnKKuCLqRIFxTwhgTN8/view",
+          "similarity": 0.5225070994973334
+        },
+        {
+          "id": 296,
+          "title": "Dinas Perindustrian dan Tenaga Kerja",
+          "text": "Regulasi Kategori 'Surat keputusan Tentang Pejabat Pengelola Informasi dan Dokumentasi (PPID) Pembantu / PPID SKPD Kabupaten Bojonegoro'. Judul: Dinas Perindustrian dan Tenaga Kerja. Deskripsi: Nomor : 188/27/KEP/412.220/2019.",
+          "source_url": "https://ppid.bojonegorokab.go.id/data/Regulasi/SK%20PPID%20SKPD/SK%20Kepala%20Dinas%20Perindustrian%20dan%20Tenaga%20Kerja%202019.PDF",
+          "similarity": 0.515474400142571
+        },
+        {
+          "id": 294,
+          "title": "Badan Kepegawaian Pendidikan dan Pelatihan",
+          "text": "Regulasi Kategori 'Surat keputusan Tentang Pejabat Pengelola Informasi dan Dokumentasi (PPID) Pembantu / PPID SKPD Kabupaten Bojonegoro'. Judul: Badan Kepegawaian Pendidikan dan Pelatihan. Deskripsi: Nomor : 188/2305/KEP/412.301/2019.",
+          "source_url": "https://ppid.bojonegorokab.go.id/data/Regulasi/SK%20PPID%20SKPD/SK%20Kepala%20Badan%20Kepegawaian%20Pendidikan%20dan%20Pelatihan%202019.pdf",
+          "similarity": 0.5077941939478686
+        }
+      ]
+    },
+    {
+      "question": "Bagaimana struktur organisasi PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, Struktur Organisasi PPID kabupaten Bojonegoro adalah sebagai berikut:\n\n-   Nama Jabatan\n-   Sekretariat\n    - 1.  Kepala PPID \n        - 2.  Wakil Kepala PPID \n        - 3.  Perangkat Sekretariat PPID\n            - 4.  Asisten Sekretaris \n                - 5.  Perangkat Pelaksana\n                    - a.   Perangkat Pelaksana Umum \n                        i.   Sesuai dengan kebutuhan PPID\n\n*Sumber:*\n1. Struktur Organisasi (http://ppid.bojonegorokab.go.id/struktur/)\n2. Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/STANDAR-OPERASIONAL-PROSEDUR-PPID.pdf)\n3. Surat Keputusan Ketua PPID Nomor 188/037/412.45/2014 (http://ppid.bojonegorokab.go.id/data/Regulasi/037%2BTentang%2BSOP%2BPPID%2BKabupaten%2BBojonegoro.compressed.pdf)\n4. SK Ketua PPID Bojonegoro Nomor : 188/068/412.45/2015 (https://ppid.bojonegorokab.go.id/data/Regulasi/SK%20UJI%20KONSEKUENSI.PDF)\n5. Profil PPID Bojonegoro (http://ppid.bojonegorokab.go.id/bagan/)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 86,
+          "title": "Struktur Organisasi",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Struktur Organisasi. Ringkasan: Berisi tentang Struktur Organisasi PPID kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/struktur/",
+          "similarity": 0.6758370209698931
+        },
+        {
+          "id": 268,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019. Deskripsi: Tentang Layannan Standar Operasional Prosdur Penjabat Pengelola Informasi dan Dokumentasi (PPID) Kabupaten Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/STANDAR-OPERASIONAL-PROSEDUR-PPID.pdf",
+          "similarity": 0.6304825688160602
+        },
+        {
+          "id": 283,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/037/412.45/2014",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/037/412.45/2014. Deskripsi: Tentang Layannan Standar Operasional Prosdur Permohonan Informasi Penjabat Pengelola Informasi dan Dokumentasi (PPID) Kabupaten Bojonegoro..",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/Regulasi/037%2BTentang%2BSOP%2BPPID%2BKabupaten%2BBojonegoro.compressed.pdf",
+          "similarity": 0.6239765364991139
+        },
+        {
+          "id": 279,
+          "title": "SK Ketua PPID Bojonegoro Nomor : 188/068/412.45/2015",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: SK Ketua PPID Bojonegoro Nomor : 188/068/412.45/2015. Deskripsi: Tentang Pedoman Pelaksanaan Pengujian Konsekuensi Informasi Pada Pejabat Pengelola Informasi dan Dokumentasi (PPID) di Lingkup Pemerintah Kabupaten Bojonegoro.",
+          "source_url": "https://ppid.bojonegorokab.go.id/data/Regulasi/SK%20UJI%20KONSEKUENSI.PDF",
+          "similarity": 0.6238988941043698
+        },
+        {
+          "id": 83,
+          "title": "Profil PPID Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Profil PPID Bojonegoro. Ringkasan: Berisi tentang informasi Profil Pejabat Pengelola Informasi dan Dokumentasi Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/bagan/",
+          "similarity": 0.6207945566877808
+        }
+      ]
+    },
+    {
+      "question": "Apa profil PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, Profil PPID Bojonegoro adalah sebuah dokumen informasi publik yang menyediakan informasi tentang Profil Pejabat Pengelola Informasi dan Dokumentasi Kabupaten Bojonegoro.\n\n*Sumber:*\n1. Profil PPID Bojonegoro (http://ppid.bojonegorokab.go.id/bagan/)\n2. PPID Kabupaten Bojonegoro, Hak Anda Untuk Tahu! (https://www.youtube.com/embed/WeeOU71QowU?feature=oembed)\n3. Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025) (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Ir.-HERI-WIDODO-M.Si_..pdf)\n4. Kedudukan domisili dan alamat lengkap (http://ppid.bojonegorokab.go.id/kontak/)\n5. Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/STANDAR-OPERASIONAL-PROSEDUR-PPID.pdf)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 83,
+          "title": "Profil PPID Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Profil PPID Bojonegoro. Ringkasan: Berisi tentang informasi Profil Pejabat Pengelola Informasi dan Dokumentasi Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/bagan/",
+          "similarity": 0.6841067939618298
+        },
+        {
+          "id": 16,
+          "title": "PPID Kabupaten Bojonegoro, Hak Anda Untuk Tahu!",
+          "text": "Video Profil: PPID Kabupaten Bojonegoro, Hak Anda Untuk Tahu!. Link Video: https://www.youtube.com/embed/WeeOU71QowU?feature=oembed",
+          "source_url": "https://www.youtube.com/embed/WeeOU71QowU?feature=oembed",
+          "similarity": 0.6130670794044625
+        },
+        {
+          "id": 27,
+          "title": "Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025)",
+          "text": "LHKPN Tahun 2025. Detail Pejabat: Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025).",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Ir.-HERI-WIDODO-M.Si_..pdf",
+          "similarity": 0.5979647241627856
+        },
+        {
+          "id": 84,
+          "title": "Kedudukan domisili dan alamat lengkap",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Kedudukan domisili dan alamat lengkap. Ringkasan: Berisi tentang Alamat, nomor telepon, email web PPID Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/kontak/",
+          "similarity": 0.5937363547990137
+        },
+        {
+          "id": 268,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019. Deskripsi: Tentang Layannan Standar Operasional Prosdur Penjabat Pengelola Informasi dan Dokumentasi (PPID) Kabupaten Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/STANDAR-OPERASIONAL-PROSEDUR-PPID.pdf",
+          "similarity": 0.5912736531074271
+        }
+      ]
+    },
+    {
+      "question": "Apa saja hak pemohon informasi publik?",
+      "response": "Berdasarkan data kami, berdasarkan Daftar Permohon Informasi Publik Tahun 2016, hak pemohon informasi publik antara lain:\n\n1. Mendapatkan informasi tentang kegiatan dan kinerja pemerintah daerah\n2. Mendapatkan informasi tentang kegiatan dan kinerja penyelidikan hukum pidana yang melibatkan pejabat pemerintahan daerah\n3. Mendapatkan informasi tentang penggunaan dana dari anggaran peranggaran daerah, atau penggunaan dana dari APBD.\n4. Mendapatkan informasi tentang kebijakan dan kegiatan pemerintah daerah yang dianggap memerlukan kejelasan\n5. Mendapatkan informasi tentang hasil evaluasi kinerja pemerintah daerah\n\n*Sumber:*\n1. Daftar Permohon Informasi Tahun 2016 (https://docs.google.com/spreadsheets/d/1axCdIFFJrys8dWjAPo2GgEojcUVG8PiXAlWmD5kIhw0/pubhtml)\n2. Daftar Permohon Informasi Tahun 2017 (https://docs.google.com/spreadsheets/d/126QgenGo4NtgQpVyuZDwbW8GVBPYF39Rs1Bd1NOTRQ4/pubhtml)\n3. Daftar Permohon Informasi Tahun 2025 (https://docs.google.com/spreadsheets/d/e/2PACX-1vTxo0iTT8MsaKbuaN2l2X24CU5DGv_ZZR7ttQHj2mSxqCasvc-fyHQcbZl-164BTeqb3HqIIhec5Q6W/pubhtml?widget=true&headers=false)\n4. Daftar Permohonan Informasi Tahun 2021 (https://docs.google.com/spreadsheets/d/e/2PACX-1vS5zgQXf6DP3KqGWybugIu5YgMRvpG98fxu4TGxu0cBqs00ey7LEyNrATYkOw1FHA/pubhtml)\n5. Daftar Permohon Informasi Tahun 2018 (https://drive.google.com/file/d/1cY8ueyhwoN6U_7pnqGCdswsshj6-OEpq/view)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 3,
+          "title": "Informasi Dikecualikan",
+          "text": "Berikut merupakan daftar informasi yang dikecualikan berdasarkan Undang-Undang dan aturan lainnya:\nInformasi yang dapat membahayakan negara (UU No 14 Tahun 2008 Pasal 6 ayat (3))\nInformasi yang berkaitan dengan kepentingan perlindungan usaha dari persaingan usaha tidak sehat (UU No 14 Tahun 2008 Pasal 6 ayat (3))\nInformasi yang berkaitan dengan hak-hak pribadi (UU No 14 Tahun 2008 Pasal 6 ayat (3)), secara spesifik yaitu isi akta otentik yang bersifat pribadi, kemauan terakhir atau wasiat seseor",
+          "source_url": "https://ppid.bojonegorokab.go.id/informasi-dikecualikan/",
+          "similarity": 0.6014818534878602
+        },
+        {
+          "id": 6,
+          "title": "Form Keberatan",
+          "text": "Jika anda tidak puas dengan pelayanan atas permohonan informasi publik serta penyalahgunaan wewenang yang anda temui, silahkan gunakan form di bawah ini untuk mengajuakan keberatan.\nPemohon informasi dapat mengunduh Formulir Permohonan Informasi Publik pada\nForm Keberatan PPID 2025\n. Formulir yang telah diisi dan dilampirkan Fotocopy KTP Pemohon/Pengguna dikirimkan langsung ke alamat email ppidbojonegoro@gmail.com. Keberatan informasi juga bisa diajukan dengan mengisi Form Online berikut.\nForm K",
+          "source_url": "https://ppid.bojonegorokab.go.id/form-keberatan/",
+          "similarity": 0.5909576156056091
+        },
+        {
+          "id": 245,
+          "title": "Undang-undang No. 14 tahun 2008 tentang Keterbukaan Informasi Publik",
+          "text": "Regulasi Kategori 'Peraturan Umum Layanan Informasi'. Judul: Undang-undang No. 14 tahun 2008 tentang Keterbukaan Informasi Publik.",
+          "source_url": "http://ppid.bojonegorokab.go.id/regulasi/undang-undang-no-14-tahun-2008-tentang-keterbukaan-informasi-publik",
+          "similarity": 0.5673611706659275
+        },
+        {
+          "id": 278,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/038/412.45/2015",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/038/412.45/2015. Deskripsi: Tentang SOP Layanan Permohonan informasi melalui Layanan Aspirasi dan Pengaduan Online Rakyat (LAPOR) dan integrasi layanan permohonan informasi melalui LAPOR, SMS Radio Malowopati, Twitter Bupati dan media cetak serta desk layanan informasi PPID Kabupaten Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/Regulasi/038%20Tentang%20SOP%20Integrasi%20LAPOR%20dan%20PPID%20Bojonegoro.pdf",
+          "similarity": 0.5627000904152542
+        },
+        {
+          "id": 136,
+          "title": "Ijin Gangguan (HO)",
+          "text": "Dokumen Informasi Publik kategori 'Profil Badan Publik'. Judul: Ijin Gangguan (HO). Ringkasan: Berisi tentang Syarat-syarat mengajukan Ijin Gangguan (HO)baik baru, Perpanjangan maupun balik nama di Kabupaten Bojonegoro. Penanggung Jawab: Dinas Perijinan.",
+          "source_url": "https://goo.gl/DiRUKX",
+          "similarity": 0.5556858677887253
+        }
+      ]
+    },
+    {
+      "question": "Informasi apa saja yang dikecualikan dari akses publik?",
+      "response": "Berdasarkan data kami, informasi yang dikecualikan dari akses publik adalah:\n\n1. Informasi yang dapat membahayakan negara\n2. Informasi yang berkaitan dengan kepentingan perlindungan usaha dari persaingan usaha tidak sehat\n3. Informasi yang berkaitan dengan hak-hak pribadi, secara spesifik yaitu isi akta otentik yang bersifat pribadi, kemauan terakhir atau wasiat seseorang, dan rahasia pribadi\n4. Informasi yang berkaitan dengan rahasia jabatan\n5. Informasi publik yang diminta belum dikuasai atau didokumentasikan\n6. Informasi publik yang apabila dibuka dan diberikan dapat menghambat proses penegakan hukum\n7. Informasi publik yang apabila dibuka dan diberikan dapat mengganggu perlindungan hak kekayaan intelektual\n8. Informasi Publik yang apabila dibuka dan diberikan dapat mengungkapkan kekayaan alam Indonesia\n9. Informasi Publik yang apabila dibuka dan diberikan dapat merugikan ketahanan ekonomi nasional\n10. Informasi Publik yang apabila dibuka dan diberikan dapat merugikan kepentingan hubungan luar negeri\n11. Memorandum atau surat-surat intra dan antar Badan Publik yang dirahasiakan\n12. Informasi dan dokumentasi yang tidak bersungguh-sungguh dan beritikad baik dan tidak relevan dengan tujuan permohonan\n13. Rincian informasi dan dokumentasi pengadaan barang dan jasa yang belum disampaikan hasil audit oleh BPK\n\n*Sumber:*\n1. Informasi Dikecualikan (https://ppid.bojonegorokab.go.id/informasi-dikecualikan/)\n2. Peraturan Komisi Informasi No.1 Tahun 2022 tentang Monitoring dan Evaluasi Keterbukaan Informasi Publik (http://ppid.bojonegorokab.go.id/wp-content/uploads/2022/12/PerKI-No-1-Tahun-2022.pdf)\n3. Undang-undang No. 14 tahun 2008 tentang Keterbukaan Informasi Publik (http://ppid.bojonegorokab.go.id/regulasi/undang-undang-no-14-tahun-2008-tentang-keterbukaan-informasi-publik)\n4. Surat Keputusan Ketua PPID Nomor 188/095/KEP/412.213/2019 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2021/09/Informasi-yang-dikecualikan.pdf)\n5. Peraturan Komisi Informasi Nomor 1 Tahun 2017 Tentang Pengklasifikasian Informasi Publik (http://ppid.bojonegorokab.go.id/wp-content/uploads/2017/07/Peraturan-Komisi-Informasi-Nomor-1-Tahun-2017-Tentang-Pengklasifikasian-Informasi-Publik.pdf)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 3,
+          "title": "Informasi Dikecualikan",
+          "text": "Berikut merupakan daftar informasi yang dikecualikan berdasarkan Undang-Undang dan aturan lainnya:\nInformasi yang dapat membahayakan negara (UU No 14 Tahun 2008 Pasal 6 ayat (3))\nInformasi yang berkaitan dengan kepentingan perlindungan usaha dari persaingan usaha tidak sehat (UU No 14 Tahun 2008 Pasal 6 ayat (3))\nInformasi yang berkaitan dengan hak-hak pribadi (UU No 14 Tahun 2008 Pasal 6 ayat (3)), secara spesifik yaitu isi akta otentik yang bersifat pribadi, kemauan terakhir atau wasiat seseor",
+          "source_url": "https://ppid.bojonegorokab.go.id/informasi-dikecualikan/",
+          "similarity": 0.6589251940659643
+        },
+        {
+          "id": 234,
+          "title": "Peraturan Komisi Informasi No.1 Tahun 2022 tentang Monitoring dan Evaluasi Keterbukaan Informasi Publik",
+          "text": "Regulasi Kategori 'Peraturan Umum Layanan Informasi'. Judul: Peraturan Komisi Informasi No.1 Tahun 2022 tentang Monitoring dan Evaluasi Keterbukaan Informasi Publik.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2022/12/PerKI-No-1-Tahun-2022.pdf",
+          "similarity": 0.47814131556568706
+        },
+        {
+          "id": 245,
+          "title": "Undang-undang No. 14 tahun 2008 tentang Keterbukaan Informasi Publik",
+          "text": "Regulasi Kategori 'Peraturan Umum Layanan Informasi'. Judul: Undang-undang No. 14 tahun 2008 tentang Keterbukaan Informasi Publik.",
+          "source_url": "http://ppid.bojonegorokab.go.id/regulasi/undang-undang-no-14-tahun-2008-tentang-keterbukaan-informasi-publik",
+          "similarity": 0.47705570116711504
+        },
+        {
+          "id": 271,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/095/KEP/412.213/2019",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/095/KEP/412.213/2019. Deskripsi: Tentang Daftar Informasi yang Dikecualikan Dilingkungan Pemerintah Kabupaten Bojonegoro tahun 2019.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2021/09/Informasi-yang-dikecualikan.pdf",
+          "similarity": 0.46651709063730795
+        },
+        {
+          "id": 238,
+          "title": "Peraturan Komisi Informasi Nomor 1 Tahun 2017 Tentang Pengklasifikasian Informasi Publik",
+          "text": "Regulasi Kategori 'Peraturan Umum Layanan Informasi'. Judul: Peraturan Komisi Informasi Nomor 1 Tahun 2017 Tentang Pengklasifikasian Informasi Publik.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2017/07/Peraturan-Komisi-Informasi-Nomor-1-Tahun-2017-Tentang-Pengklasifikasian-Informasi-Publik.pdf",
+          "similarity": 0.461272899694005
+        }
+      ]
+    },
+    {
+      "question": "Bagaimana cara mengajukan permohonan informasi?",
+      "response": "Anda dapat mengajukan permohonan informasi dengan cara mengisi Formulir Permohonan Informasi Publik atau menggunakan Form Keberatan. \n\nJika Anda ingin mengajukan permohonan informasi secara online, Anda dapat mengunjungi link Form Online: https://docs.google.com/spreadsheets/d/e/2PACX-1vQCFbYKM9Zl6EBu1AJHDn-pnlgxw-zNyP200evjMSf6IIGqG_aXbaH2nedP96QpDg/pubhtml.\n\n*Sumber:*\n1. Form Keberatan (https://ppid.bojonegorokab.go.id/form-keberatan/)\n2. Daftar Permohonan Informasi Tahun 2022 (https://docs.google.com/spreadsheets/d/e/2PACX-1vQCFbYKM9Zl6EBu1AJHDn-pnlgxw-zNyP200evjMSf6IIGqG_aXbaH2nedP96QpDg/pubhtml)\n3. Daftar Permohonan Informasi Tahun 2021 (https://docs.google.com/spreadsheets/d/e/2PACX-1vS5zgQXf6DP3KqGWybugIu5YgMRvpG98fxu4TGxu0cBqs00ey7LEyNrATYkOw1FHA/pubhtml)\n4. Daftar Permohonan Informasi Tahun 2020 (https://docs.google.com/spreadsheets/d/e/2PACX-1vSoxP-nv_89_LRKhEZlSu-pseI0Wo5p1HXeidhBkFZxCGqPzz4rxC8IgBMUCjWp_A/pubhtml?widget=true&headers=false)\n5. Daftar Permohon Informasi Tahun 2025 (https://docs.google.com/spreadsheets/d/e/2PACX-1vTxo0iTT8MsaKbuaN2l2X24CU5DGv_ZZR7ttQHj2mSxqCasvc-fyHQcbZl-164BTeqb3HqIIhec5Q6W/pubhtml?widget=true&headers=false)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 6,
+          "title": "Form Keberatan",
+          "text": "Jika anda tidak puas dengan pelayanan atas permohonan informasi publik serta penyalahgunaan wewenang yang anda temui, silahkan gunakan form di bawah ini untuk mengajuakan keberatan.\nPemohon informasi dapat mengunduh Formulir Permohonan Informasi Publik pada\nForm Keberatan PPID 2025\n. Formulir yang telah diisi dan dilampirkan Fotocopy KTP Pemohon/Pengguna dikirimkan langsung ke alamat email ppidbojonegoro@gmail.com. Keberatan informasi juga bisa diajukan dengan mengisi Form Online berikut.\nForm K",
+          "source_url": "https://ppid.bojonegorokab.go.id/form-keberatan/",
+          "similarity": 0.6354334189995007
+        },
+        {
+          "id": 278,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/038/412.45/2015",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/038/412.45/2015. Deskripsi: Tentang SOP Layanan Permohonan informasi melalui Layanan Aspirasi dan Pengaduan Online Rakyat (LAPOR) dan integrasi layanan permohonan informasi melalui LAPOR, SMS Radio Malowopati, Twitter Bupati dan media cetak serta desk layanan informasi PPID Kabupaten Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/Regulasi/038%20Tentang%20SOP%20Integrasi%20LAPOR%20dan%20PPID%20Bojonegoro.pdf",
+          "similarity": 0.5827526121717045
+        },
+        {
+          "id": 233,
+          "title": "E-Book Panduan Layanan Informasi PPID",
+          "text": "Dokumen Panduan Layanan PPID. Judul: E-Book Panduan Layanan Informasi PPID. Deskripsi: Silahkan baca E-Book berikut untuk mendapat informasi seputar layanan PPID, mulai dari klasifikasi informasi, tata cara permohonan informasi, keberatan informasi, dan masih banyak lagi..",
+          "source_url": "https://drive.google.com/file/d/1oXgnJ_V4HuVHycnKKuCLqRIFxTwhgTN8/view",
+          "similarity": 0.5662494073027129
+        },
+        {
+          "id": 3,
+          "title": "Informasi Dikecualikan",
+          "text": "Berikut merupakan daftar informasi yang dikecualikan berdasarkan Undang-Undang dan aturan lainnya:\nInformasi yang dapat membahayakan negara (UU No 14 Tahun 2008 Pasal 6 ayat (3))\nInformasi yang berkaitan dengan kepentingan perlindungan usaha dari persaingan usaha tidak sehat (UU No 14 Tahun 2008 Pasal 6 ayat (3))\nInformasi yang berkaitan dengan hak-hak pribadi (UU No 14 Tahun 2008 Pasal 6 ayat (3)), secara spesifik yaitu isi akta otentik yang bersifat pribadi, kemauan terakhir atau wasiat seseor",
+          "source_url": "https://ppid.bojonegorokab.go.id/informasi-dikecualikan/",
+          "similarity": 0.5431086181040633
+        },
+        {
+          "id": 136,
+          "title": "Ijin Gangguan (HO)",
+          "text": "Dokumen Informasi Publik kategori 'Profil Badan Publik'. Judul: Ijin Gangguan (HO). Ringkasan: Berisi tentang Syarat-syarat mengajukan Ijin Gangguan (HO)baik baru, Perpanjangan maupun balik nama di Kabupaten Bojonegoro. Penanggung Jawab: Dinas Perijinan.",
+          "source_url": "https://goo.gl/DiRUKX",
+          "similarity": 0.538311569877432
+        }
+      ]
+    },
+    {
+      "question": "Bagaimana cara mengajukan keberatan informasi?",
+      "response": "Berdasarkan data kami, untuk mengajukan keberatan informasi, Anda dapat menggunakan form di bawah ini:\n\n*   Unduh Formulir Permohonan Informasi Publik pada Form Keberatan PPID 2025\n*   Isi form tersebut dan dilampirkan Fotocopy KTP Pemohon/Pengguna, kemudian kirimkan langsung ke alamat email ppidbojonegoro@gmail.com.\n*   Atau, Anda juga bisa mengisi Form Online yang tersedia di link: \\[link Form Keberatan]\n\nDengan demikian, Anda dapat melaporkan keberatannya secara resmi dan mendapatkan pengawasan lebih lanjut dari PPID.\n\n*Sumber:*\n1. Form Keberatan (https://ppid.bojonegorokab.go.id/form-keberatan/)\n2. Daftar Permohonan Informasi Tahun 2022 (https://docs.google.com/spreadsheets/d/e/2PACX-1vQCFbYKM9Zl6EBu1AJHDn-pnlgxw-zNyP200evjMSf6IIGqG_aXbaH2nedP96QpDg/pubhtml)\n3. Daftar Permohonan Informasi Tahun 2021 (https://docs.google.com/spreadsheets/d/e/2PACX-1vS5zgQXf6DP3KqGWybugIu5YgMRvpG98fxu4TGxu0cBqs00ey7LEyNrATYkOw1FHA/pubhtml)\n4. Informasi Dikecualikan (https://ppid.bojonegorokab.go.id/informasi-dikecualikan/)\n5. Daftar Permohonan Informasi Tahun 2020 (https://docs.google.com/spreadsheets/d/e/2PACX-1vSoxP-nv_89_LRKhEZlSu-pseI0Wo5p1HXeidhBkFZxCGqPzz4rxC8IgBMUCjWp_A/pubhtml?widget=true&headers=false)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 6,
+          "title": "Form Keberatan",
+          "text": "Jika anda tidak puas dengan pelayanan atas permohonan informasi publik serta penyalahgunaan wewenang yang anda temui, silahkan gunakan form di bawah ini untuk mengajuakan keberatan.\nPemohon informasi dapat mengunduh Formulir Permohonan Informasi Publik pada\nForm Keberatan PPID 2025\n. Formulir yang telah diisi dan dilampirkan Fotocopy KTP Pemohon/Pengguna dikirimkan langsung ke alamat email ppidbojonegoro@gmail.com. Keberatan informasi juga bisa diajukan dengan mengisi Form Online berikut.\nForm K",
+          "source_url": "https://ppid.bojonegorokab.go.id/form-keberatan/",
+          "similarity": 0.7145019733539579
+        },
+        {
+          "id": 3,
+          "title": "Informasi Dikecualikan",
+          "text": "Berikut merupakan daftar informasi yang dikecualikan berdasarkan Undang-Undang dan aturan lainnya:\nInformasi yang dapat membahayakan negara (UU No 14 Tahun 2008 Pasal 6 ayat (3))\nInformasi yang berkaitan dengan kepentingan perlindungan usaha dari persaingan usaha tidak sehat (UU No 14 Tahun 2008 Pasal 6 ayat (3))\nInformasi yang berkaitan dengan hak-hak pribadi (UU No 14 Tahun 2008 Pasal 6 ayat (3)), secara spesifik yaitu isi akta otentik yang bersifat pribadi, kemauan terakhir atau wasiat seseor",
+          "source_url": "https://ppid.bojonegorokab.go.id/informasi-dikecualikan/",
+          "similarity": 0.5462245653033585
+        },
+        {
+          "id": 278,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/038/412.45/2015",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/038/412.45/2015. Deskripsi: Tentang SOP Layanan Permohonan informasi melalui Layanan Aspirasi dan Pengaduan Online Rakyat (LAPOR) dan integrasi layanan permohonan informasi melalui LAPOR, SMS Radio Malowopati, Twitter Bupati dan media cetak serta desk layanan informasi PPID Kabupaten Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/Regulasi/038%20Tentang%20SOP%20Integrasi%20LAPOR%20dan%20PPID%20Bojonegoro.pdf",
+          "similarity": 0.5303798766718828
+        },
+        {
+          "id": 239,
+          "title": "Peraturan Komisi Informasi No.1 Tahun 2013 tentang Prosedur Penyelesaian Sengketa Informasi Publik",
+          "text": "Regulasi Kategori 'Peraturan Umum Layanan Informasi'. Judul: Peraturan Komisi Informasi No.1 Tahun 2013 tentang Prosedur Penyelesaian Sengketa Informasi Publik.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2022/12/Perki-No-1-Tahun-2013.pdf",
+          "similarity": 0.5072731071001116
+        },
+        {
+          "id": 287,
+          "title": "SOP PENANGANAN KEBERATAN INFORMASI PUBLIK PEJABAT PENGELOLA INFORMASI DAN DOKUMENTASI (PPID) KABUPATEN BOJONEGORO",
+          "text": "Regulasi Kategori 'SOP Layanan Informasi PPID kabupaten Bojonegoro 2025'. Judul: SOP PENANGANAN KEBERATAN INFORMASI PUBLIK PEJABAT PENGELOLA INFORMASI DAN DOKUMENTASI (PPID) KABUPATEN BOJONEGORO.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/07/SOP-PENANGANAN-KEBERATAN-INFORMASI-PUBLIK.pdf",
+          "similarity": 0.5045078333881745
+        }
+      ]
+    },
+    {
+      "question": "Siapa Bupati Bojonegoro saat ini?",
+      "response": "Berdasarkan data kami, tidak ada informasi yang tersedia tentang Bupati Bojonegoro saat ini karena dokumen terbaru yang tersedia dari Basis Pengetahuan adalah LHKPN Tahun 2025. Oleh karena itu, saran kami untuk menghubungi petugas PPID Kabupaten Bojonegoro untuk mendapatkan informasi yang terkini tentang Bupati Bojonegoro saat ini.",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 37,
+          "title": "Bupati Bojonegoro",
+          "text": "LHKPN Tahun 2022. Detail Pejabat: Bupati Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2023/09/LHKPN-BUPATI-2022.pdf",
+          "similarity": 0.5708102285973228
+        },
+        {
+          "id": 49,
+          "title": "Bupati Bojonegoro",
+          "text": "LHKPN Tahun 2018. Detail Pejabat: Bupati Bojonegoro.",
+          "source_url": "https://drive.google.com/file/d/1PSvZoybgTDD21X2QRpjFAHy_SfUI4MCO/view",
+          "similarity": 0.5617735701206612
+        },
+        {
+          "id": 45,
+          "title": "Bupati Bojonegoro",
+          "text": "LHKPN Tahun 2019. Detail Pejabat: Bupati Bojonegoro.",
+          "source_url": "https://drive.google.com/file/d/1mrAW_rbU_WjtTt5GIi6BR1_J2br0X4IC/view?usp=sharing",
+          "similarity": 0.5564155989992366
+        },
+        {
+          "id": 41,
+          "title": "Bupati Bojonegoro",
+          "text": "LHKPN Tahun 2020. Detail Pejabat: Bupati Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2021/09/LHKPN-Anna-Muawanah.pdf",
+          "similarity": 0.5557616056198065
+        },
+        {
+          "id": 24,
+          "title": "Bupati Bojonegoro 2025",
+          "text": "LHKPN Tahun 2025. Detail Pejabat: Bupati Bojonegoro 2025.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/07/BUPATI-SETYO-WAHONO-2025.pdf",
+          "similarity": 0.5519160814339935
+        }
+      ]
+    },
+    {
+      "question": "Siapa Wakil Bupati Bojonegoro?",
+      "response": "Berdasarkan data kami, Wakil Bupati Bojonegoro saat ini adalah Nurul Azizah.\n\n*Sumber:*\n1. Wakil Bupati Bojonegoro (http://ppid.bojonegorokab.go.id/wp-content/uploads/2023/09/LHKPN-WABUP-2022.pdf)\n2. Wakil Bupati Bojonegoro (https://drive.google.com/file/d/1mmh4Memfkm23acSeE0MxaporCfk99MnJ/view?usp=sharing)\n3. Wakil Bupati Bojonegoro (http://ppid.bojonegorokab.go.id/wp-content/uploads/2021/09/LHKPN-Budi-Irawanto.pdf)\n4. Wakil Bupati Bojonegoro (http://ppid.bojonegorokab.go.id/wp-content/uploads/2024/08/Pengumuman_Harta_Kekayaan_LHKPN_166840-WABUP-BUDI-IRAWANTO.pdf)\n5. Wakil Bupati Bojonegoro 2025 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/07/WABUB-NURUL-AZIZAH-2025.pdf)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 38,
+          "title": "Wakil Bupati Bojonegoro",
+          "text": "LHKPN Tahun 2022. Detail Pejabat: Wakil Bupati Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2023/09/LHKPN-WABUP-2022.pdf",
+          "similarity": 0.6120307917969497
+        },
+        {
+          "id": 46,
+          "title": "Wakil Bupati Bojonegoro",
+          "text": "LHKPN Tahun 2019. Detail Pejabat: Wakil Bupati Bojonegoro.",
+          "source_url": "https://drive.google.com/file/d/1mmh4Memfkm23acSeE0MxaporCfk99MnJ/view?usp=sharing",
+          "similarity": 0.6040705764684778
+        },
+        {
+          "id": 42,
+          "title": "Wakil Bupati Bojonegoro",
+          "text": "LHKPN Tahun 2020. Detail Pejabat: Wakil Bupati Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2021/09/LHKPN-Budi-Irawanto.pdf",
+          "similarity": 0.6023959469081241
+        },
+        {
+          "id": 34,
+          "title": "Wakil Bupati Bojonegoro",
+          "text": "LHKPN Tahun 2023. Detail Pejabat: Wakil Bupati Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2024/08/Pengumuman_Harta_Kekayaan_LHKPN_166840-WABUP-BUDI-IRAWANTO.pdf",
+          "similarity": 0.6002213286451913
+        },
+        {
+          "id": 25,
+          "title": "Wakil Bupati Bojonegoro 2025",
+          "text": "LHKPN Tahun 2025. Detail Pejabat: Wakil Bupati Bojonegoro 2025.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/07/WABUB-NURUL-AZIZAH-2025.pdf",
+          "similarity": 0.5839371585231494
+        }
+      ]
+    },
+    {
+      "question": "Siapa Ketua PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, Ketua PPID Bojonegoro saat ini adalah Ir. Heri Widodo, M.Si.\n\n*Sumber:*\n1. Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025) (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Ir.-HERI-WIDODO-M.Si_..pdf)\n2. Kepal Dinas Kominfo Bojonegoro Selaku Ketua PPID Bojonegoro (http://ppid.bojonegorokab.go.id/wp-content/uploads/2024/08/Pengumuman_Harta_Kekayaan_LHKPN_807372-KADIN-SISWOYO.pdf)\n3. Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/STANDAR-OPERASIONAL-PROSEDUR-PPID.pdf)\n4. Profil PPID Bojonegoro (http://ppid.bojonegorokab.go.id/bagan/)\n5. SK Ketua PPID Bojonegoro Nomor : 188/068/412.45/2015 (https://ppid.bojonegorokab.go.id/data/Regulasi/SK%20UJI%20KONSEKUENSI.PDF)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 27,
+          "title": "Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025)",
+          "text": "LHKPN Tahun 2025. Detail Pejabat: Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025).",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Ir.-HERI-WIDODO-M.Si_..pdf",
+          "similarity": 0.656767969110811
+        },
+        {
+          "id": 36,
+          "title": "Kepal Dinas Kominfo Bojonegoro Selaku Ketua PPID Bojonegoro",
+          "text": "LHKPN Tahun 2023. Detail Pejabat: Kepal Dinas Kominfo Bojonegoro Selaku Ketua PPID Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2024/08/Pengumuman_Harta_Kekayaan_LHKPN_807372-KADIN-SISWOYO.pdf",
+          "similarity": 0.6114618417538517
+        },
+        {
+          "id": 268,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019. Deskripsi: Tentang Layannan Standar Operasional Prosdur Penjabat Pengelola Informasi dan Dokumentasi (PPID) Kabupaten Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/STANDAR-OPERASIONAL-PROSEDUR-PPID.pdf",
+          "similarity": 0.6075438712384127
+        },
+        {
+          "id": 83,
+          "title": "Profil PPID Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Profil PPID Bojonegoro. Ringkasan: Berisi tentang informasi Profil Pejabat Pengelola Informasi dan Dokumentasi Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/bagan/",
+          "similarity": 0.6049713684339776
+        },
+        {
+          "id": 279,
+          "title": "SK Ketua PPID Bojonegoro Nomor : 188/068/412.45/2015",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: SK Ketua PPID Bojonegoro Nomor : 188/068/412.45/2015. Deskripsi: Tentang Pedoman Pelaksanaan Pengujian Konsekuensi Informasi Pada Pejabat Pengelola Informasi dan Dokumentasi (PPID) di Lingkup Pemerintah Kabupaten Bojonegoro.",
+          "source_url": "https://ppid.bojonegorokab.go.id/data/Regulasi/SK%20UJI%20KONSEKUENSI.PDF",
+          "similarity": 0.6028593405778295
+        }
+      ]
+    },
+    {
+      "question": "Siapa Atasan PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, Atasan PPID Bojonegoro adalah ANDIK SUDJARWO sebagai PJ Sekertaris Daerah Selaku Atasan PPID Bojonegoro 2025.\n\n*Sumber:*\n1. Atasan PPID PJ Sekertaris Daerah Selaku Atasan PPID Bojonegoro 2025 ANDIK SUDJARWO (Tanggal Penyampaian : 10 Januari 2025) (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Andik-Sudjarwo-S.STP-M.Si_..pdf)\n2. Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025) (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Ir.-HERI-WIDODO-M.Si_..pdf)\n3. Sekertaris Daerah Selaku Atasan PPID Bojonegoro (https://drive.google.com/file/d/1fwGrt3lLh77wUrIofNV9XoxOvyRVmbcP/view?usp=sharing)\n4. Sekertaris Daerah Selaku Atasan PPID Bojonegoro (https://drive.google.com/file/d/1SJKCMiZPnyKPBJjwPsQ1PGP6gm59blse/view?usp=sharing)\n5. Sekertaris Daerah Selaku Atasan PPID Bojonegoro (http://ppid.bojonegorokab.go.id/wp-content/uploads/2023/09/LHKPN-SEKDA-2022.pdf)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 26,
+          "title": "Atasan PPID PJ Sekertaris Daerah Selaku Atasan PPID Bojonegoro 2025 ANDIK SUDJARWO (Tanggal Penyampaian : 10 Januari 2025)",
+          "text": "LHKPN Tahun 2025. Detail Pejabat: Atasan PPID PJ Sekertaris Daerah Selaku Atasan PPID Bojonegoro 2025 ANDIK SUDJARWO (Tanggal Penyampaian : 10 Januari 2025).",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Andik-Sudjarwo-S.STP-M.Si_..pdf",
+          "similarity": 0.6322106711339571
+        },
+        {
+          "id": 27,
+          "title": "Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025)",
+          "text": "LHKPN Tahun 2025. Detail Pejabat: Ketua PPID Kepala Dinas Kominfo Bojonegoro Selaku Ketua PPID Utama Bojonegoro 2025 HERI WIDODO (Tanggal Penyampaian : 20 Januari 2025).",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Pengumuman_Harta_Kekayaan_LHKPN_Ir.-HERI-WIDODO-M.Si_..pdf",
+          "similarity": 0.6170255497941296
+        },
+        {
+          "id": 50,
+          "title": "Sekertaris Daerah Selaku Atasan PPID Bojonegoro",
+          "text": "LHKPN Tahun 2018. Detail Pejabat: Sekertaris Daerah Selaku Atasan PPID Bojonegoro.",
+          "source_url": "https://drive.google.com/file/d/1fwGrt3lLh77wUrIofNV9XoxOvyRVmbcP/view?usp=sharing",
+          "similarity": 0.6119828969297779
+        },
+        {
+          "id": 47,
+          "title": "Sekertaris Daerah Selaku Atasan PPID Bojonegoro",
+          "text": "LHKPN Tahun 2019. Detail Pejabat: Sekertaris Daerah Selaku Atasan PPID Bojonegoro.",
+          "source_url": "https://drive.google.com/file/d/1SJKCMiZPnyKPBJjwPsQ1PGP6gm59blse/view?usp=sharing",
+          "similarity": 0.6116910529684241
+        },
+        {
+          "id": 39,
+          "title": "Sekertaris Daerah Selaku Atasan PPID Bojonegoro",
+          "text": "LHKPN Tahun 2022. Detail Pejabat: Sekertaris Daerah Selaku Atasan PPID Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2023/09/LHKPN-SEKDA-2022.pdf",
+          "similarity": 0.6116241771727325
+        }
+      ]
+    },
+    {
+      "question": "Apa makna lambang daerah Bojonegoro?",
+      "response": "Berdasarkan data kami, Makna Lambang Kabupaten Bojonegoro adalah sebagai berikut:\n\nGambar Bawang Merah di depan Pohon Pandan, merupakan simbol dari perjuangan orang-orang Bojonegoro yang terus berjuang sejak perjuangan kemerdekaan Indonesia.\n\n*Sumber:*\n1. Makna Lambang Kabupaten Bojonegoro (http://ppid.bojonegorokab.go.id/lambang-daerah/)\n2. Gambaran Umum Kabupaten Bojonegoro (http://ppid.bojonegorokab.go.id/kondisi-geografis/)\n3. Ijin Pemasangan Reklame (Permanen) (https://goo.gl/d3sovn)\n4. Visi Misi Kabupaten Bojonegoro (http://ppid.bojonegorokab.go.id/visi-dan-misi/)\n5. Sejarah Kabupaten Bojonegoro (http://ppid.bojonegorokab.go.id/sejarah-bojonegoro/)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 79,
+          "title": "Makna Lambang Kabupaten Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Profil Kabupaten Bojonegoro'. Judul: Makna Lambang Kabupaten Bojonegoro. Ringkasan: Berisi tentang arti dari bentuk, warna dan gambar yang terdapat pada lambang pemerintah kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/lambang-daerah/",
+          "similarity": 0.6371586165758035
+        },
+        {
+          "id": 81,
+          "title": "Gambaran Umum Kabupaten Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Profil Kabupaten Bojonegoro'. Judul: Gambaran Umum Kabupaten Bojonegoro. Ringkasan: Berisi tentang gambaran umum letak geografis atau posisi Kabupaten Bojonegoro, Kondisi Iklim Kabupaten Bojonegoro, Kondisi dan Jumlah Penduduk, Tata Pemerintahan serta keadaan Demografi Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/kondisi-geografis/",
+          "similarity": 0.4696139028607895
+        },
+        {
+          "id": 156,
+          "title": "Ijin Pemasangan Reklame (Permanen)",
+          "text": "Dokumen Informasi Publik kategori 'Profil Badan Publik'. Judul: Ijin Pemasangan Reklame (Permanen). Ringkasan: Berisi tentang syarat Ijin Pemasangan Reklame meliputi dasar hukum persyaratan reklame Insidentil, Reklame Permanen (Billboard, Bando, Papan Nama, Baliho), waktu dan masa berlaku di Kabupaten Bojonegoro. Penanggung Jawab: Dinas Perijinan.",
+          "source_url": "https://goo.gl/d3sovn",
+          "similarity": 0.4557832119113753
+        },
+        {
+          "id": 80,
+          "title": "Visi Misi Kabupaten Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Profil Kabupaten Bojonegoro'. Judul: Visi Misi Kabupaten Bojonegoro. Ringkasan: Berisi Visi dan Misi kepemimpinan masa jabatan Bupati dan wakil Bupati. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/visi-dan-misi/",
+          "similarity": 0.4553680883133696
+        },
+        {
+          "id": 78,
+          "title": "Sejarah Kabupaten Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Profil Kabupaten Bojonegoro'. Judul: Sejarah Kabupaten Bojonegoro. Ringkasan: Berisi tentang sejarah dan latar belakang berdirinya Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/sejarah-bojonegoro/",
+          "similarity": 0.44724103077804367
+        }
+      ]
+    },
+    {
+      "question": "Apa saja data aset PPID tahun 2025?",
+      "response": "Berdasarkan data kami, tidak ada dokumen yang tersedia untuk dipertanyakan terkait dengan Data Aset PPID 2025. Namun, kami sarankan Anda menghubungi petugas PPID Kabupaten Bojonegoro untuk mendapatkan informasi terbaru dan lebih akurat.\n\n*Sumber:*\n1. Data Aset PPID 2025 (https://drive.google.com/file/d/1EL_VmOjo2LSP_viR67MqcKLnTeebiah7/view)\n2. Data Aset PPID 2021 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Aset-Inventaris-PPID-2021.pdf)\n3. Aset PPID 2020 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/Aset-PPID-Bojonegoro-2020.pdf)\n4. Dokumen Aset PPID (Aset 2018) (https://drive.google.com/file/d/1oiadaHmEbgWY4nc4g1tgfuWzKI1BlLFw/view)\n5. Dokumen Aset PPID (Aset 2017) (https://drive.google.com/file/d/1wx0QufGJKnvZIJ1xz3McZWzIXTBzasXs/view)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 18,
+          "title": "Data Aset PPID 2025",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2025. Judul: Data Aset PPID 2025.",
+          "source_url": "https://drive.google.com/file/d/1EL_VmOjo2LSP_viR67MqcKLnTeebiah7/view",
+          "similarity": 0.7155509943923739
+        },
+        {
+          "id": 19,
+          "title": "Data Aset PPID 2021",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2021. Judul: Data Aset PPID 2021.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Aset-Inventaris-PPID-2021.pdf",
+          "similarity": 0.6195832657228938
+        },
+        {
+          "id": 20,
+          "title": "Aset PPID 2020",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2020. Judul: Aset PPID 2020.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/Aset-PPID-Bojonegoro-2020.pdf",
+          "similarity": 0.593627562851333
+        },
+        {
+          "id": 21,
+          "title": "Dokumen Aset PPID (Aset 2018)",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2018. Judul: Dokumen Aset PPID (Aset 2018).",
+          "source_url": "https://drive.google.com/file/d/1oiadaHmEbgWY4nc4g1tgfuWzKI1BlLFw/view",
+          "similarity": 0.5741916814048341
+        },
+        {
+          "id": 22,
+          "title": "Dokumen Aset PPID (Aset 2017)",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2017. Judul: Dokumen Aset PPID (Aset 2017).",
+          "source_url": "https://drive.google.com/file/d/1wx0QufGJKnvZIJ1xz3McZWzIXTBzasXs/view",
+          "similarity": 0.5717089057262562
+        }
+      ]
+    },
+    {
+      "question": "Dimana saya bisa melihat daftar aset PPID?",
+      "response": "Berdasarkan data kami, Anda dapat menemukan daftar aset PPID di Dokumen Aset PPID 2020 yang tersedia pada situs web resmi Pendidikan dan Perlindungan Data Sumber Kabupaten Bojonegoro, yaitu http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/Aset-PPID-Bojonegoro-2020.pdf\n\n*Sumber:*\n1. Dokumen Aset PPID (Aset 2018) (https://drive.google.com/file/d/1oiadaHmEbgWY4nc4g1tgfuWzKI1BlLFw/view)\n2. Dokumen Aset PPID (Aset 2017) (https://drive.google.com/file/d/1wx0QufGJKnvZIJ1xz3McZWzIXTBzasXs/view)\n3. Aset PPID 2020 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/Aset-PPID-Bojonegoro-2020.pdf)\n4. Data Aset PPID 2021 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Aset-Inventaris-PPID-2021.pdf)\n5. Data Aset PPID 2025 (https://drive.google.com/file/d/1EL_VmOjo2LSP_viR67MqcKLnTeebiah7/view)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 21,
+          "title": "Dokumen Aset PPID (Aset 2018)",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2018. Judul: Dokumen Aset PPID (Aset 2018).",
+          "source_url": "https://drive.google.com/file/d/1oiadaHmEbgWY4nc4g1tgfuWzKI1BlLFw/view",
+          "similarity": 0.607319923784994
+        },
+        {
+          "id": 22,
+          "title": "Dokumen Aset PPID (Aset 2017)",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2017. Judul: Dokumen Aset PPID (Aset 2017).",
+          "source_url": "https://drive.google.com/file/d/1wx0QufGJKnvZIJ1xz3McZWzIXTBzasXs/view",
+          "similarity": 0.5995420259280609
+        },
+        {
+          "id": 20,
+          "title": "Aset PPID 2020",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2020. Judul: Aset PPID 2020.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/Aset-PPID-Bojonegoro-2020.pdf",
+          "similarity": 0.5933332976062616
+        },
+        {
+          "id": 19,
+          "title": "Data Aset PPID 2021",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2021. Judul: Data Aset PPID 2021.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/08/Aset-Inventaris-PPID-2021.pdf",
+          "similarity": 0.5824344009639786
+        },
+        {
+          "id": 18,
+          "title": "Data Aset PPID 2025",
+          "text": "Dokumen Aset PPID Kabupaten Bojonegoro Tahun 2025. Judul: Data Aset PPID 2025.",
+          "source_url": "https://drive.google.com/file/d/1EL_VmOjo2LSP_viR67MqcKLnTeebiah7/view",
+          "similarity": 0.5819868558277347
+        }
+      ]
+    },
+    {
+      "question": "Apa berita terbaru tentang layanan digital di RSUD Bojonegoro?",
+      "response": "Berdasarkan data kami, tidak ada informasi tentang berita terbaru tentang layanan digital di RSUD Bojonegoro. Namun, dapat disimpulkan bahwa pengelolaan informasi dan dokumentasi di RSUD Bojonegoro telah ditetapkan dalam beberapa surat keputusan resmi.",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 118,
+          "title": "Profil RSUD Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Profil Badan Publik'. Judul: Profil RSUD Bojonegoro. Ringkasan: Berisi tentang Profil  RSUD Bojonegoro meliputi Alamat, nomor telepon/fax, dan email, Visi Misi, Tugas Pokok dan fungsi. Penanggung Jawab: RSUDSOSODORO.",
+          "source_url": "http://www.rssosodoro.com/",
+          "similarity": 0.5662996616249479
+        },
+        {
+          "id": 261,
+          "title": "SK Bupati Bojonegoro Nomor : 188/78/KEP/412.013/2022",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: SK Bupati Bojonegoro Nomor : 188/78/KEP/412.013/2022. Deskripsi: Tentang Pengelola Layanan Informasi dan Dokumentasi Pemerintah Kabupaten Bojonegoro Tahun 2022.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2022/02/SK-PLID-2022.pdf",
+          "similarity": 0.5512137607835123
+        },
+        {
+          "id": 278,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/038/412.45/2015",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/038/412.45/2015. Deskripsi: Tentang SOP Layanan Permohonan informasi melalui Layanan Aspirasi dan Pengaduan Online Rakyat (LAPOR) dan integrasi layanan permohonan informasi melalui LAPOR, SMS Radio Malowopati, Twitter Bupati dan media cetak serta desk layanan informasi PPID Kabupaten Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/Regulasi/038%20Tentang%20SOP%20Integrasi%20LAPOR%20dan%20PPID%20Bojonegoro.pdf",
+          "similarity": 0.5432359606223205
+        },
+        {
+          "id": 262,
+          "title": "SK Bupati Bojonegoro Nomor : 188/201/KEP/412.013/2021",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: SK Bupati Bojonegoro Nomor : 188/201/KEP/412.013/2021. Deskripsi: Tentang Pengelola Informasi dan Dokumentasi Pemerintah Kabupaten Bojonegoro Tahun 2021.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2021/06/SK-PPID-2021.pdf",
+          "similarity": 0.540726798101015
+        },
+        {
+          "id": 191,
+          "title": "Maklumat Pelayanan Pukesmas Pungpungan",
+          "text": "Dokumen Informasi Publik kategori 'Rancangan Peraturan Daerah Kab Bojonegoro'. Judul: Maklumat Pelayanan Pukesmas Pungpungan. Ringkasan: Berisi tentang Maklumat Pelayanan Pukesmas Gayam Kabupaten Bojonegoro Tahun 2017. Penanggung Jawab: PPID/PUkesmas Pungpungan.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/kesehatan/Maklumat%20Pelayanan%20Pukesmas%20Pungpungan.pdf",
+          "similarity": 0.5368158007512159
+        }
+      ]
+    },
+    {
+      "question": "Bagaimana upaya BPBD Bojonegoro mengatasi kekeringan?",
+      "response": "Maaf, saya tidak memiliki informasi tentang upaya BPBD Bojonegoro mengatasi kekeringan. Saya sarankan untuk menghubungi petugas PPID Kabupaten Bojonegoro untuk mendapatkan informasi yang lebih akurat dan terkini.\n\n*Sumber:*\n1. SK Bupati Bojonegoro Nomor 188/234/KEP/412.11/2015 (http://ppid.bojonegorokab.go.id/data/Regulasi/TIM%20TRANSPARANSI%20%20MIGAS%20BOJONEGORO.pdf)\n2. Rencana Kerja BPKKD (http://www.bpkkdbojonegoro.com/publikasi)\n3. Gambaran Umum Kabupaten Bojonegoro (http://ppid.bojonegorokab.go.id/kondisi-geografis/)\n4. Nomor Telepon Penting/ Darurat (https://drive.google.com/file/d/0BwpVeQAUi8</td>\n</tr>\n<tr class=)\n5. SK Bupati Bojonegoro Nomor: 188/234/KEP/412.013/2025 (https://drive.google.com/file/d/1qXGif_poTtsbplus79-XPbw_2k8bOvHQ/view?usp=sharing)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 277,
+          "title": "SK Bupati Bojonegoro Nomor 188/234/KEP/412.11/2015",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: SK Bupati Bojonegoro Nomor 188/234/KEP/412.11/2015. Deskripsi: Tentang Tim Transparansi Kegiatan Usaha Minyak dan Gas Bumi di Kabupaten Bojonegoro Periode 2015-2018.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/Regulasi/TIM%20TRANSPARANSI%20%20MIGAS%20BOJONEGORO.pdf",
+          "similarity": 0.4907039534207235
+        },
+        {
+          "id": 168,
+          "title": "Rencana Kerja BPKKD",
+          "text": "Dokumen Informasi Publik kategori 'Profil Badan Publik'. Judul: Rencana Kerja BPKKD. Ringkasan: Berisi tentang rencana kerja Badan Pengelolaan Keuangan dan kekayaan Daerah Pemerintah Kabupaten Bojonegoro. Penanggung Jawab: BPKKD.",
+          "source_url": "http://www.bpkkdbojonegoro.com/publikasi",
+          "similarity": 0.4869766143939691
+        },
+        {
+          "id": 81,
+          "title": "Gambaran Umum Kabupaten Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Profil Kabupaten Bojonegoro'. Judul: Gambaran Umum Kabupaten Bojonegoro. Ringkasan: Berisi tentang gambaran umum letak geografis atau posisi Kabupaten Bojonegoro, Kondisi Iklim Kabupaten Bojonegoro, Kondisi dan Jumlah Penduduk, Tata Pemerintahan serta keadaan Demografi Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/kondisi-geografis/",
+          "similarity": 0.483083837516429
+        },
+        {
+          "id": 175,
+          "title": "Nomor Telepon Penting/ Darurat",
+          "text": "Dokumen Informasi Publik kategori 'Profil Badan Publik'. Judul: Nomor Telepon Penting/ Darurat. Ringkasan: Berisi tentang nomor-nomor telepon penting/darurat meliputi Pemadam Kebakaran, UGD/RSUD, Ambulan, Polisi Siaga, SAR Brimob, Ganguan Listrik/PLN, Ganguan Air PDAM, BPBD Bojonegoro, Pusdalops, Ganguan Telepon, Forum Peduli Bencana Indonesia (FPBI) Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "https://drive.google.com/file/d/0BwpVeQAUi8</td>\n</tr>\n<tr class=",
+          "similarity": 0.4821615260067309
+        },
+        {
+          "id": 260,
+          "title": "SK Bupati Bojonegoro Nomor: 188/234/KEP/412.013/2025",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: SK Bupati Bojonegoro Nomor: 188/234/KEP/412.013/2025. Deskripsi: Tentang Pengelola Sistem Aspirasi dan Layanan Publik SAPA BUPATI Kabupaten Bojonegoro Tahun 2025.",
+          "source_url": "https://drive.google.com/file/d/1qXGif_poTtsbplus79-XPbw_2k8bOvHQ/view?usp=sharing",
+          "similarity": 0.48064714999913116
+        }
+      ]
+    },
+    {
+      "question": "Apa peringatan dari Dinas Dukcapil Bojonegoro tentang penipuan?",
+      "response": "Berdasarkan data kami, tidak ditemukan informasi tentang peringatan dari Dinas Dukcapil Bojonegoro tentang penipuan. Untuk informasi yang lebih akurat dan terkini, kami sarankan untuk menghubungi petugas PPID Kabupaten Bojonegoro.",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 275,
+          "title": "Surat edaran ke PPID SKPD Kabupaten Bojonegoro Nomor 489/0510/412.45/2016",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat edaran ke PPID SKPD Kabupaten Bojonegoro Nomor 489/0510/412.45/2016. Deskripsi: Hal Pelaksanaan Target Sismon Untuk KIP Tentang Desk PPID, Biaya yang timbul terkait permohonan informasi dan proses sengketa.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/PPID/Surat%20Edaran%20ke%20PPID%20SKPD%20Bojonegoro.jpg",
+          "similarity": 0.4984714331186255
+        },
+        {
+          "id": 16,
+          "title": "PPID Kabupaten Bojonegoro, Hak Anda Untuk Tahu!",
+          "text": "Video Profil: PPID Kabupaten Bojonegoro, Hak Anda Untuk Tahu!. Link Video: https://www.youtube.com/embed/WeeOU71QowU?feature=oembed",
+          "source_url": "https://www.youtube.com/embed/WeeOU71QowU?feature=oembed",
+          "similarity": 0.49826644695815847
+        },
+        {
+          "id": 84,
+          "title": "Kedudukan domisili dan alamat lengkap",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Kedudukan domisili dan alamat lengkap. Ringkasan: Berisi tentang Alamat, nomor telepon, email web PPID Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/kontak/",
+          "similarity": 0.49239903387262984
+        },
+        {
+          "id": 185,
+          "title": "DIPA Dan Realisasi Anggaran Triwulan I 2016",
+          "text": "Dokumen Informasi Publik kategori 'Rancangan Peraturan Daerah Kab Bojonegoro'. Judul: DIPA Dan Realisasi Anggaran Triwulan I 2016. Ringkasan: Berisi tentang Data pagu DIPA dan realisasi pembayaran tahun anggaran 2016 bagi Satker Kab. Bojonegoro dan Kab. Lamongan yang memperoleh dana dari APBN 2016 Triwulan 1, yang meliputi jumlah besaran Pagu DIPA dan realisasi anggaran.. Penanggung Jawab: KPPN Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/da</td>\n</tr>\n<tr class=",
+          "similarity": 0.48793497477494496
+        },
+        {
+          "id": 193,
+          "title": "DIPA Dan Realisasi Anggaran Triwulan 3 Tahun 2018",
+          "text": "Dokumen Informasi Publik kategori 'Rancangan Peraturan Daerah Kab Bojonegoro'. Judul: DIPA Dan Realisasi Anggaran Triwulan 3 Tahun 2018. Ringkasan: Berisi Data pagu DIPA dan realisasi pembayaran tahun anggaran 2018 bagi Satker Kab. Bojonegoro dan Kab. Lamongan yang memperoleh dana dari APBN 2018 Triwulan 2, yang meliputi jumlah besaran Pagu DIPA dan realisasi anggaran.. Penanggung Jawab: KPPN Bojonegoro.",
+          "source_url": "https://ppid.bojonegorokab.go.id/wp-content/up</td>\n</tr>\n<tr class=",
+          "similarity": 0.47808854819325197
+        }
+      ]
+    },
+    {
+      "question": "Bagaimana stok beras cadangan pemerintah Bojonegoro?",
+      "response": "Maaf, saya tidak memiliki informasi tentang stok beras cadangan pemerintah Kabupaten Bojonegoro. Saya sarankan untuk menghubungi petugas PPID untuk mendapatkan informasi yang lebih akurat dan terbaru.\n\n*Sumber:*\n1. Info Harga Disperindag Online (http://disperindag-online.bojonegorokab.go.id/)\n2. Catatan Atas Laporan Keuangan (CALK) 2019 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/APBD2019_PERUBAHAN_CALK_2019.pdf)\n3. PPAS-APBD 2016 (http://ppid.bojonegorokab.go.id/formulir-online/)\n4. Daftar Dana Cadangan Daerah 2017 (https://drive.google.com/file/d/1SmRueSnWO1vy4dMTUBXM5kk8jVBAqkDp/view)\n5. Laporan Aset Tahun 2016 (https://drive.google.com/file/d/0BwpVeQAUi8dPeV9VTkYtdkN1MU0/view)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 180,
+          "title": "Info Harga Disperindag Online",
+          "text": "Dokumen Informasi Publik kategori 'Rancangan Peraturan Daerah Kab Bojonegoro'. Judul: Info Harga Disperindag Online. Ringkasan: Berisi tentang Daftar harga Bahan Pokok dari 5 Pasar di Kabupaten Bojonegoro. Penanggung Jawab: .",
+          "source_url": "http://disperindag-online.bojonegorokab.go.id/",
+          "similarity": 0.5381453808007078
+        },
+        {
+          "id": 58,
+          "title": "Catatan Atas Laporan Keuangan (CALK) 2019",
+          "text": "Dokumen Informasi Publik kategori 'Rekapitulasi Kartu Inventaris Barang KIB D'. Judul: Catatan Atas Laporan Keuangan (CALK) 2019. Ringkasan: Berisi tentang Catatan Atas Laporan Keuangan Pemerintah Kabupaten Bojonegoro Tahun Anggaran 2016. Penanggung Jawab: BPKAD.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/APBD2019_PERUBAHAN_CALK_2019.pdf",
+          "similarity": 0.5272776606642756
+        },
+        {
+          "id": 178,
+          "title": "PPAS-APBD 2016",
+          "text": "Dokumen Informasi Publik kategori 'Rancangan Peraturan Daerah Kab Bojonegoro'. Judul: PPAS-APBD 2016. Ringkasan: Berisi buku Priorutas dan Plafon Anggaran Sementara Anggaran Pendapatan dan Belanja Daerah Kab. Bojonegoro Tahun 2016. Penanggung Jawab: BPKKD.",
+          "source_url": "http://ppid.bojonegorokab.go.id/formulir-online/",
+          "similarity": 0.5094427602440513
+        },
+        {
+          "id": 62,
+          "title": "Daftar Dana Cadangan Daerah 2017",
+          "text": "Laporan Keuangan Pemerintah Kabupaten Bojonegoro Tahun 2017. Dokumen: Daftar Dana Cadangan Daerah 2017.",
+          "source_url": "https://drive.google.com/file/d/1SmRueSnWO1vy4dMTUBXM5kk8jVBAqkDp/view",
+          "similarity": 0.5053841493577557
+        },
+        {
+          "id": 187,
+          "title": "Laporan Aset Tahun 2016",
+          "text": "Dokumen Informasi Publik kategori 'Rancangan Peraturan Daerah Kab Bojonegoro'. Judul: Laporan Aset Tahun 2016. Ringkasan: Berisi tentang Laporan Aset Pemerintah Kabupaten Bojonegoro Tahun 2016. Penanggung Jawab: BPKAD.",
+          "source_url": "https://drive.google.com/file/d/0BwpVeQAUi8dPeV9VTkYtdkN1MU0/view",
+          "similarity": 0.5038819882711901
+        }
+      ]
+    },
+    {
+      "question": "Apa maklumat pelayanan PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, Maklumat Pelayanan PPID Bojonegoro dapat ditemukan dalam Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro' dengan Judul: SOP LAYANAN PERMOHONAN INFORMASI PEJABAT PENGELOLA INFORMASI DAN DOKUMENTASI (PPID) KABUPATEN BOJONEGORO.\n\nDalam dokumen tersebut, terdapat deskripsi tentang Layanan Standar Operasional Prosedur Penjabat Pengelola Informasi dan Dokumentasi (PPID) Kabupaten Bojonegoro.\n\n*Sumber:*\n1. Profil PPID Bojonegoro (http://ppid.bojonegorokab.go.id/bagan/)\n2. Kedudukan domisili dan alamat lengkap (http://ppid.bojonegorokab.go.id/kontak/)\n3. Surat edaran ke PPID SKPD Kabupaten Bojonegoro Nomor 489/0510/412.45/2016 (http://ppid.bojonegorokab.go.id/data/PPID/Surat%20Edaran%20ke%20PPID%20SKPD%20Bojonegoro.jpg)\n4. SOP LAYANAN PERMOHONAN INFORMASI PEJABAT PENGELOLA INFORMASI DAN DOKUMENTASI (PPID) KABUPATEN BOJONEGORO (http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/07/SOP-LAYANAN-PERMOHONAN-INFORMASI-PEJABAT-PENGELOLA.pdf)\n5. Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019 (http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/STANDAR-OPERASIONAL-PROSEDUR-PPID.pdf)",
+      "intent": "tanya_info",
+      "rating": 0,
+      "rating_label": "Skipped",
+      "retrieved_context": [
+        {
+          "id": 83,
+          "title": "Profil PPID Bojonegoro",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Profil PPID Bojonegoro. Ringkasan: Berisi tentang informasi Profil Pejabat Pengelola Informasi dan Dokumentasi Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/bagan/",
+          "similarity": 0.7036988506749142
+        },
+        {
+          "id": 84,
+          "title": "Kedudukan domisili dan alamat lengkap",
+          "text": "Dokumen Informasi Publik kategori 'Informasi Tentang PPID Kab. Bojonegoro'. Judul: Kedudukan domisili dan alamat lengkap. Ringkasan: Berisi tentang Alamat, nomor telepon, email web PPID Kabupaten Bojonegoro. Penanggung Jawab: PPID.",
+          "source_url": "http://ppid.bojonegorokab.go.id/kontak/",
+          "similarity": 0.7031661522560152
+        },
+        {
+          "id": 275,
+          "title": "Surat edaran ke PPID SKPD Kabupaten Bojonegoro Nomor 489/0510/412.45/2016",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat edaran ke PPID SKPD Kabupaten Bojonegoro Nomor 489/0510/412.45/2016. Deskripsi: Hal Pelaksanaan Target Sismon Untuk KIP Tentang Desk PPID, Biaya yang timbul terkait permohonan informasi dan proses sengketa.",
+          "source_url": "http://ppid.bojonegorokab.go.id/data/PPID/Surat%20Edaran%20ke%20PPID%20SKPD%20Bojonegoro.jpg",
+          "similarity": 0.6994740904693008
+        },
+        {
+          "id": 288,
+          "title": "SOP LAYANAN PERMOHONAN INFORMASI PEJABAT PENGELOLA INFORMASI DAN DOKUMENTASI (PPID) KABUPATEN BOJONEGORO",
+          "text": "Regulasi Kategori 'SOP Layanan Informasi PPID kabupaten Bojonegoro 2025'. Judul: SOP LAYANAN PERMOHONAN INFORMASI PEJABAT PENGELOLA INFORMASI DAN DOKUMENTASI (PPID) KABUPATEN BOJONEGORO.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2025/07/SOP-LAYANAN-PERMOHONAN-INFORMASI-PEJABAT-PENGELOLA.pdf",
+          "similarity": 0.6955317431135383
+        },
+        {
+          "id": 268,
+          "title": "Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019",
+          "text": "Regulasi Kategori 'Surat Keputusan Layanan Informasi PPID Kabupaten Bojonegoro'. Judul: Surat Keputusan Ketua PPID Nomor 188/096/412.213/2019. Deskripsi: Tentang Layannan Standar Operasional Prosdur Penjabat Pengelola Informasi dan Dokumentasi (PPID) Kabupaten Bojonegoro.",
+          "source_url": "http://ppid.bojonegorokab.go.id/wp-content/uploads/2020/08/STANDAR-OPERASIONAL-PROSEDUR-PPID.pdf",
+          "similarity": 0.6924796857892427
+        }
+      ]
+    }
+  ]
+}

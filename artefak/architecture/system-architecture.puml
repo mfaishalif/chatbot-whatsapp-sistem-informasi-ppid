@@ -1,0 +1,83 @@
+@startuml
+!theme plain
+title System Architecture Diagram - Chatbot WhatsApp PPID
+
+' Styling
+skinparam componentStyle uml2
+skinparam component {
+  BackgroundColor<<Frontend>> LightBlue
+  BackgroundColor<<Backend>> LightGreen
+  BackgroundColor<<Database>> LightYellow
+  BackgroundColor<<AI>> LightPink
+  BackgroundColor<<External>> LightGray
+}
+
+' External Actors and Systems
+actor "Public User\n(WhatsApp)" as UserWA
+actor "Admin/Public\n(Web Browser)" as UserWeb
+component "WhatsApp Platform\n(Meta API)" as MetaAPI <<External>>
+component "PPID Website\n(Source)" as PPIDWeb <<External>>
+
+' Internal System Boundary
+package "Docker Container Environment" {
+    
+    ' Frontend
+    component "Frontend\n(React + Vite)" as Frontend <<Frontend>>
+    note bottom of Frontend: Port 80 (Nginx)
+
+    ' Backend Services
+    component "Backend API\n(FastAPI)" as Backend <<Backend>>
+    note right of Backend: Port 8000\nCore Business Logic
+    
+    component "WhatsApp Service\n(FastAPI)" as WAService <<Backend>>
+    note right of WAService: Port 8001\nWebhook Handler
+    
+    component "Scraper Service\n(FastAPI)" as Scraper <<Backend>>
+    note right of Scraper: Port 8002\nScheduler & Scraping
+
+    ' Data & AI Layer
+    database "TimescaleDB\n(PostgreSQL 17)" as DB <<Database>>
+    note bottom of DB: Port 5432\npgvector Enabled
+    
+    database "Redis" as Redis <<Database>>
+    note bottom of Redis: Port 6379\nCache & Queue
+    
+    component "Ollama\n(LLM Engine)" as Ollama <<AI>>
+    note bottom of Ollama: Port 11434\nLlama 3.2, Qwen 2.5, BGE-M3
+
+}
+
+' Relationships
+
+' Web Flow
+UserWeb --> Frontend : HTTPS/HTTP
+Frontend --> Backend : REST API
+Frontend --> WAService : REST API
+Frontend --> Scraper : REST API
+
+' WhatsApp Flow
+UserWA --> MetaAPI : Sends Message
+MetaAPI --> WAService : Webhook Event (Message)
+WAService --> MetaAPI : Send Reply
+
+' Backend Internals
+Backend --> DB : Read/Write
+Backend --> Redis : Cache
+Backend --> Ollama : Inference (RAG)
+
+' WA Service Internals
+WAService --> DB : Read/Write (History)
+WAService --> Redis : Queue/Context
+WAService --> Ollama : Chat Generation
+
+' Scraper Internals
+Scraper --> PPIDWeb : HTTP Get/Parse
+Scraper --> DB : Store Vectors/Data
+Scraper --> Ollama : Generate Embeddings
+
+' Infrastructure Dependencies
+Backend ..> DB : Depends On
+WAService ..> DB : Depends On
+Scraper ..> DB : Depends On
+
+@enduml

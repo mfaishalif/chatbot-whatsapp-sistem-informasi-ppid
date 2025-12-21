@@ -18,6 +18,7 @@ Feature: Registrasi Form Permohonan Informasi
     And user selects "Email" for "Cara Mendapatkan Salinan Informasi"
     And user clicks "Kirim Permohonan"
     Then user should see a success toast message "Formulir berhasil dikirim!"
+    And user should see the ticket number "005/PPID/VI/2025" in a success card
 
   Scenario: Submission with Incomplete Data
     Given user navigates to the "Form Permohonan Informasi" page

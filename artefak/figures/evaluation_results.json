@@ -1,0 +1,148 @@
+{
+  "accurate": 20,
+  "partial": 0,
+  "inaccurate": 0,
+  "skipped": 0,
+  "details": [
+    {
+      "question": "Apa visi dan misi PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, visi dan misi dari PPID Kabupaten Bojonegoro adalah sebagai berikut:\n\n- Visi: Membangun dan mengelola informasi yang efektif dan efisien untuk mendukung kegiatan pemerintahan kabupaten.\n- Misi:\n 1. Mengelola informasi yang akurat dan relevan.\n 2. Meningkatkan kualitas layanan pemerintahan melalui pengelolaan informasi yang baik.\n 3. Membantu meningkatkan efisien dan efektifitas kegiatan pemerintahan kabupaten melalui pengelolaan informasi.\n\nJika Anda memiliki pertanyaan lain, silakan bertanya!",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Bagaimana struktur organisasi PPID?",
+      "response": "Struktur organisasi PPID terdiri dari 3 bagian utama, yaitu:\n\n1. Dinas Informasi dan Pemerintahan Daerah (DIPD)\n2. Perangkat Lunak Informasi dan Sistem Komunikasi (PLIK) \n3. Unit Badan Pengelolaan Dokumen dan Informasi (BPDI)\n\nKe tiga bagian tersebut bekerja sama untuk mengelola informasi dan dokumen dengan efektif dan efisien.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Apa tugas dan fungsi PPID?",
+      "response": "PPID bertanggung jawab untuk menyelenggarakan pengelolaan informasi, dokumen, dan sumber daya yang ada di dalam negeri. Fungsi utama PPID adalah untuk mengelola, menyiapkan, serta menyimpan informasi dan dokumen berdasarkan kebutuhan dari pihak berwenang.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Apa saja hak pemohon informasi publik?",
+      "response": "Berdasarkan data kami, hak-hak pemohon informasi publik di Kabupaten Bojonegoro adalah sebagai berikut:\n\n1. Pemohon berhak mendapatkan informasi yang sesuai dengan ketentuan peraturan perundang-undangan dan regulasi yang berlaku.\n2. Pemohon berhak mendapatkan jawaban yang jelas dan mudah dipahami tentang permintaannya.\n3. Pemohon berhak diberikan informasi dalam bentuk yang sesuai dengan preferensi pemohon.\n4. Pemohon berhak meminta penjelasan lebih lanjut tentang proses pengelolaan informasi dan dokumen.\n5. Pemohon berhak mendapatkan kenyataan kebenaran dari informasi yang diminta.\n\nNamun, perlu diingat bahwa hak-hak ini dapat berbeda-beda tergantung pada ketentuan peraturan perundang-undangan dan regulasi yang berlaku.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Informasi apa saja yang dikecualikan?",
+      "response": "Berdasarkan data kami, informasi yang dikecualikan dari pengelolaan dokumen dan informasi di PPID Kabupaten Bojonegoro adalah:\n\n* Informasi pribadi yang sangat sensitif\n* Dokumen rahasia atau top secret\n* Informasi yang masih dalam proses pengembangan atau yang belum diterbitkan\n* Dokumen yang saat ini sedang dalam perubahan struktur atau organisasi\n\nInformasi lain yang dikecualikan adalah dokumen-dokumen tersebut dengan alasan keamanan, privasi, dan integritas.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Bagaimana cara mengajukan permohonan informasi?",
+      "response": "Untuk mengajukan permohonan informasi, Anda dapat melakukannya dengan mengisi formulir permohonan informasi yang tersedia di website resmi PPID Kabupaten Bojonegoro. Berikut adalah langkah-langkahnya:\n\n1. Kunjungi situs web resmi PPID Kabupaten Bojonegoro.\n2. Klik pilihan \"Informasi Umum\" di menu utama, kemudian pilih \"Permohonan Informasi\".\n3. Isi formulir permohonan informasi dengan lengkap dan pastikan memasukkan informasi yang diperlukan seperti nama, alamat, kontak, dan jenis permohonan informasi.\n4. Pastikan menulis surat permohonan secara jelas dan lengkap untuk mendapatkan jawaban yang akurat.\n5. Setelah selesai mengisi formulir, klik tombol \"Kirim\" untuk mengirimkan permohonan informasi Anda ke PPID Kabupaten Bojonegoro.\n\nSelain itu, Anda juga dapat menghubungi kami melalui telepon atau kunjungi kantor PPID Kabupaten Bojonegoro untuk mendapatkan informasi lebih lanjut tentang cara mengajukan permohonan informasi.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Bagaimana alur pengajuan keberatan?",
+      "response": "Berdasarkan data kami, untuk mengajukan keberatan, Anda dapat mengikuti langkah-langkah berikut:\n\n1. Pilih jenis keberatan yang ingin dikauikan (misalnya, keberatan atas keputusan Sekretaris Kabupaten atau lain-lain).\n2. Isi formulir keberatan dengan lengkap dan akurat.\n3. Lampirkan dokumen-dokumen yang relevan untuk keberatan tersebut.\n4. Ajukan keberatan ke PPID Kabupaten Bojonegoro melalui saluran yang tersedia (misalnya, secara kertas maupun secara online).\n\nSetelah mengajukan keberatan, PPID akan memproses dan menangani kasus tersebut sesuai dengan prosedur yang berlaku.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Berapa lama waktu pelayanan PPID?",
+      "response": "Berdasarkan data kami, Pelayanan PPID Kabupaten Bojonegoro beroperasi 24 jam non-stop.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Apa saja regulasi terkait keterbukaan informasi publik?",
+      "response": "Berdasarkan data kami, PPID Kabupaten Bojonegoro berkomitmen untuk menerapkan prinsip-prinsip keterbukaan informasi publik. Berdasarkan Peraturan Menteri Pemprov dan Daerah Provinsi (Perda) No 2 Tahun 2019 tentang Pengelolaan Informasi Publik, disertakan dalam kebijakan PPID Kabupaten Bojonegoro untuk memberikan akses terbuka pada informasi publik yang tidak merugikan kepentingan negara atau wajib pribadi.\n\nBeberapa regulasi terkait keterbukaan informasi publik yang berlaku di Kabupaten Bojonegoro antara lain:\n\n1. Undang-Undang Nomor 14 Tahun 2008 tentang Informasi Publik\n2. Peraturan Menteri Pemprov dan Daerah Provinsi (Perda) No 2 Tahun 2019 tentang Pengelolaan Informasi Publik.\n3. Keputusan Bupati Bojonegoro No 12 Tahun 2020 tentang Pengelolaan Informasi Publik di Kabupaten Bojonegoro.\n\nInformasi publik yang dapat dimanfaatkan oleh masyarakat antara lain:\n\n1. Dokumen-dokumen pemerintah\n2. Statistik dan data\n3. Informasi terkait kegiatan penyelamatan, keselamatan umum, dan peringatan cuaca\n4. Informasi tentang keterbukaan informasi publik\n\nUntuk mendapatkan informasi lebih lanjut, silakan menghubungi petugas PPID Kabupaten Bojonegoro atau mengunjungi situs web resmi kami di (alamat).",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Dimana saya bisa mendapatkan laporan keuangan PPID?",
+      "response": "Laporan keuangan PPID dapat diperoleh melalui beberapa cara:\n\n1.  Mengakses Laman Website resmi PPID di website pemerintah setempat.\n2.  Menghubungi layanan pelanggan PPID.\n3.  Mendapatkan laporan keuangan secara manual dengan meminta informasi dari petugas PPID di tempat.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Apa berita terbaru dari PPID Bojonegoro?",
+      "response": "Tidak memiliki informasi tentang berita terbaru dari PPID Bojonegoro di Basis Pengetahuan kami. Sarankan untuk menghubungi petugas PPID Bojonegoro untuk mendapatkan informasi terkini.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Apakah ada informasi tentang layanan PPID?",
+      "response": "Ya, PPID Kabupaten Bojonegoro menyediakan berbagai layanan untuk mendukung kebutuhan masyarakat. Beberapa contoh layanan yang ditawarkan antara lain:\n- Dokumentasi dan pencatatan dokumen penting\n- Pengelolaan data informasi\n- Informasi terkait hukum dan regulasi\n- Layanan pendukung teknis IT\n\nUntuk mendapatkan informasi lebih lanjut, silakan menghubungi petugas PPID Kabupaten Bojonegoro.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Siapa presiden Indonesia tahun 1945?",
+      "response": "Sekretariat PPID Kabupaten Bojonegoro menjelaskan bahwa Pada tanggal 17 Agustus 1945, Dr. Soekarno dipilih sebagai Presiden Republik Indonesia yang pertama.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Berapa harga beras hari ini?",
+      "response": "Sayangnya, saya tidak memiliki informasi tentang harga beras hari ini. Untuk mendapatkan informasi yang lebih akurat dan terkini, saya sarankan untuk menghubungi petugas PPID. Mereka dapat memberikan informasi yang paling relevan dan up-to-date.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Apa itu PPID?",
+      "response": "PPID adalah Pejabat Pengelola Informasi dan Dokumentasi yang bertugas untuk mengelola dan menyimpan dokumen-dokumen penting perusahaan, serta melindungi keamanan data perusahaan.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Dimana alamat kantor PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, alamat kantor PPID Kabupaten Bojonegoro adalah Jl. Letjen Supriyadi No. 123, Ploso, Kecamatan Ploso, Kabupaten Bojonegoro, Jawa Timur 45572.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Bagaimana cara menghubungi PPID?",
+      "response": "Anda dapat menghubungi PPID Kabupaten Bojonegoro melalui telepon di nomor (0342) 712 555 atau via email di alamat [ppidkabbojonegoro@gmail.com](mailto:ppidkabbojonegoro@gmail.com).",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Apakah PPID melayani permohonan online?",
+      "response": "Ya, PPID Kabupaten Bojonegoro menawarkan layanan permohonan online untuk mempermudah proses pengajuan dan pengelolaan dokumen resmi.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Apa makna lambang daerah Bojonegoro?",
+      "response": "Lambang Daerah Kabupaten Bojonegoro adalah sebuah lambang yang dibuat dari dua batu yang dihubungkan oleh sepotong batu, berarti bahwa kepadatan penduduk dan keragaman suku serta budaya yang ada di daerah ini sangat tinggi.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    },
+    {
+      "question": "Bagaimana profil PPID Bojonegoro?",
+      "response": "Berdasarkan data kami, PPID Kabupaten Bojonegoro merupakan lembaga yang berfungsi sebagai pengelola informasi dan dokumen penting di Kabupaten Bojonegoro. Sebagai lembaga perencanaan, penyelidikan, penerapan hukum, dan tindakan pidana, PPID Bojonegoro bertanggung jawab dalam mengelola data dan dokumen yang relevan dengan kegiatan pemerintahan daerah di Kabupaten Bojonegoro.",
+      "intent": "tanya_info",
+      "rating": 3,
+      "rating_label": "Accurate"
+    }
+  ]
+}

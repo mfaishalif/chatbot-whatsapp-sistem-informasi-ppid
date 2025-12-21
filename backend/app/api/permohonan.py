@@ -182,8 +182,36 @@ def download_berkas(
         media_type=berkas.tipe_mime
     )
 
+import httpx
+import logging
+
+logger = logging.getLogger(__name__)
+
+async def send_whatsapp_notification(phone_number: str, message: str):
+    """
+    Mengirim notifikasi WhatsApp menggunakan internal service.
+    """
+    try:
+        # Gunakan internal DNS name 'whatsapp-service' yang didefinisikan di docker-compose
+        service_url = "http://whatsapp-service:8001/api/whatsapp/send-test"
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.post(
+                service_url, 
+                params={"phone_number": phone_number, "message": message},
+                timeout=10.0
+            )
+            
+            if response.status_code == 200:
+                logger.info(f"Notifikasi WhatsApp berhasil dikirim ke {phone_number}")
+            else:
+                logger.error(f"Gagal mengirim notifikasi WhatsApp: {response.status_code} - {response.text}")
+                
+    except Exception as e:
+        logger.error(f"Error saat mengirim notifikasi WhatsApp: {e}")
+
 @router.put("/permohonan/{permohonan_id}/status", response_model=PermohonanInformasi)
-def update_status(
+async def update_status(
     *,
     session: Session = Depends(get_db),
     permohonan_id: int,
@@ -191,10 +219,31 @@ def update_status(
 ):
     """
     Update status permohonan (misal: dari pending ke diproses).
+    Dikirim notifikasi WA ke pemohon jika status berubah.
     """
-    permohonan = update_permohonan_status(session, permohonan_id=permohonan_id, status=status_update.status)
-    if not permohonan:
+    # Ambil data lama untuk cek nomor HP
+    old_permohonan = get_permohonan_by_id(session, permohonan_id)
+    if not old_permohonan:
         raise HTTPException(status_code=404, detail="Permohonan tidak ditemukan")
+
+    # Update status
+    permohonan = update_permohonan_status(session, permohonan_id=permohonan_id, status=status_update.status)
+    
+    # Kirim notifikasi jika berhasil update
+    if permohonan and permohonan.no_telpon:
+        message = ""
+        if status_update.status.lower() == "diproses":
+            message = f"Halo {permohonan.nama_lengkap}, permohonan informasi Anda dengan tiket *0{permohonan.id_permohonan}/PPID/VI/2025* sedang *DIPROSES*. Mohon tunggu update selanjutnya."
+        elif status_update.status.lower() == "selesai":
+            message = f"Halo {permohonan.nama_lengkap}, permohonan informasi Anda dengan tiket *0{permohonan.id_permohonan}/PPID/VI/2025* telah *SELESAI*. Silakan cek email atau datang ke kantor untuk pengambilan dokumen."
+        elif status_update.status.lower() == "ditolak":
+            message = f"Halo {permohonan.nama_lengkap}, mohon maaf permohonan informasi Anda dengan tiket *0{permohonan.id_permohonan}/PPID/VI/2025* *DITOLAK*. Silakan hubungi admin untuk detail lebih lanjut."
+        
+        if message:
+            # Panggil fungsi async sebagai background task atau await langsung
+            # Untuk simplisitas di sini kita await langsung (bisa diimprove pakai BackgroundTasks)
+            await send_whatsapp_notification(permohonan.no_telpon, message)
+
     return permohonan
 
 @router.post("/permohonan", response_model=PermohonanInformasi)

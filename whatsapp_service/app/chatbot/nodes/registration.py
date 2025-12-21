@@ -16,8 +16,8 @@ QUESTIONS = [
     "📱 Nomor HP/WhatsApp aktif kamu?",
     "📋 Informasi apa yang kamu butuhkan? Ceritakan dengan detail ya",
     "🎯 Untuk apa informasi ini akan digunakan?",
-    "📖 Mau dapat informasinya dengan cara apa?\n   • Ketik *Melihat* - untuk lihat langsung\n   • Ketik *Salinan* - untuk dapat copy-nya",
-    "📬 Salinannya mau dikirim lewat mana?\n   • *Langsung* - ambil di kantor\n   • *Email* - kirim via email\n   • *Kurir/Pos* - dikirim ke alamat",
+    "📖 Mau dapat informasinya dengan cara apa?\n   • Ketik *Melihat* - melihat/membaca\n   • Ketik *Dengar* - mendengarkan\n   • Ketik *Salinan* - memperoleh salinan informasi",
+    "📬 Salinannya mau dikirim lewat mana?\n   • *Langsung* - ambil di kantor\n   • *Kurir*\n   • *Pos*\n   • *Faksimili*\n   • *Email*",
     "📷 Sekarang upload foto KTP kamu.\n   (Ketik *skip* kalau mau upload nanti via web)",
     "📄 Ada dokumen pendukung/proposal? (Opsional)\n   (Ketik *skip* kalau tidak ada)",
     "Konfirmasi"
@@ -95,28 +95,30 @@ def validate_input(step: int, content: str) -> tuple[bool, str]:
         return True, cleaned
             
     elif step == 8: # Cara Memperoleh
-        if "lihat" in content.lower() or "baca" in content.lower():
-            return True, "Melihat/Membaca/Mendengarkan"
-        elif "dengar" in content.lower():
-            return True, "Melihat/Membaca/Mendengarkan"
-        elif "salinan" in content.lower():
-            return True, "Mendapatkan Salinan Informasi"
+        msg = content.lower()
+        if "lihat" in msg or "baca" in msg:
+            return True, "tertulis"
+        elif "dengar" in msg:
+            return True, "lisan"
+        elif "salinan" in msg:
+            return True, "salinan"
         else:
-            return False, "🤔 Ketik salah satu ya:\n• *Melihat* - lihat langsung\n• *Salinan* - dapat copy-nya"
+            return False, "🤔 Ketik salah satu ya:\n• *Melihat* - melihat/membaca\n• *Dengar* - mendengarkan\n• *Salinan* - memperoleh salinan"
             
     elif step == 9: # Cara Mendapat
-        if "langsung" in content.lower():
-            return True, "Mengambil Langsung"
-        elif "kurir" in content.lower():
-            return True, "Kurir"
-        elif "pos" in content.lower():
-            return True, "Pos"
-        elif "fax" in content.lower() or "faksimili" in content.lower():
-            return True, "Faksimili"
-        elif "email" in content.lower():
-            return True, "Email"
+        msg = content.lower()
+        if "langsung" in msg or "ambil" in msg:
+            return True, "ambil"
+        elif "kurir" in msg:
+            return True, "kurir"
+        elif "pos" in msg:
+            return True, "pos"
+        elif "fax" in msg or "faksimili" in msg:
+            return True, "faksimili"
+        elif "email" in msg:
+            return True, "email"
         else:
-            return False, "🤔 Ketik salah satu ya:\n• *Langsung* - ambil di kantor\n• *Email* - kirim via email\n• *Kurir/Pos* - dikirim ke alamat"
+            return False, "🤔 Ketik salah satu ya:\n• *Langsung*\n• *Kurir*\n• *Pos*\n• *Faksimili*\n• *Email*"
     elif step == 10: # KTP Upload
         # Format: upload:ktp:filename.jpg:base64data
         # Atau: skip
