@@ -5,7 +5,7 @@
 **Pembagian Tugas:**
 1.  **Faishal (Ketua):** Scene 1 (Meta Setup) & Scene 10 (Penutup).
 2.  **Austhey:** Scene 2 (Git/Env) & Scene 3 (Docker).
-3.  **Arditya:** Scene 4 (DB Migration) & Scene 5 (Admin Scraping).
+3.  **Arditya:** Scene 4 (DB Migration) & Scene 5 (Admin Scraping).ac 
 4.  **Raihan:** Scene 6 (Chatbot RAG) & Scene 7 (Chatbot Registrasi).
 5.  **Usman:** Scene 8 (Web Form) & Scene 9 (Admin Action).
 
@@ -23,19 +23,27 @@
         *   Isi nama aplikasi (misal: "PPID Chatbot").
     2.  **Setup WhatsApp Product:**
         *   Scroll ke bawah, cari "WhatsApp" -> Klik "Set up".
-    3.  **Dapatkan Kredensial:**
-        *   Di menu sidebar: **API Setup**.
-        *   Copy **Temporary Access Token**.
+    3.  **Setup Test Number (Penting):**
+        *   Masuk menu **WhatsApp > Getting Started**.
+        *   Lihat "Test Phone Number" (otomatis disediakan Meta).
+        *   Tambahkan nomor HP Anda sendiri di bagian "Recipient Number" agar bisa menerima pesan saat testing.
+    4.  **Dapatkan Kredensial API:**
+        *   Di halaman yang sama (**API Setup**).
+        *   Copy **Temporary Access Token** (Berlaku 24 jam).
         *   Copy **Phone Number ID**.
-    4.  **Konfigurasi Webhook (Opsional):**
-        *   Tunjukkan menu **Configuration**.
-        *   Jelaskan bahwa `Verify Token` nanti kita set sendiri.
+        *   Simpan kedua nilai ini untuk dimasukkan ke file `.env`.
+    5.  **Konfigurasi Webhook (Opsional di Awal):**
+        *   Masuk menu **Configuration**.
+        *   Klik "Edit" pada Webhook.
+        *   Jelaskan bahwa `Callback URL` akan diisi domain publik (atau Tunnel Ngrok) dan `Verify Token` kita tentukan sendiri.
 *   **Narasi (Voiceover):**
-    "Sebelum masuk ke kode, langkah pertama adalah menyiapkan 'rumah' bagi chatbot kita di platform Meta.
+    "Sebelum masuk ke kode, langkah krusial adalah menyiapkan 'rumah' bagi chatbot kita di platform Meta Developer.
     
-    Buka `developers.facebook.com` dan buat aplikasi tipe bisnis baru. Setelah itu, tambahkan produk WhatsApp.
+    Pertama, buat aplikasi bisnis baru dan tambahkan produk WhatsApp.
     
-    Di halaman **API Setup**, Meta memberikan kita dua kunci penting: `Access Token` dan `Phone Number ID`. Kredensial inilah yang nanti akan menjadi jembatan antara kode Python kita dengan server WhatsApp. Simpan kedua nilai ini untuk tahap konfigurasi selanjutnya."
+    Yang sering terlewat: **Tambahkan nomor HP Anda sebagai Recipient** di menu 'Getting Started'. Tanpa ini, pesan test tidak akan masuk.
+    
+    Selanjutnya, Meta menyediakan dua "kunci emas": **Temporary Access Token** dan **Phone Number ID**. Salin dan amankan kedua kredensial ini, karena sifatnya sensitif dan wajib ada di konfigurasi server kita nanti."
 
 ### 👤 PIC: Austhey Nikolaus Kris Prafena
 
@@ -120,62 +128,79 @@
 ## 🎬 Bagian 3: Demo Fitur Utama (2 Menit)
 ### 👤 PIC: Muhammad Raihan Arsy Adiphda
 
+> **🎭 Persona Demo:**
+> *   **Nama:** Budi Santoso (Mahasiswa Tingkat Akhir).
+> *   **Kebutuhan:** Sedang menyusun skripsi, butuh data cepat dan ringkas.
+> *   **Karakter:** Tech-savvy, lebih suka chat daripada buka web.
+
 **Scene 6: Chatbot WhatsApp (RAG - Tanya Jawab Cerdas)**
 *   **Visual:** Aplikasi WhatsApp / Web WA.
 *   **Aksi:**
-    1.  Kirim pesan: *"Apa visi dan misi PPID?"*
-    2.  Kirim pesan: *"Siapa Ketua PPID saat ini?"*
-    3.  Kirim pesan di luar konteks: *"Resep nasi goreng enaknya gimana?"* (Pastikan bot menolak).
+    1.  Kirim pesan: *"Apa tugas dan kewenangan PPID?"*
+    2.  Kirim pesan: *"Siapa nama atasan PPID Utama?"*
+    3.  Kirim pesan di luar konteks: *"Rekomendasi cafe hits di Bojonegoro"* (Pastikan bot menolak).
 *   **Narasi (Voiceover):**
-    "Masuk ke fitur inti: Chatbot WhatsApp.
+    "Budi, seorang mahasiswa, membutuhkan referensi untuk skripsinya.
     
-    Ketika warga bertanya, misalnya 'Apa visi misi PPID?', sistem RAG (*Retrieval-Augmented Generation*) akan bekerja. Chatbot mencari dokumen relevan yang tadi kita *scrape*, lalu menyusun jawaban yang akurat, lengkap dengan sumber referensinya.
-    
-    Bahkan untuk pertanyaan spesifik seperti 'Siapa Ketua PPID?', chatbot mampu mengekstrak nama pejabat yang tepat dari dokumen SK atau LHKPN. Namun, jika ditanya hal di luar konteks pemerintahan, seperti 'resep masakan', chatbot akan menolak dengan sopan untuk menjaga integritas layanan."
+    Saat Budi bertanya 'Apa tugas PPID?', sistem RAG langsung menjawab dari Perbup No. 22 Tahun 2018. Chatbot juga cerdas menyaring pertanyaan relevan. Jika Budi bertanya soal 'cafe hits', bot akan menolak dengan sopan, menjaga profesionalitas layanan publik."
 
 **Scene 7: Registrasi Permohonan Interaktif (Chatbot)**
 *   **Visual:** Aplikasi WhatsApp / Web WA.
-*   **Aksi:**
+*   **Aksi (Gunakan data berikut):**
     1.  User chat: *"Daftar permohonan"*
-    2.  Bot: *"Boleh tau nama lengkap kamu?"* -> User isi Nama.
-    3.  Bot: *"Ketik NIK kamu"* -> User isi NIK.
-    4.  (Percepat visual) Isi Kontak & Rincian Informasi.
-    5.  Bot request upload KTP -> User upload gambar.
-    6.  Bot memberikan **Nomor Tiket**.
+    2.  Bot: *"Nama lengkap?"* -> Ketik: **Budi Santoso**
+    3.  Bot: *"NIK?"* -> Ketik: **3522102005990001**
+    4.  Bot: *"Email?"* -> Ketik: **budi.s@email.com**
+    5.  Bot: *"Informasi yang dibutuhkan?"* -> Ketik: **Data Realisasi Anggaran Bansos 2024**
+    6.  Bot: *"Tujuan?"* -> Ketik: **Penelitian Skripsi**
+    7.  Bot: *"Cara Memperoleh?"* -> Pilih: **Salinan**
+    8.  Bot: *"Cara Kirim?"* -> Pilih: **Email**
+    9.  Bot request KTP -> Upload gambar KTP dummy.
+    10. Bot memberikan **Nomor Tiket**.
 *   **Narasi (Voiceover):**
-    "Selain tanya jawab, kami menyadari bahwa warga butuh kemudahan administrasi.
+    "Budi memutuskan untuk meminta data lengkap. Tanpa perlu login ke website, ia memulai proses registrasi langsung di WA.
     
-    Lihat bagaimana warga bisa mengajukan permohonan informasi resmi **langsung dari chat**. Chatbot memandu satu per satu: mulai dari minta nama, NIK, hingga rincian informasi.
-    
-    Interaksi ini terasa natural seperti mengobrol dengan petugas asli. Warga bahkan bisa mengupload foto KTP langsung di sini. Setelah selesai, sistem otomatis menerbitkan **Nomor Tiket** pelacakan. Tanpa perlu install aplikasi tambahan, semua selesai di WhatsApp."
+    Chatbot memandu Budi langkah demi langkah. Input NIK, kebutuhan data 'Anggaran Bansos', hingga upload KTP dilakukan tanpa keluar dari aplikasi. Dalam waktu kurang dari 2 menit, Budi sudah mengantongi Nomor Tiket resmi."
 
 ### 👤 PIC: Usman
 
+> **🎭 Persona Demo:**
+> *   **Nama:** Siti Aminah (Perwakilan LSM Lingkungan).
+> *   **Kebutuhan:** Laporan AMDAL Pabrik Pupuk.
+> *   **Karakter:** Formal, detail, menyimpan arsip digital di laptop.
+
 **Scene 8: Permohonan via Web Form (Alternatif)**
 *   **Visual:** Browser buka halaman Formulir Online (Link dari bot).
-*   **Aksi:**
-    1.  Isi formulir simulasi (Nama, NIK, Rincian Informasi).
-    2.  Upload file dummy (KTP/Surat Pengantar).
-    3.  Submit -> Muncul **Nomor Tiket**.
+*   **Aksi (Gunakan data berikut):**
+    1.  **Nama:** Siti Aminah
+    2.  **NIK:** 3522106008880002
+    3.  **No HP:** 08123456789 (Nomor WA aktif untuk demo notifikasi)
+    4.  **Rincian Informasi:** Dokumen AMDAL Pembangunan Pabrik Pupuk di Kec. Kalitidu
+    5.  **Tujuan:** Pengawasan Swadaya Masyarakat
+    6.  **Cara Memperoleh:** Melihat/Membaca
+    7.  **Upload:** KTP & Surat Pengantar LSM (Dummy PDF).
+    8.  **Submit** -> Catat Nomor Tiket.
 *   **Narasi (Voiceover):**
-    "Bagi warga yang lebih nyaman menggunakan komputer, kami juga menyediakan Formulir Online yang terintegrasi penuh.
+    "Di sisi lain, ada Ibu Siti dari LSM yang membutuhkan pengajuan dokumen legal secara formal. Ia menggunakan Web Form di laptopnya.
     
-    Formulir ini memiliki validasi lengkap. Warga bisa melampirkan berkas pendukung dengan mudah. Data yang masuk dari Web maupun WhatsApp akan bermuara di satu database pusat yang sama, memastikan tidak ada permohonan yang tercecer."
+    Formulir ini memfasilitasi upload berkas pendukung dalam ukuran besar dan pengisian data yang lebih terstruktur. Setelah Ibu Siti klik kirim, data ini langsung terintegrasi ke sistem yang sama dengan WhatsApp tadi."
 
 **Scene 9: Dashboard Admin - Tindak Lanjut**
 *   **Visual:** Dashboard Admin > Menu **Antrian Permohonan**.
 *   **Aksi:**
-    1.  Tunjukkan permohonan baru yang baru saja masuk (Status: *Menunggu*).
-    2.  Klik tombol **Detail/Edit**.
-    3.  Ubah status menjadi **Diterima** atau **Selesai**.
+    1.  Tunjukkan ada 2 permohonan masuk:
+        *   **Budi (via WA):** Bansos.
+        *   **Siti (via Web):** AMDAL.
+    2.  Klik **Detail** pada permohonan Budi (atau yang termudah).
+    3.  Ubah status menjadi **Diterima**.
     4.  Simpan.
-    5.  (Optional) Tunjukkan notifikasi masuk ke WA warga.
+    5.  **(PENTING) Tampilkan layar HP:** Notifikasi WA masuk ke HP Budi: *"Status permohonan Anda: DITERIMA"*.
 *   **Narasi (Voiceover):**
-    "Terakhir, mari kita lihat dari sisi Admin. Semua permohonan yang masuk—baik dari WA maupun Web—akan tampil *real-time* di menu Antrian Permohonan.
+    "Admin Login. Lihatlah, antrian permohonan terpusat rapi. Permohonan Budi dari WA dan Ibu Siti dari Web ada di satu tabel.
     
-    Admin dapat memeriksa kelengkapan berkas, seperti foto KTP yang diupload tadi. Jika valid, Admin cukup mengubah status menjadi 'Diterima' atau 'Selesai'.
+    Admin memproses permohonan Budi. Verifikasi berkas... oke. Ubah status jadi 'Diterima'. Simpan.
     
-    Yang menarik, saat Admin menyimpan perubahan status, sistem otomatis mengirim notifikasi WhatsApp kembali ke warga. Transparansi terjaga, layanan pun menjadi lebih responsif."
+    Perhatikan layar HP di sebelah kanan. *Ping!* Budi langsung menerima notifikasi WhatsApp detik itu juga. Transparansi dan kecepatan layanan inilah nilai jual utama sistem kami."
 
 ---
 
