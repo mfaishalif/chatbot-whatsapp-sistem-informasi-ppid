@@ -136,10 +136,12 @@ export default function KelolaInformasi() {
         return (
           <div className="text-left">
             {category ? (
-              <Badge variant="secondary" className="font-normal">
-                <Tag className="h-3 w-3 mr-1" />
-                {category}
-              </Badge>
+              <div className="max-w-[150px] truncate" title={category}>
+                <Badge variant="secondary" className="font-normal w-full justify-start">
+                  <Tag className="h-3 w-3 mr-1 flex-shrink-0" />
+                  <span className="truncate">{category}</span>
+                </Badge>
+              </div>
             ) : (
               <span className="text-muted-foreground">-</span>
             )}
@@ -255,7 +257,7 @@ export default function KelolaInformasi() {
         message={error}
         onRetry={() => setRefreshKey(prev => prev + 1)}
       />
-    );
+    )
   }
 
   return (

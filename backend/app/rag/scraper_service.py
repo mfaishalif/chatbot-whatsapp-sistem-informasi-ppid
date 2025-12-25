@@ -96,10 +96,35 @@ def initialize_scraping_targets(session: Session):
 # ==============================================================================
 OLLAMA_MODEL = "qwen2.5vl:3b"
 
+import io
+from PIL import Image
+
 def get_ollama_description(image_bytes: bytes) -> str:
-    """Mengirim gambar ke Ollama Local (Qwen2.5-VL) untuk dideskripsikan."""
+    """Mengirim gambar ke Ollama Local (Qwen2.5-VL) untuk dideskripsikan with robust preprocessing."""
     print(f"      ...Mengirim gambar ke Ollama ({OLLAMA_MODEL})...")
     try:
+        # 1. Validasi & Preprocessing Gambar dengan PIL
+        try:
+            image = Image.open(io.BytesIO(image_bytes))
+            
+            # Konversi ke RGB (menangani RGBA, P, dll)
+            if image.mode != 'RGB':
+                image = image.convert('RGB')
+            
+            # Resize jika terlalu besar (Max 1024x1024) untuk performa
+            max_size = (1024, 1024)
+            if image.width > max_size[0] or image.height > max_size[1]:
+                image.thumbnail(max_size, Image.Resampling.LANCZOS)
+                
+            # Simpan ke BytesIO sebagai JPEG
+            img_byte_arr = io.BytesIO()
+            image.save(img_byte_arr, format='JPEG', quality=85)
+            processed_image_bytes = img_byte_arr.getvalue()
+            
+        except Exception as img_err:
+            print(f"      [!] Skip: Gambar rusak atau format tidak didukung PIL: {img_err}")
+            return ""
+
         prompt = """
         Peran: Kamu adalah mesin ekstraksi data otomatis (OCR & Scene Description).
         Tugas: Analisa gambar ini.
@@ -119,7 +144,7 @@ def get_ollama_description(image_bytes: bytes) -> str:
         response = ollama.generate(
             model=OLLAMA_MODEL,
             prompt=prompt,
-            images=[image_bytes]
+            images=[processed_image_bytes] # Gunakan gambar yang sudah diproses
         )
         
         text_result = response['response'].strip()
@@ -130,7 +155,7 @@ def get_ollama_description(image_bytes: bytes) -> str:
         return clean_result
 
     except Exception as e:
-        print(f"      [!] Gagal analisa AI Local: {str(e)}")
+        print(f"      [!] Gagal analisa AI Local (General Error): {str(e)}")
         return ""
 
 # ==============================================================================
