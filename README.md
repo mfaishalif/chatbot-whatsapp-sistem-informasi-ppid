@@ -411,14 +411,3 @@ docker logs chatbot-whatsapp-ppid-ollama-1
 Ini normal di development mode karena tidak semua service berjalan. Dashboard akan menampilkan status "Offline" untuk service yang tidak aktif.
 
 ---
-
-## 📞 Kontak
-
-- **Email:** ppid@bojonegorokab.go.id
-- **Website:** https://ppid.bojonegorokab.go.id
-
----
-
-## 📄 Lisensi
-
-© 2024 PPID Kabupaten Bojonegoro. All rights reserved.
