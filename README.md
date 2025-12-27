@@ -10,22 +10,7 @@ Sistem ini dirancang untuk mempermudah proses permohonan informasi publik antara
 
 ## 🏗️ Arsitektur Sistem
 
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   WhatsApp      │────▶│  WhatsApp       │────▶│   PostgreSQL    │
-│   (User)        │     │  Service        │     │   + pgvector    │
-└─────────────────┘     └────────┬────────┘     └─────────────────┘
-                                 │
-                        ┌────────▼────────┐     ┌─────────────────┐
-                        │   Ollama LLM    │     │     Redis       │
-                        │   (AI Engine)   │     │   (Session)     │
-                        └─────────────────┘     └─────────────────┘
-
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   Frontend      │────▶│   Backend API   │────▶│   Scraper       │
-│   (React/Vite)  │     │   (FastAPI)     │     │   Service       │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-```
+![Arsitektur Sistem](artefak/figures/system-architecture.png)
 
 ### Komponen Utama:
 
@@ -153,7 +138,7 @@ docker compose version
 ### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/your-org/chatbot-whatsapp-ppid.git
+git clone https://github.com/AgileSoftDev-2025/chatbot-whatsapp-ppid.git
 cd chatbot-whatsapp-ppid
 ```
 
@@ -350,7 +335,7 @@ python tests/test_file_upload.py
 
 ```bash
 # Dari root project
-python chat_cli.py
+python scripts/chat_cli.py
 ```
 
 Commands dalam CLI:
@@ -382,7 +367,8 @@ chatbot-whatsapp-ppid/
 ├── nginx/                # Nginx config
 ├── docker-compose.dev.yml
 ├── docker-compose.prod.yml
-└── chat_cli.py           # Interactive CLI
+└── scripts/
+    └── chat_cli.py       # Interactive CLI
 ```
 
 ---
